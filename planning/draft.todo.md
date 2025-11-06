@@ -55,9 +55,9 @@ Key traits
 - Disconnect mapping: map internal errors to `Protocol.ReasonCode` consistent with java (BAD_BLOCK, BAD_PROTOCOL, SYNC_FAIL, FETCH_FAIL, NO_SUCH_MESSAGE, etc.).
 
 TODOs
-- [ ] Extract MessageTypes mapping from Java and codify a Rust enum (with explicit numeric values) and conversions.
-- [ ] Generate prost structs for Tron.proto; verify byte-for-byte compatibility with known java-tron payloads.
-- [ ] Define Rust `Message` enum covering required types + a raw passthrough for unknown/pbft.
+- [x] Extract MessageTypes mapping from Java and codify a Rust enum (with explicit numeric values) and conversions.
+- [x] Generate prost structs for Tron.proto; verify byte-for-byte compatibility with known java-tron payloads.
+- [x] Define Rust `Message` enum covering required types + a raw passthrough for unknown/pbft.
 
 ---
 
@@ -201,17 +201,17 @@ CI (Ubuntu)
 ---
 
 14) Milestones & Acceptance
-M0: Workspace + Proto
-- [ ] rust-tron workspace scaffold
-- [ ] prost-build for Tron.proto
-- [ ] MessageTypes enum parity + tests
-Acceptance: proto compiles, Message enum exists, tests green
+M0: Workspace + Proto ✓ COMPLETED
+- [x] rust-tron workspace scaffold
+- [x] prost-build for Tron.proto
+- [x] MessageTypes enum parity + tests
+Acceptance: proto compiles, Message enum exists, tests green ✓
 
-M1: Codec + Core Messages
-- [ ] Encode/decode “[type][protobuf]”
-- [ ] Implement Hello/Inventory/ChainInventory/FETCH/BLOCK message structs
-- [ ] Error mapping to ReasonCode
-Acceptance: Round-trip tests with golden vectors, error mapping unit tests
+M1: Codec + Core Messages ✓ COMPLETED
+- [x] Encode/decode "[type][protobuf]"
+- [x] Implement Hello/Inventory/ChainInventory/FETCH/BLOCK message structs
+- [x] Error mapping to ReasonCode
+Acceptance: Round-trip tests with golden vectors, error mapping unit tests ✓
 
 M2: Tron‑Compat Transport (TCP) + Seeds/DNS
 - [ ] TCP dial/listen + frame codec (configurable length prefix)

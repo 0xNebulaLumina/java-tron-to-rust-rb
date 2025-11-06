@@ -1,0 +1,20 @@
+[package]
+name = "tron-chain-adapter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+tron-proto = { path = "../proto" }
+tron-types = { path = "../types" }
+bytes.workspace = true
+thiserror.workspace = true
+parking_lot.workspace = true
+rocksdb.workspace = true
+tracing.workspace = true
+prost.workspace = true
+async-trait = "0.1"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros"] }

@@ -1,0 +1,16 @@
+[package]
+name = "tron-types"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+tron-proto = { path = "../proto" }
+bytes.workspace = true
+hex.workspace = true
+bs58.workspace = true
+serde.workspace = true
+sha2.workspace = true
+sha3.workspace = true
+thiserror.workspace = true

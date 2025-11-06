@@ -1,0 +1,19 @@
+[package]
+name = "tron-node"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+tron-proto = { path = "../proto" }
+tron-types = { path = "../types" }
+tron-p2p-core = { path = "../p2p-core" }
+tron-p2p-tron-compat = { path = "../p2p-tron-compat" }
+tron-sync = { path = "../sync" }
+tron-chain-adapter = { path = "../chain-adapter" }
+tron-config = { path = "../config" }
+tron-metrics = { path = "../metrics" }
+tokio.workspace = true
+tracing.workspace = true
+anyhow.workspace = true

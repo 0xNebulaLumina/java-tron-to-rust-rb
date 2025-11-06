@@ -1,0 +1,19 @@
+[package]
+name = "tron-sync"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+tron-proto = { path = "../proto" }
+tron-types = { path = "../types" }
+tron-p2p-core = { path = "../p2p-core" }
+tron-chain-adapter = { path = "../chain-adapter" }
+tron-config = { path = "../config" }
+tokio.workspace = true
+futures.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+parking_lot.workspace = true
+async-trait = "0.1"
