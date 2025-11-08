@@ -1,9 +1,11 @@
 use std::sync::Arc;
+use futures::StreamExt;
 use tron_chain_adapter::{ChainAdapter, MemoryChainAdapter};
 use tron_config::Config;
 use tron_metrics::init_logging;
-use tron_p2p_core::Transport;
+use tron_p2p_core::{PeerManager, Transport};
 use tron_p2p_tron_compat::{Discovery, TcpTransport};
+use tron_sync::SyncEngine;
 use tron_types::Hash;
 
 #[tokio::main]
@@ -57,27 +59,73 @@ async fn main() -> anyhow::Result<()> {
         tracing::info!("Add seed nodes to config.p2p.seed_nodes to connect to the network");
     }
 
+    // Create peer manager and sync engine
+    let peer_manager = Arc::new(PeerManager::new());
+    let sync_engine = Arc::new(SyncEngine::new(config.sync.clone(), peer_manager.clone()));
+
+    tracing::info!("Sync engine initialized");
     tracing::info!("");
     tracing::info!("Node is running. Press Ctrl+C to stop.");
     tracing::info!("");
 
-    // Main event loop
-    // In production, this would:
-    // 1. Handle incoming messages from transport.events()
-    // 2. Run sync engine
-    // 3. Process blocks
-    // 4. Handle graceful shutdown
+    // Spawn sync loop task
+    let sync_chain = chain_adapter.clone();
+    let sync_engine_clone = sync_engine.clone();
+    let sync_loop_handle = tokio::spawn(async move {
+        sync_engine_clone.sync_loop(sync_chain).await;
+    });
 
-    tracing::info!("TODO: Implement main event loop for M3 (Sync Engine)");
-    tracing::info!("      - Handle transport events");
-    tracing::info!("      - SYNC_BLOCK_CHAIN request/response");
-    tracing::info!("      - BLOCK_CHAIN_INVENTORY processing");
-    tracing::info!("      - FETCH_INV_DATA and BLOCK handlers");
+    // Main event loop - handle transport events and route to sync engine
+    let event_chain = chain_adapter.clone();
+    let event_sync_engine = sync_engine.clone();
+    let event_peer_manager = peer_manager.clone();
+    let event_loop_handle = tokio::spawn(async move {
+        let mut events = transport.events();
 
-    // For now, just keep running
+        loop {
+            tokio::select! {
+                Some(event) = events.next() => {
+                    use tron_p2p_core::TransportEvent;
+
+                    match event {
+                        TransportEvent::Message { peer_id, message } => {
+                            tracing::debug!("Received message from {}: {:?}", peer_id, message.message_type());
+
+                            // Route message to sync engine
+                            let responses = event_sync_engine
+                                .handle_message(&event_chain, &peer_id, message)
+                                .await;
+
+                            // Send any response messages
+                            // TODO: Implement transport.send() when available
+                            if !responses.is_empty() {
+                                tracing::debug!("Generated {} response messages", responses.len());
+                            }
+                        }
+                        TransportEvent::NewConnection { peer_id, addr } => {
+                            tracing::info!("New connection from peer {} at {}", peer_id, addr);
+                            // TODO: Create Peer object and add to peer_manager
+                        }
+                        TransportEvent::Disconnected { peer_id } => {
+                            tracing::info!("Peer disconnected: {}", peer_id);
+                            event_peer_manager.remove_peer(&peer_id);
+                        }
+                    }
+                }
+                else => break,
+            }
+        }
+    });
+
+    // Wait for shutdown signal
     tokio::signal::ctrl_c().await?;
 
     tracing::info!("Shutting down...");
+
+    // Cancel background tasks
+    sync_loop_handle.abort();
+    event_loop_handle.abort();
+
     Ok(())
 }
 

@@ -1,0 +1,331 @@
+use std::sync::Arc;
+use tron_chain_adapter::{ChainAdapter, ChainResult};
+use tron_p2p_core::{Message, Peer, PeerState};
+use tron_proto::{Block, ChainInventory, Inventory};
+use tron_types::BlockId;
+use tracing::{debug, error, info, warn};
+
+use crate::SummaryBuilder;
+
+/// Handles SYNC_BLOCK_CHAIN messages
+/// Reference: java-tron SyncBlockChainMsgHandler.java
+pub struct SyncBlockChainHandler {
+    summary_builder: Arc<SummaryBuilder>,
+}
+
+impl SyncBlockChainHandler {
+    pub fn new(summary_builder: Arc<SummaryBuilder>) -> Self {
+        Self { summary_builder }
+    }
+
+    /// Handle incoming SYNC_BLOCK_CHAIN message from peer
+    /// Peer is asking for our chain summary
+    pub async fn handle<C: ChainAdapter>(
+        &self,
+        chain: &C,
+        peer: &Arc<Peer>,
+        _sync_msg: ChainInventory,
+    ) -> ChainResult<Option<Message>> {
+        info!("Handling SYNC_BLOCK_CHAIN from peer {}", peer.id);
+
+        // Build our chain summary
+        let our_summary = self.summary_builder.build_summary(chain).await?;
+
+        debug!(
+            "Sending BLOCK_CHAIN_INVENTORY to peer {}: {} blocks",
+            peer.id,
+            our_summary.ids.len()
+        );
+
+        Ok(Some(Message::BlockChainInventory(our_summary)))
+    }
+}
+
+/// Handles BLOCK_CHAIN_INVENTORY messages
+/// Reference: java-tron ChainInventoryMsgHandler.java
+pub struct BlockChainInventoryHandler {
+    summary_builder: Arc<SummaryBuilder>,
+}
+
+impl BlockChainInventoryHandler {
+    pub fn new(summary_builder: Arc<SummaryBuilder>) -> Self {
+        Self { summary_builder }
+    }
+
+    /// Handle incoming BLOCK_CHAIN_INVENTORY from peer
+    /// Peer is telling us about their chain
+    pub async fn handle<C: ChainAdapter>(
+        &self,
+        chain: &C,
+        peer: &Arc<Peer>,
+        inventory: ChainInventory,
+    ) -> ChainResult<Option<Message>> {
+        info!(
+            "Handling BLOCK_CHAIN_INVENTORY from peer {}: {} blocks, remain={}",
+            peer.id,
+            inventory.ids.len(),
+            inventory.remain_num
+        );
+
+        if inventory.ids.is_empty() {
+            warn!("Received empty inventory from peer {}", peer.id);
+            return Ok(None);
+        }
+
+        // Find common block
+        let common_block = self
+            .summary_builder
+            .find_common_block(chain, &inventory)
+            .await;
+
+        if common_block.is_none() {
+            warn!(
+                "No common block with peer {} - possible fork or incompatible chain",
+                peer.id
+            );
+            return Ok(None);
+        }
+
+        let common_block = common_block.unwrap();
+
+        // Determine which blocks we need to fetch
+        let blocks_to_fetch = self
+            .summary_builder
+            .determine_blocks_to_fetch(chain, &inventory, &common_block)
+            .await;
+
+        if blocks_to_fetch.is_empty() {
+            info!(
+                "No blocks to fetch from peer {} - we are in sync",
+                peer.id
+            );
+            peer.set_state(PeerState::Synced);
+            return Ok(None);
+        }
+
+        info!(
+            "Need to fetch {} blocks from peer {}",
+            blocks_to_fetch.len(),
+            peer.id
+        );
+
+        // Update peer sync state
+        {
+            let mut sync_state = peer.sync_state.write();
+            sync_state.block_both_have = Some(common_block);
+            sync_state.need_sync_from_peer = true;
+            sync_state.remain_num = inventory.remain_num;
+
+            // Queue blocks to fetch
+            sync_state.sync_block_to_fetch.clear();
+            for block_id in blocks_to_fetch {
+                sync_state.sync_block_to_fetch.push_back(block_id);
+            }
+
+            sync_state.fetch_flag = true;
+        }
+
+        peer.set_state(PeerState::SyncingBlocks);
+
+        Ok(None) // Fetch will be triggered by sync engine
+    }
+}
+
+/// Handles FETCH_INV_DATA requests
+/// Reference: java-tron FetchInvDataMsgHandler.java
+pub struct FetchInvDataHandler;
+
+impl FetchInvDataHandler {
+    pub fn new() -> Self {
+        Self
+    }
+
+    /// Handle FETCH_INV_DATA request - peer wants specific blocks/txs
+    pub async fn handle<C: ChainAdapter>(
+        &self,
+        chain: &C,
+        peer: &Arc<Peer>,
+        fetch_request: Inventory,
+    ) -> ChainResult<Vec<Message>> {
+        debug!(
+            "Handling FETCH_INV_DATA from peer {}: {} items",
+            peer.id,
+            fetch_request.ids.len()
+        );
+
+        let mut responses = Vec::new();
+
+        for id_bytes in fetch_request.ids.iter().take(100) {
+            // Limit to prevent abuse
+            if let Ok(block_id) = BlockId::from_slice(id_bytes.as_ref()) {
+                // Try to get the block
+                match chain.get_block_by_id(&block_id).await {
+                    Ok(block) => {
+                        debug!("Serving block {} to peer {}", block_id, peer.id);
+                        responses.push(Message::Block(block));
+                    }
+                    Err(_) => {
+                        // Block not found - send ITEM_NOT_FOUND
+                        debug!("Block {} not found for peer {}", block_id, peer.id);
+                        let not_found = Inventory {
+                            r#type: fetch_request.r#type,
+                            ids: vec![id_bytes.clone()],
+                        };
+                        responses.push(Message::ItemNotFound(not_found));
+                    }
+                }
+            }
+        }
+
+        debug!(
+            "Sending {} responses to FETCH_INV_DATA from peer {}",
+            responses.len(),
+            peer.id
+        );
+
+        Ok(responses)
+    }
+}
+
+/// Handles incoming BLOCK messages
+/// Reference: java-tron BlockMsgHandler.java
+pub struct BlockHandler;
+
+impl BlockHandler {
+    pub fn new() -> Self {
+        Self
+    }
+
+    /// Handle incoming BLOCK from peer
+    pub async fn handle<C: ChainAdapter>(
+        &self,
+        chain: &C,
+        peer: &Arc<Peer>,
+        block: Block,
+    ) -> ChainResult<()> {
+        let block_num = block
+            .block_header
+            .as_ref()
+            .and_then(|h| h.raw_data.as_ref())
+            .map(|r| r.number as u64)
+            .unwrap_or(0);
+
+        debug!("Handling BLOCK #{} from peer {}", block_num, peer.id);
+
+        // Compute block ID
+        let block_id = compute_block_id(&block)?;
+
+        // Check if we're syncing from this peer
+        let is_syncing = {
+            let sync_state = peer.sync_state.read();
+            sync_state.need_sync_from_peer
+        };
+
+        if is_syncing {
+            // Add to received queue
+            {
+                let mut sync_state = peer.sync_state.write();
+                sync_state.block_just_received.push_back(block_id);
+
+                // Remove from requested queue
+                if let Some(pos) = sync_state
+                    .sync_block_requested
+                    .iter()
+                    .position(|id| id == &block_id)
+                {
+                    sync_state.sync_block_requested.remove(pos);
+                }
+            }
+        }
+
+        // Process the block
+        match chain.process_block(block, is_syncing).await {
+            Ok(_) => {
+                info!("Successfully processed block #{} from peer {}", block_num, peer.id);
+                Ok(())
+            }
+            Err(e) => {
+                error!(
+                    "Failed to process block #{} from peer {}: {}",
+                    block_num, peer.id, e
+                );
+                Err(e)
+            }
+        }
+    }
+}
+
+/// Compute block ID from block (SHA256 of header)
+fn compute_block_id(block: &Block) -> ChainResult<BlockId> {
+    use prost::Message;
+    use tron_chain_adapter::ChainError;
+    use tron_types::Hash;
+
+    let header = block
+        .block_header
+        .as_ref()
+        .ok_or_else(|| ChainError::InvalidBlock("Missing block header".to_string()))?;
+
+    let raw_data = header
+        .raw_data
+        .as_ref()
+        .ok_or_else(|| ChainError::InvalidBlock("Missing raw data".to_string()))?;
+
+    let mut buf = Vec::new();
+    raw_data
+        .encode(&mut buf)
+        .map_err(|e| ChainError::InvalidBlock(format!("Encode error: {}", e)))?;
+
+    Ok(Hash::sha256(&buf))
+}
+
+/// Build FETCH_INV_DATA request for blocks
+pub fn build_fetch_request(block_ids: &[BlockId]) -> Message {
+    let ids: Vec<Vec<u8>> = block_ids
+        .iter()
+        .map(|id| id.to_vec())
+        .collect();
+
+    Message::FetchInvData(Inventory {
+        r#type: tron_proto::inventory::InventoryType::Block as i32,
+        ids,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use tron_chain_adapter::{ChainAdapter, MemoryChainAdapter};
+    use tron_proto::{block_header, BlockHeader};
+    use tron_types::PeerId;
+
+    fn create_test_block(num: u64) -> Block {
+        Block {
+            block_header: Some(BlockHeader {
+                raw_data: Some(block_header::Raw {
+                    number: num as i64,
+                    timestamp: num as i64 * 1000,
+                    parent_hash: vec![0u8; 32].into(),
+                    ..Default::default()
+                }),
+                ..Default::default()
+            }),
+            ..Default::default()
+        }
+    }
+
+    #[tokio::test]
+    async fn test_block_handler() {
+        let genesis = create_test_block(0);
+        let chain = MemoryChainAdapter::with_genesis(genesis).unwrap();
+
+        let handler = BlockHandler::new();
+        let peer = Arc::new(Peer::new(PeerId::from_vec(vec![1, 2, 3])));
+
+        let block1 = create_test_block(1);
+        handler.handle(&chain, &peer, block1).await.unwrap();
+
+        let head_num = chain.get_head_block_num().await.unwrap();
+        assert_eq!(head_num, 1);
+    }
+}

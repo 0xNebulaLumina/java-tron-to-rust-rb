@@ -17,3 +17,8 @@ thiserror.workspace = true
 tracing.workspace = true
 parking_lot.workspace = true
 async-trait = "0.1"
+bytes.workspace = true
+prost.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros"] }

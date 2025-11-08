@@ -14,6 +14,8 @@
 ### Generated Proto Structs
 - Proto message nested types use path syntax like `tron_proto::block_header::Raw` (not `block_header::raw`)
 - Generated structs from prost follow Rust naming conventions (PascalCase for types)
+- BlockId exists as nested types only (e.g., `chain_inventory::BlockId`, `hello_message::BlockId`), not as a top-level type
+- Inventory.ids field is `Vec<Vec<u8>>` (repeated bytes), not `Vec<Bytes>` or a custom message type
 
 ### Library Versions
 - prost: 0.12

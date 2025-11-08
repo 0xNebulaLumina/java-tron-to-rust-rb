@@ -1208,6 +1208,7 @@ name = "tron-node"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "futures",
  "tokio",
  "tracing",
  "tron-chain-adapter",
@@ -1273,8 +1274,10 @@ name = "tron-sync"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "bytes",
  "futures",
  "parking_lot",
+ "prost",
  "thiserror",
  "tokio",
  "tracing",

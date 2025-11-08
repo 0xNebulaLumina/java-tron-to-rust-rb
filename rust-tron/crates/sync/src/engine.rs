@@ -1,0 +1,323 @@
+use std::collections::HashMap;
+use std::sync::Arc;
+use std::time::Duration;
+use tokio::time::interval;
+use tron_chain_adapter::ChainAdapter;
+use tron_config::SyncConfig;
+use tron_p2p_core::{Message, Peer, PeerManager, PeerState};
+use tron_types::{BlockId, PeerId};
+use tracing::{debug, info, warn};
+
+use crate::{
+    build_fetch_request, BlockChainInventoryHandler, BlockHandler, FetchInvDataHandler,
+    SummaryBuilder, SyncBlockChainHandler,
+};
+
+/// Main synchronization engine
+/// Reference: java-tron SyncService.java
+pub struct SyncEngine {
+    config: Arc<SyncConfig>,
+    peer_manager: Arc<PeerManager>,
+    summary_builder: Arc<SummaryBuilder>,
+    sync_handler: SyncBlockChainHandler,
+    inventory_handler: BlockChainInventoryHandler,
+    fetch_handler: FetchInvDataHandler,
+    block_handler: BlockHandler,
+}
+
+impl SyncEngine {
+    pub fn new(config: SyncConfig, peer_manager: Arc<PeerManager>) -> Self {
+        let config = Arc::new(config);
+        let summary_builder = Arc::new(SummaryBuilder::new(config.clone()));
+
+        Self {
+            config,
+            peer_manager,
+            summary_builder: summary_builder.clone(),
+            sync_handler: SyncBlockChainHandler::new(summary_builder.clone()),
+            inventory_handler: BlockChainInventoryHandler::new(summary_builder),
+            fetch_handler: FetchInvDataHandler::new(),
+            block_handler: BlockHandler::new(),
+        }
+    }
+
+    /// Handle incoming sync-related message
+    pub async fn handle_message<C: ChainAdapter>(
+        &self,
+        chain: &Arc<C>,
+        peer_id: &PeerId,
+        message: Message,
+    ) -> Vec<Message> {
+        let peer = match self.peer_manager.get_peer(peer_id) {
+            Some(p) => p,
+            None => {
+                warn!("Received message from unknown peer: {}", peer_id);
+                return Vec::new();
+            }
+        };
+
+        let mut responses = Vec::new();
+
+        match message {
+            Message::SyncBlockChain(sync_msg) => {
+                match self.sync_handler.handle(chain.as_ref(), &peer, sync_msg).await {
+                    Ok(Some(response)) => responses.push(response),
+                    Ok(None) => {}
+                    Err(e) => warn!("Error handling SYNC_BLOCK_CHAIN: {}", e),
+                }
+            }
+            Message::BlockChainInventory(inventory) => {
+                match self
+                    .inventory_handler
+                    .handle(chain.as_ref(), &peer, inventory)
+                    .await
+                {
+                    Ok(Some(response)) => responses.push(response),
+                    Ok(None) => {}
+                    Err(e) => warn!("Error handling BLOCK_CHAIN_INVENTORY: {}", e),
+                }
+            }
+            Message::FetchInvData(fetch_request) => {
+                match self
+                    .fetch_handler
+                    .handle(chain.as_ref(), &peer, fetch_request)
+                    .await
+                {
+                    Ok(msgs) => responses.extend(msgs),
+                    Err(e) => warn!("Error handling FETCH_INV_DATA: {}", e),
+                }
+            }
+            Message::Block(block) => {
+                if let Err(e) = self.block_handler.handle(chain.as_ref(), &peer, block).await {
+                    warn!("Error handling BLOCK: {}", e);
+                }
+            }
+            _ => {
+                debug!("Unhandled message type: {:?}", message.message_type());
+            }
+        }
+
+        responses
+    }
+
+    /// Main sync loop - runs periodically
+    pub async fn sync_loop<C: ChainAdapter>(&self, chain: Arc<C>) {
+        let mut ticker = interval(Duration::from_secs(5)); // Sync every 5 seconds
+
+        loop {
+            ticker.tick().await;
+
+            // Get all peers
+            let peers = self.peer_manager.get_all_peers();
+
+            if peers.is_empty() {
+                debug!("No peers connected, skipping sync");
+                continue;
+            }
+
+            // Trigger sync with peers
+            self.trigger_sync(&chain, &peers).await;
+
+            // Fetch blocks from syncing peers
+            self.fetch_blocks(&peers).await;
+
+            // Process received blocks
+            self.process_received_blocks(&chain, &peers).await;
+        }
+    }
+
+    /// Trigger sync with connected peers
+    async fn trigger_sync<C: ChainAdapter>(&self, chain: &Arc<C>, peers: &[Arc<Peer>]) {
+        let our_head_num = match chain.get_head_block_num().await {
+            Ok(num) => num,
+            Err(_) => return,
+        };
+
+        for peer in peers {
+            let state = peer.get_state();
+
+            // Only sync with idle or synced peers
+            if state != PeerState::Idle && state != PeerState::Synced {
+                continue;
+            }
+
+            // Check if we need to sync from this peer
+            let need_sync = {
+                let sync_state = peer.sync_state.read();
+                sync_state
+                    .head_block_num
+                    .saturating_sub(our_head_num)
+                    > 10
+            };
+
+            if need_sync {
+                info!("Triggering sync with peer {}", peer.id);
+
+                // Send SYNC_BLOCK_CHAIN request
+                // In production, this would be sent via transport
+                // For now, we just log it
+                debug!("TODO: Send SYNC_BLOCK_CHAIN to peer {}", peer.id);
+            }
+        }
+    }
+
+    /// Fetch blocks from peers that are ready
+    async fn fetch_blocks(&self, peers: &[Arc<Peer>]) {
+        for peer in peers {
+            if peer.get_state() != PeerState::SyncingBlocks {
+                continue;
+            }
+
+            let (can_fetch, blocks_to_fetch) = {
+                let sync_state = peer.sync_state.read();
+
+                if !sync_state.fetch_flag {
+                    continue;
+                }
+
+                // Calculate how many blocks we can request
+                let in_flight = sync_state.sync_block_requested.len();
+                let max_in_flight = self.config.max_blocks_per_fetch;
+
+                if in_flight >= max_in_flight {
+                    continue; // Already have enough in flight
+                }
+
+                let available = max_in_flight - in_flight;
+                let to_fetch: Vec<BlockId> = sync_state
+                    .sync_block_to_fetch
+                    .iter()
+                    .take(available)
+                    .copied()
+                    .collect();
+
+                (!to_fetch.is_empty(), to_fetch)
+            };
+
+            if can_fetch {
+                info!(
+                    "Fetching {} blocks from peer {}",
+                    blocks_to_fetch.len(),
+                    peer.id
+                );
+
+                // Mark as requested
+                {
+                    let mut sync_state = peer.sync_state.write();
+                    for block_id in &blocks_to_fetch {
+                        sync_state.sync_block_to_fetch.retain(|id| id != block_id);
+                        sync_state.sync_block_requested.push_back(*block_id);
+                    }
+                }
+
+                // Build and send FETCH_INV_DATA
+                // In production, this would be sent via transport
+                let _fetch_msg = build_fetch_request(&blocks_to_fetch);
+                debug!(
+                    "TODO: Send FETCH_INV_DATA to peer {} for {} blocks",
+                    peer.id,
+                    blocks_to_fetch.len()
+                );
+            }
+        }
+    }
+
+    /// Process blocks that have been received
+    async fn process_received_blocks<C: ChainAdapter>(
+        &self,
+        _chain: &Arc<C>,
+        peers: &[Arc<Peer>],
+    ) {
+        for peer in peers {
+            let received_blocks = {
+                let mut sync_state = peer.sync_state.write();
+                let blocks: Vec<BlockId> = sync_state.block_just_received.drain(..).collect();
+                blocks
+            };
+
+            if !received_blocks.is_empty() {
+                debug!(
+                    "Processing {} received blocks from peer {}",
+                    received_blocks.len(),
+                    peer.id
+                );
+
+                // Check if sync is complete
+                let sync_complete = {
+                    let sync_state = peer.sync_state.read();
+                    sync_state.sync_block_to_fetch.is_empty()
+                        && sync_state.sync_block_requested.is_empty()
+                };
+
+                if sync_complete {
+                    info!("Sync complete with peer {}", peer.id);
+                    peer.set_state(PeerState::Synced);
+
+                    {
+                        let mut sync_state = peer.sync_state.write();
+                        sync_state.need_sync_from_peer = false;
+                        sync_state.fetch_flag = false;
+                    }
+                }
+            }
+        }
+    }
+
+    /// Get sync status for monitoring
+    pub async fn get_sync_status<C: ChainAdapter>(&self, chain: &Arc<C>) -> SyncStatus {
+        let our_head = chain.get_head_block_num().await.unwrap_or(0);
+        let peers = self.peer_manager.get_all_peers();
+
+        let mut peer_statuses = HashMap::new();
+
+        for peer in peers {
+            let sync_state = peer.sync_state.read();
+            let status = PeerSyncStatus {
+                state: peer.get_state(),
+                head_block_num: sync_state.head_block_num,
+                blocks_to_fetch: sync_state.sync_block_to_fetch.len(),
+                blocks_requested: sync_state.sync_block_requested.len(),
+                blocks_received: sync_state.block_just_received.len(),
+            };
+            peer_statuses.insert(peer.id.clone(), status);
+        }
+
+        SyncStatus {
+            our_head_block_num: our_head,
+            peer_count: self.peer_manager.count(),
+            peer_statuses,
+        }
+    }
+}
+
+/// Sync status for monitoring
+#[derive(Debug, Clone)]
+pub struct SyncStatus {
+    pub our_head_block_num: u64,
+    pub peer_count: usize,
+    pub peer_statuses: HashMap<PeerId, PeerSyncStatus>,
+}
+
+#[derive(Debug, Clone)]
+pub struct PeerSyncStatus {
+    pub state: PeerState,
+    pub head_block_num: u64,
+    pub blocks_to_fetch: usize,
+    pub blocks_requested: usize,
+    pub blocks_received: usize,
+}
+
+impl SyncStatus {
+    pub fn is_syncing(&self) -> bool {
+        self.peer_statuses
+            .values()
+            .any(|s| s.state == PeerState::SyncingBlocks)
+    }
+
+    pub fn total_blocks_pending(&self) -> usize {
+        self.peer_statuses
+            .values()
+            .map(|s| s.blocks_to_fetch + s.blocks_requested)
+            .sum()
+    }
+}
