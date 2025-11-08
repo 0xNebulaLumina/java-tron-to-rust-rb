@@ -1,0 +1,327 @@
+use async_trait::async_trait;
+use futures::stream::BoxStream;
+use std::net::SocketAddr;
+use std::sync::Arc;
+use tokio::net::{TcpListener, TcpStream};
+use tokio::sync::mpsc;
+use tracing::{debug, error, info, warn};
+use tron_config::{NetworkConfig, P2pConfig};
+use tron_p2p_core::{
+    Message, Peer, PeerManager, PeerState, Transport, TransportEvent, P2pError, P2pResult,
+};
+use tron_proto::ReasonCode;
+use tron_types::{BlockId, PeerId};
+
+use crate::{Connection, ConnectionEvent, ConnectionHandler, ConnectionManager, MessageHandler};
+
+/// TCP-based transport implementing java-tron compatible P2P
+pub struct TcpTransport {
+    config: Arc<P2pConfig>,
+    network_config: Arc<NetworkConfig>,
+    peer_manager: Arc<PeerManager>,
+    connection_manager: Arc<ConnectionManager>,
+    message_handler: Arc<MessageHandler>,
+    event_tx: mpsc::UnboundedSender<TransportEvent>,
+    event_rx: Option<mpsc::UnboundedReceiver<TransportEvent>>,
+    listen_addr: Option<SocketAddr>,
+}
+
+impl TcpTransport {
+    pub fn new(config: P2pConfig, network_config: NetworkConfig) -> Self {
+        let config = Arc::new(config);
+        let network_config = Arc::new(network_config);
+        let peer_manager = Arc::new(PeerManager::new());
+        let connection_manager = Arc::new(ConnectionManager::new(config.max_connections));
+
+        let message_handler = Arc::new(MessageHandler::new(
+            network_config.clone(),
+            peer_manager.clone(),
+            connection_manager.clone(),
+        ));
+
+        let (event_tx, event_rx) = mpsc::unbounded_channel();
+
+        Self {
+            config,
+            network_config,
+            peer_manager,
+            connection_manager,
+            message_handler,
+            event_tx,
+            event_rx: Some(event_rx),
+            listen_addr: None,
+        }
+    }
+
+    /// Handle connection events from connection handlers
+    async fn handle_connection_event(&self, event: ConnectionEvent) {
+        match event {
+            ConnectionEvent::MessageReceived { peer_id, message } => {
+                debug!("Transport received message from {}: {:?}", peer_id, message.message_type());
+
+                // Handle protocol messages (Hello, Ping, Pong)
+                match self.message_handler.handle_message(&peer_id, message.clone()).await {
+                    Ok(Some(response)) => {
+                        // Send response back to peer
+                        if let Err(e) = self.connection_manager.send(&peer_id, response) {
+                            warn!("Failed to send response to {}: {}", peer_id, e);
+                        }
+                    }
+                    Ok(None) => {
+                        // Forward message to application if not handled
+                        if !matches!(message, Message::Ping(_) | Message::Pong(_) | Message::Hello(_)) {
+                            let _ = self.event_tx.send(TransportEvent::Message {
+                                peer_id,
+                                message,
+                            });
+                        }
+                    }
+                    Err(e) => {
+                        error!("Error handling message from {}: {}", peer_id, e);
+                    }
+                }
+            }
+            ConnectionEvent::Disconnected { peer_id, reason } => {
+                info!("Peer {} disconnected: {:?}", peer_id, reason);
+                self.connection_manager.remove(&peer_id);
+                self.peer_manager.remove_peer(&peer_id);
+
+                let _ = self.event_tx.send(TransportEvent::Disconnected { peer_id });
+            }
+            ConnectionEvent::Error { peer_id, error } => {
+                error!("Connection error from {}: {}", peer_id, error);
+                self.connection_manager.disconnect(&peer_id, error.to_reason_code());
+            }
+        }
+    }
+
+    /// Accept incoming TCP connection
+    async fn accept_connection(
+        &self,
+        stream: TcpStream,
+        addr: SocketAddr,
+    ) -> P2pResult<()> {
+        info!("Accepting inbound connection from {}", addr);
+
+        // Create peer ID from address (simplified - should be from node ID in HELLO)
+        let peer_id = PeerId::from_vec(addr.to_string().into_bytes());
+
+        // Create peer and connection
+        let peer = Arc::new(Peer::new(peer_id.clone()));
+        peer.set_state(PeerState::Idle);
+        self.peer_manager.add_peer(peer.clone());
+
+        let connection = Arc::new(Connection::new(peer.clone(), addr, false));
+
+        // Create connection handler
+        let (handler, tx_outgoing) = ConnectionHandler::new(connection.clone(), self.config.clone());
+
+        // Add to connection manager
+        self.connection_manager.add(peer_id.clone(), connection, tx_outgoing)?;
+
+        // Spawn connection handler
+        let (tx_events, mut rx_events) = mpsc::unbounded_channel();
+        tokio::spawn(async move {
+            if let Err(e) = handler.run(stream, tx_events).await {
+                error!("Connection handler error: {}", e);
+            }
+        });
+
+        // Spawn event forwarder
+        let event_tx = self.event_tx.clone();
+        let peer_id_clone = peer_id.clone();
+        tokio::spawn(async move {
+            while let Some(event) = rx_events.recv().await {
+                if event_tx.send(TransportEvent::NewConnection {
+                    peer_id: peer_id_clone.clone(),
+                    addr,
+                }).is_err() {
+                    break;
+                }
+
+                // Forward other events too
+                // (This is simplified - should distinguish first connection vs messages)
+            }
+        });
+
+        info!("Inbound connection accepted from {} (peer_id: {})", addr, peer_id);
+
+        Ok(())
+    }
+
+    /// Initiate outbound connection and handshake
+    async fn initiate_connection(
+        &self,
+        addr: SocketAddr,
+        genesis_id: &BlockId,
+        solid_id: &BlockId,
+        head_id: &BlockId,
+    ) -> P2pResult<PeerId> {
+        info!("Dialing peer at {}", addr);
+
+        // Connect TCP stream
+        let stream = TcpStream::connect(addr).await?;
+        let peer_addr = stream.peer_addr()?;
+
+        // Create peer ID (temporary, will be updated from HELLO)
+        let peer_id = PeerId::from_vec(peer_addr.to_string().into_bytes());
+
+        // Create peer and connection
+        let peer = Arc::new(Peer::new(peer_id.clone()));
+        peer.set_state(PeerState::Idle);
+        self.peer_manager.add_peer(peer.clone());
+
+        let connection = Arc::new(Connection::new(peer.clone(), peer_addr, true));
+
+        // Create connection handler
+        let (handler, tx_outgoing) = ConnectionHandler::new(connection.clone(), self.config.clone());
+
+        // Add to connection manager
+        self.connection_manager.add(peer_id.clone(), connection, tx_outgoing.clone())?;
+
+        // Send HELLO message
+        let listen_addr = self.listen_addr.unwrap_or_else(|| "0.0.0.0:18888".parse().unwrap());
+        let hello = self.message_handler.create_hello(listen_addr, genesis_id, solid_id, head_id);
+
+        tx_outgoing.send(hello).map_err(|_| {
+            P2pError::Protocol("Failed to send HELLO: channel closed".to_string())
+        })?;
+
+        // Spawn connection handler
+        let (tx_events, mut rx_events) = mpsc::unbounded_channel();
+        let event_tx = self.event_tx.clone();
+        let peer_id_clone = peer_id.clone();
+
+        tokio::spawn(async move {
+            if let Err(e) = handler.run(stream, tx_events).await {
+                error!("Connection handler error: {}", e);
+            }
+        });
+
+        // Spawn event forwarder
+        tokio::spawn(async move {
+            while let Some(event) = rx_events.recv().await {
+                // Process events
+                // (Simplified - should be part of main event loop)
+            }
+        });
+
+        info!("Outbound connection initiated to {} (peer_id: {})", addr, peer_id);
+        peer.set_state(PeerState::Synced); // Should be updated after HELLO exchange
+
+        Ok(peer_id)
+    }
+}
+
+#[async_trait]
+impl Transport for TcpTransport {
+    async fn listen(&mut self, addr: SocketAddr) -> P2pResult<()> {
+        info!("Starting TCP listener on {}", addr);
+
+        let listener = TcpListener::bind(addr).await?;
+        self.listen_addr = Some(addr);
+
+        info!("TCP listener bound to {}", addr);
+
+        // Spawn accept loop
+        let transport_clone = self.config.clone();
+        let network_config = self.network_config.clone();
+        let peer_manager = self.peer_manager.clone();
+        let connection_manager = self.connection_manager.clone();
+        let event_tx = self.event_tx.clone();
+
+        tokio::spawn(async move {
+            loop {
+                match listener.accept().await {
+                    Ok((stream, addr)) => {
+                        info!("Accepted connection from {}", addr);
+
+                        // Create temporary transport to handle connection
+                        // (In production, this would be refactored to avoid clone)
+                        let peer_id = PeerId::from_vec(addr.to_string().into_bytes());
+                        let peer = Arc::new(Peer::new(peer_id.clone()));
+                        peer_manager.add_peer(peer.clone());
+
+                        let connection = Arc::new(Connection::new(peer.clone(), addr, false));
+                        let (handler, tx_outgoing) = ConnectionHandler::new(
+                            connection.clone(),
+                            transport_clone.clone(),
+                        );
+
+                        if let Err(e) = connection_manager.add(peer_id.clone(), connection, tx_outgoing) {
+                            error!("Failed to add connection: {}", e);
+                            continue;
+                        }
+
+                        // Spawn connection handler
+                        let (tx_events, mut rx_events) = mpsc::unbounded_channel();
+                        let event_tx_clone = event_tx.clone();
+                        let peer_id_clone = peer_id.clone();
+
+                        tokio::spawn(async move {
+                            if let Err(e) = handler.run(stream, tx_events).await {
+                                error!("Connection handler error: {}", e);
+                            }
+                        });
+
+                        // Forward events
+                        tokio::spawn(async move {
+                            while let Some(event) = rx_events.recv().await {
+                                match event {
+                                    ConnectionEvent::MessageReceived { peer_id, message } => {
+                                        let _ = event_tx_clone.send(TransportEvent::Message {
+                                            peer_id,
+                                            message,
+                                        });
+                                    }
+                                    ConnectionEvent::Disconnected { peer_id, .. } => {
+                                        let _ = event_tx_clone.send(TransportEvent::Disconnected {
+                                            peer_id,
+                                        });
+                                    }
+                                    _ => {}
+                                }
+                            }
+                        });
+
+                        // Emit NewConnection event
+                        let _ = event_tx.send(TransportEvent::NewConnection { peer_id, addr });
+                    }
+                    Err(e) => {
+                        error!("Error accepting connection: {}", e);
+                    }
+                }
+            }
+        });
+
+        Ok(())
+    }
+
+    async fn dial(&mut self, addr: SocketAddr) -> P2pResult<PeerId> {
+        // For dial, we need genesis/solid/head block IDs
+        // In a real implementation, these would come from the chain adapter
+        let genesis_id = BlockId::new([0u8; 32]);
+        let solid_id = BlockId::new([0u8; 32]);
+        let head_id = BlockId::new([0u8; 32]);
+
+        self.initiate_connection(addr, &genesis_id, &solid_id, &head_id).await
+    }
+
+    async fn send(&mut self, peer_id: &PeerId, message: Message) -> P2pResult<()> {
+        self.connection_manager.send(peer_id, message)
+    }
+
+    fn events(&mut self) -> BoxStream<'static, TransportEvent> {
+        let rx = self.event_rx.take().expect("Events already consumed");
+        Box::pin(tokio_stream::wrappers::UnboundedReceiverStream::new(rx))
+    }
+
+    async fn disconnect(&mut self, peer_id: &PeerId) -> P2pResult<()> {
+        self.connection_manager.disconnect(peer_id, ReasonCode::Requested);
+        Ok(())
+    }
+
+    fn connected_peers(&self) -> Vec<PeerId> {
+        self.connection_manager.peer_ids()
+    }
+}

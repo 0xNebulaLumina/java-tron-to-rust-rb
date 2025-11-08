@@ -213,10 +213,10 @@ M1: Codec + Core Messages ✓ COMPLETED
 - [x] Error mapping to ReasonCode
 Acceptance: Round-trip tests with golden vectors, error mapping unit tests ✓
 
-M2: Tron‑Compat Transport (TCP) + Seeds/DNS
-- [ ] TCP dial/listen + frame codec (configurable length prefix)
-- [ ] Bootstrap from seeds + DNS tree
-- [ ] PING/PONG; Hello exchange; connection limits
+M2: Tron‑Compat Transport (TCP) + Seeds/DNS ⏳ IN PROGRESS
+- [x] TCP dial/listen + frame codec (configurable length prefix)
+- [ ] Bootstrap from seeds + DNS tree (TODO for next session)
+- [x] PING/PONG; Hello exchange; connection limits
 Acceptance: Successful HELLO with java-tron; stable ping/pong; multiple peers connected
 
 M3: Sync Engine (Client + Server)

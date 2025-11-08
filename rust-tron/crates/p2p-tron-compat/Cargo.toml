@@ -12,9 +12,13 @@ tron-p2p-core = { path = "../p2p-core" }
 tron-config = { path = "../config" }
 tokio.workspace = true
 tokio-util.workspace = true
+tokio-stream = { version = "0.1", features = ["sync"] }
 futures.workspace = true
 bytes.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
 parking_lot.workspace = true
 async-trait = "0.1"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros"] }

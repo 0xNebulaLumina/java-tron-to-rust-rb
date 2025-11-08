@@ -1,0 +1,317 @@
+use bytes::Bytes;
+use futures::stream::SplitSink;
+use futures::{SinkExt, StreamExt};
+use parking_lot::RwLock;
+use std::net::SocketAddr;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
+use tokio::net::TcpStream;
+use tokio::sync::mpsc;
+use tokio::time;
+use tokio_util::codec::Framed;
+use tracing::{debug, error, info, warn};
+use tron_config::P2pConfig;
+use tron_p2p_core::{Message, Peer, PeerState, TronFrameCodec, P2pError};
+use tron_proto::{DisconnectMessage, PingMessage, PongMessage, ReasonCode};
+use tron_types::PeerId;
+
+/// Connection state for a single peer
+pub struct Connection {
+    pub peer: Arc<Peer>,
+    pub addr: SocketAddr,
+    pub outbound: bool,
+    pub connected_at: Instant,
+    last_ping_sent: Arc<RwLock<Option<Instant>>>,
+    last_pong_received: Arc<RwLock<Option<Instant>>>,
+}
+
+impl Connection {
+    pub fn new(peer: Arc<Peer>, addr: SocketAddr, outbound: bool) -> Self {
+        Self {
+            peer,
+            addr,
+            outbound,
+            connected_at: Instant::now(),
+            last_ping_sent: Arc::new(RwLock::new(None)),
+            last_pong_received: Arc::new(RwLock::new(None)),
+        }
+    }
+
+    /// Check if connection is still alive based on ping/pong activity
+    pub fn is_alive(&self, timeout: Duration) -> bool {
+        let last_pong = self.last_pong_received.read();
+        match *last_pong {
+            Some(last) => last.elapsed() < timeout,
+            None => self.connected_at.elapsed() < timeout,
+        }
+    }
+
+    /// Record that we sent a ping
+    pub fn record_ping_sent(&self) {
+        *self.last_ping_sent.write() = Some(Instant::now());
+    }
+
+    /// Record that we received a pong and calculate latency
+    pub fn record_pong_received(&self) -> Option<Duration> {
+        let now = Instant::now();
+        *self.last_pong_received.write() = Some(now);
+
+        let last_ping = self.last_ping_sent.read();
+        last_ping.map(|ping_time| now.duration_since(ping_time))
+    }
+}
+
+/// Manages the connection lifecycle for a single peer
+pub struct ConnectionHandler {
+    connection: Arc<Connection>,
+    config: Arc<P2pConfig>,
+    tx_outgoing: mpsc::UnboundedSender<Message>,
+    rx_outgoing: mpsc::UnboundedReceiver<Message>,
+}
+
+impl ConnectionHandler {
+    pub fn new(
+        connection: Arc<Connection>,
+        config: Arc<P2pConfig>,
+    ) -> (Self, mpsc::UnboundedSender<Message>) {
+        let (tx_outgoing, rx_outgoing) = mpsc::unbounded_channel();
+        let tx_clone = tx_outgoing.clone();
+
+        (
+            Self {
+                connection,
+                config,
+                tx_outgoing,
+                rx_outgoing,
+            },
+            tx_clone,
+        )
+    }
+
+    /// Run the connection handler loop
+    pub async fn run(
+        mut self,
+        stream: TcpStream,
+        tx_events: mpsc::UnboundedSender<ConnectionEvent>,
+    ) -> Result<(), P2pError> {
+        let peer_id = self.connection.peer.id.clone();
+        let addr = self.connection.addr;
+
+        info!("Connection handler started for peer {} at {}", peer_id, addr);
+
+        // Set up framed codec
+        let codec = TronFrameCodec::new(
+            match self.config.frame_codec.as_str() {
+                "U32LE" => tron_p2p_core::FrameCodecConfig::U32LE,
+                "Varint" => tron_p2p_core::FrameCodecConfig::Varint,
+                _ => tron_p2p_core::FrameCodecConfig::U32BE,
+            }
+        ).with_max_frame_size(self.config.max_frame_size);
+
+        let framed = Framed::new(stream, codec);
+        let (mut sink, mut stream) = framed.split();
+
+        // Spawn ping task
+        let connection_clone = self.connection.clone();
+        let tx_outgoing_clone = self.tx_outgoing.clone();
+        let ping_interval = Duration::from_secs(self.config.ping_interval_secs);
+
+        tokio::spawn(async move {
+            Self::ping_loop(connection_clone, tx_outgoing_clone, ping_interval).await;
+        });
+
+        // Main message loop
+        loop {
+            tokio::select! {
+                // Incoming messages from peer
+                Some(result) = stream.next() => {
+                    match result {
+                        Ok(message) => {
+                            debug!("Received message from {}: {:?}", peer_id, message.message_type());
+                            self.connection.peer.update_message_stats(false, 0);
+
+                            // Send event to transport
+                            let event = ConnectionEvent::MessageReceived {
+                                peer_id: peer_id.clone(),
+                                message: message.clone(),
+                            };
+
+                            if tx_events.send(event).is_err() {
+                                warn!("Event channel closed, stopping connection handler");
+                                break;
+                            }
+
+                            // Handle PONG specially to update latency
+                            if matches!(message, Message::Pong(_)) {
+                                if let Some(latency) = self.connection.record_pong_received() {
+                                    debug!("Peer {} latency: {:?}", peer_id, latency);
+                                }
+                            }
+                        }
+                        Err(e) => {
+                            error!("Error receiving message from {}: {}", peer_id, e);
+                            let _ = tx_events.send(ConnectionEvent::Error {
+                                peer_id: peer_id.clone(),
+                                error: e,
+                            });
+                            break;
+                        }
+                    }
+                }
+
+                // Outgoing messages to peer
+                Some(message) = self.rx_outgoing.recv() => {
+                    debug!("Sending message to {}: {:?}", peer_id, message.message_type());
+
+                    if let Err(e) = sink.send(message).await {
+                        error!("Error sending message to {}: {}", peer_id, e);
+                        let _ = tx_events.send(ConnectionEvent::Error {
+                            peer_id: peer_id.clone(),
+                            error: P2pError::Io(std::io::Error::new(
+                                std::io::ErrorKind::BrokenPipe,
+                                e.to_string()
+                            )),
+                        });
+                        break;
+                    }
+
+                    self.connection.peer.update_message_stats(true, 0);
+                }
+
+                // Check connection timeout
+                _ = time::sleep(Duration::from_secs(10)) => {
+                    let timeout = Duration::from_secs(self.config.connection_timeout_secs);
+                    if !self.connection.is_alive(timeout) {
+                        warn!("Connection to {} timed out", peer_id);
+                        let _ = tx_events.send(ConnectionEvent::Disconnected {
+                            peer_id: peer_id.clone(),
+                            reason: ReasonCode::TimeOut,
+                        });
+                        break;
+                    }
+                }
+            }
+        }
+
+        info!("Connection handler stopped for peer {}", peer_id);
+        self.connection.peer.set_state(PeerState::Disconnected);
+        Ok(())
+    }
+
+    /// Periodic ping loop
+    async fn ping_loop(
+        connection: Arc<Connection>,
+        tx_outgoing: mpsc::UnboundedSender<Message>,
+        interval: Duration,
+    ) {
+        let mut ticker = time::interval(interval);
+
+        loop {
+            ticker.tick().await;
+
+            let ping = Message::Ping(PingMessage::default());
+            if tx_outgoing.send(ping).is_err() {
+                debug!("Ping channel closed, stopping ping loop");
+                break;
+            }
+
+            connection.record_ping_sent();
+        }
+    }
+}
+
+/// Events emitted by connection handler
+#[derive(Debug)]
+pub enum ConnectionEvent {
+    MessageReceived {
+        peer_id: PeerId,
+        message: Message,
+    },
+    Disconnected {
+        peer_id: PeerId,
+        reason: ReasonCode,
+    },
+    Error {
+        peer_id: PeerId,
+        error: P2pError,
+    },
+}
+
+/// Connection manager for tracking active connections
+pub struct ConnectionManager {
+    connections: Arc<RwLock<std::collections::HashMap<PeerId, Arc<Connection>>>>,
+    senders: Arc<RwLock<std::collections::HashMap<PeerId, mpsc::UnboundedSender<Message>>>>,
+    max_connections: usize,
+}
+
+impl ConnectionManager {
+    pub fn new(max_connections: usize) -> Self {
+        Self {
+            connections: Arc::new(RwLock::new(std::collections::HashMap::new())),
+            senders: Arc::new(RwLock::new(std::collections::HashMap::new())),
+            max_connections,
+        }
+    }
+
+    /// Add a new connection
+    pub fn add(
+        &self,
+        peer_id: PeerId,
+        connection: Arc<Connection>,
+        sender: mpsc::UnboundedSender<Message>,
+    ) -> Result<(), P2pError> {
+        let mut connections = self.connections.write();
+
+        if connections.len() >= self.max_connections {
+            return Err(P2pError::Protocol("Max connections reached".to_string()));
+        }
+
+        connections.insert(peer_id.clone(), connection);
+        self.senders.write().insert(peer_id, sender);
+        Ok(())
+    }
+
+    /// Remove a connection
+    pub fn remove(&self, peer_id: &PeerId) {
+        self.connections.write().remove(peer_id);
+        self.senders.write().remove(peer_id);
+    }
+
+    /// Get connection for a peer
+    pub fn get(&self, peer_id: &PeerId) -> Option<Arc<Connection>> {
+        self.connections.read().get(peer_id).cloned()
+    }
+
+    /// Send a message to a peer
+    pub fn send(&self, peer_id: &PeerId, message: Message) -> Result<(), P2pError> {
+        let senders = self.senders.read();
+        if let Some(sender) = senders.get(peer_id) {
+            sender.send(message).map_err(|_| {
+                P2pError::Protocol("Failed to send message: channel closed".to_string())
+            })
+        } else {
+            Err(P2pError::Protocol(format!("Peer {} not connected", peer_id)))
+        }
+    }
+
+    /// Get count of active connections
+    pub fn count(&self) -> usize {
+        self.connections.read().len()
+    }
+
+    /// Get all connected peer IDs
+    pub fn peer_ids(&self) -> Vec<PeerId> {
+        self.connections.read().keys().cloned().collect()
+    }
+
+    /// Disconnect a peer
+    pub fn disconnect(&self, peer_id: &PeerId, reason: ReasonCode) {
+        if let Some(sender) = self.senders.read().get(peer_id) {
+            let disconnect_msg = Message::Disconnect(DisconnectMessage {
+                reason: reason as i32,
+            });
+            let _ = sender.send(disconnect_msg);
+        }
+        self.remove(peer_id);
+    }
+}

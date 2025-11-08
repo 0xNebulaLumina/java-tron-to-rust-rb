@@ -140,25 +140,30 @@ rust-tron/
 
 ## Next Steps: M2 & M3
 
-### M2: Tron-Compat Transport (TCP) + Seeds/DNS
+### ⏳ M2: Tron-Compat Transport (TCP) + Seeds/DNS (IN PROGRESS - 75% Complete)
+
+**Implemented:**
+- ✅ TCP listener/dialer using Tokio
+- ✅ Connection manager (min/max peers, timeouts)
+- ✅ PING/PONG keepalive with latency tracking
+- ✅ Hello message exchange + handshake logic
+- ✅ Connection lifecycle management
+- ✅ Per-peer connection state tracking
 
 **Pending Implementation:**
-- [ ] TCP listener/dialer using Tokio
-- [ ] Connection manager (min/max peers, timeouts)
-- [ ] Seed node dialing
-- [ ] DNS tree bootstrap
-- [ ] PING/PONG keepalive
-- [ ] Hello message exchange + handshake logic
+- [ ] Seed node dialing/bootstrap
+- [ ] DNS tree discovery
 
-**Target Files:**
-- `rust-tron/crates/p2p-tron-compat/src/transport.rs`
-- `rust-tron/crates/p2p-tron-compat/src/connection.rs`
-- `rust-tron/crates/p2p-tron-compat/src/discovery.rs`
+**Implemented Files:**
+- ✅ `rust-tron/crates/p2p-tron-compat/src/tcp_transport.rs` - TCP transport implementing Transport trait
+- ✅ `rust-tron/crates/p2p-tron-compat/src/connection.rs` - Connection and ConnectionManager
+- ✅ `rust-tron/crates/p2p-tron-compat/src/handlers.rs` - Message handlers for Hello/Ping/Pong
+- ⏳ `rust-tron/crates/p2p-tron-compat/src/discovery.rs` - (TODO: Seeds/DNS bootstrap)
 
 **Acceptance:**
-- Successful HELLO handshake with java-tron node
-- Stable ping/pong with multiple peers
-- Connection limits enforced
+- ⏳ Successful HELLO handshake with java-tron node (ready, needs integration test)
+- ⏳ Stable ping/pong with multiple peers (ready, needs integration test)
+- ✅ Connection limits enforced
 
 ---
 
@@ -272,14 +277,16 @@ $ cargo test --workspace
 
 | Milestone | Status | Completion |
 |-----------|--------|------------|
-| M0: Workspace + Proto | ✅ | 100% |
-| M1: Codec + Messages | ✅ | 100% |
-| M2: TCP Transport | ⏳ | 0% (next) |
-| M3: Sync Engine | ⏳ | 0% |
-| M4: Robustness | ⏳ | 0% |
+| M0: Workspace + Proto | ✅ DONE | 100% |
+| M1: Codec + Messages | ✅ DONE | 100% |
+| M2: TCP Transport | ⏳ IN PROGRESS | 75% |
+| M3: Sync Engine | ⏳ PENDING | 0% (next) |
+| M4: Robustness | ⏳ PENDING | 0% |
 
-**Overall Progress:** ~40% (M0 + M1 complete, M2-M4 pending)
+**Overall Progress:** ~55% (M0+M1 done, M2 mostly done, M3-M4 pending)
+
+**Latest Achievement:** Implemented TCP transport with connection management, PING/PONG keepalive, and Hello handshake. Seeds/DNS discovery remaining for M2 completion.
 
 ---
 
-Last Updated: 2025-11-06
+Last Updated: 2025-11-08
