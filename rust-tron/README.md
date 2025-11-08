@@ -94,10 +94,10 @@ See [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md) for detailed progress
 **Completed:**
 - ✅ M0: Workspace structure + Proto generation
 - ✅ M1: Message codec + Core types
+- ✅ M2: TCP transport + Connection management + HELLO/PING/PONG
 
 **In Progress:**
-- ⏳ M2: TCP transport + Connection management
-- ⏳ M3: Sync engine implementation
+- ⏳ M3: Sync engine implementation (summary, handlers, message sending)
 
 ## Testing
 

@@ -168,30 +168,43 @@ rust-tron/
 
 ---
 
-### M3: Sync Engine (Client + Server)
+### ⏳ M3: Sync Engine (Client + Server) (IN PROGRESS)
 
-**Pending Implementation:**
-- [ ] Chain summary builder (sparse block ID summary)
-- [ ] SYNC_BLOCK_CHAIN request/response handlers
-- [ ] BLOCK_CHAIN_INVENTORY validation and queueing
-- [ ] FETCH_INV_DATA batching with per-peer windows
-- [ ] BLOCK receive ordering + validation + apply
+**Implemented:**
+- ✅ Chain summary builder (build_sync_request with exponential backoff)
+- ✅ SYNC_BLOCK_CHAIN client sending (trigger_sync in sync_loop)
+- ✅ SYNC_BLOCK_CHAIN server response handler (SyncBlockChainHandler)
+- ✅ BLOCK_CHAIN_INVENTORY client validation and queueing (BlockChainInventoryHandler)
+- ✅ FETCH_INV_DATA client sending with batching and windows (fetch_blocks in sync_loop)
+- ✅ FETCH_INV_DATA server handler (FetchInvDataHandler)
+- ✅ BLOCK receive handler (BlockHandler)
+- ✅ Outgoing message channel wiring (node event loop → connection_manager)
+- ✅ Timeout tracking and retry logic with exponential backoff
+- ✅ Per-peer queues (sync_block_to_fetch, sync_block_requested, block_just_received)
 
-**Target Files:**
-- `rust-tron/crates/sync/src/engine.rs`
-- `rust-tron/crates/sync/src/handlers.rs`
-- `rust-tron/crates/sync/src/summary.rs`
+**Pending:**
+- [ ] Full block validation (currently accepts all blocks)
+- [ ] Block application to chain state (currently logs only)
+- [ ] Integration testing with java-tron node
+- [ ] Golden-vector protocol tests
+
+**Implemented Files:**
+- ✅ `rust-tron/crates/sync/src/engine.rs` - SyncEngine with sync_loop, trigger_sync, fetch_blocks
+- ✅ `rust-tron/crates/sync/src/handlers.rs` - Message handlers + build_sync_request/build_fetch_request
+- ✅ `rust-tron/crates/sync/src/summary.rs` - Summary builder
+- ✅ `rust-tron/crates/node/src/main.rs` - Outgoing message handling task
 
 **Java Reference:**
-- `SyncService.java:1` - Summary building, fetch scheduling
-- `ChainInventoryMsgHandler.java:1` - Inventory validation
-- `FetchInvDataMsgHandler.java:1` - Block serving
-- `SyncBlockChainMsgHandler.java:1` - Summary request handling
+- `SyncService.java:1` - Summary building ✅, fetch scheduling ✅
+- `ChainInventoryMsgHandler.java:1` - Inventory validation ✅
+- `FetchInvDataMsgHandler.java:1` - Block serving ✅
+- `SyncBlockChainMsgHandler.java:1` - Summary request handling ✅
 
-**Acceptance:**
-- Rust node syncs blocks 0→N from java-tron node reliably
-- Logs show block application progress
-- Per-peer queues and windows respected
+**Acceptance (Partial):**
+- ✅ Sync messages can be sent and received
+- ✅ Per-peer queues and windows implemented
+- ⏳ End-to-end sync from java-tron node (requires integration testing)
+- ⏳ Block application progress (framework in place, needs full validation)
 
 ---
 
@@ -281,12 +294,19 @@ $ cargo test --workspace
 | M0: Workspace + Proto | ✅ DONE | 100% |
 | M1: Codec + Messages | ✅ DONE | 100% |
 | M2: TCP Transport | ✅ DONE | 100% |
-| M3: Sync Engine | ⏳ NEXT | 0% |
+| M3: Sync Engine | ⏳ IN PROGRESS | ~70% |
 | M4: Robustness | ⏳ PENDING | 0% |
 
-**Overall Progress:** ~60% (M0+M1+M2 complete, M3-M4 pending)
+**Overall Progress:** ~75% (M0+M1+M2 complete, M3 mostly complete, M4 pending)
 
-**Latest Achievement:** ✅ **M2 COMPLETED!** Full TCP transport with connection management, PING/PONG keepalive, Hello handshake, seed bootstrap, and DNS discovery framework. Node can now connect to peers and maintain connections!
+**Latest Achievement:** ⏳ **M3 IN PROGRESS!** Sync engine implemented with:
+- ✅ MessageTypes codes fixed to match java-tron exactly (critical interop fixes)
+- ✅ Bidirectional HELLO exchange
+- ✅ SYNC_BLOCK_CHAIN and FETCH_INV_DATA sending/receiving
+- ✅ Chain summary builder with exponential backoff
+- ✅ Per-peer queues and windowing
+- ✅ Timeout tracking and retry logic
+- ⏳ Pending: Full block validation and integration testing
 
 ---
 

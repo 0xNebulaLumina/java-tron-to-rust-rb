@@ -131,9 +131,9 @@ Definition of Done (WS11)
 - Evidence (logs/pcaps) that messages exchange correctly; no decode errors; framing confirmed.
 
 12) Documentation Hygiene
-- [ ] Reconcile `rust-tron/README.md` M2 status with `rust-tron/IMPLEMENTATION_STATUS.md`.
+- [x] Reconcile `rust-tron/README.md` M2 status with `rust-tron/IMPLEMENTATION_STATUS.md`.
 - [ ] Update README run instructions (config file, seeds, logging env var). Add a Troubleshooting section.
-- [ ] Add a short runbook: “connect to a seed and print sync status”.
+- [ ] Add a short runbook: "connect to a seed and print sync status".
 
 Definition of Done (WS12)
 - Docs accurately reflect current state; new users can run with a seed and observe behavior.
