@@ -36,6 +36,19 @@ pub struct PeerStats {
     pub bytes_sent: u64,
     pub bytes_received: u64,
     pub avg_latency: Option<Duration>,
+
+    /// Rate limiting: message count in current second
+    pub messages_this_second: usize,
+    /// Rate limiting: timestamp of current second window
+    pub rate_limit_window_start: Option<Instant>,
+
+    /// Backpressure: number of pending outbound messages
+    pub pending_messages: usize,
+
+    /// Retry tracking: number of connection retry attempts
+    pub connection_retry_count: usize,
+    /// Retry tracking: timestamp of last retry attempt
+    pub last_retry_time: Option<Instant>,
 }
 
 /// Per-peer sync state matching java-tron logic
@@ -72,6 +85,15 @@ pub struct SyncState {
 
     /// Fetch flag (ready to fetch more blocks)
     pub fetch_flag: bool,
+
+    /// Timestamp when last sync request was sent
+    pub last_sync_request_time: Option<Instant>,
+    /// Timestamp when last fetch request was sent
+    pub last_fetch_request_time: Option<Instant>,
+    /// Number of consecutive sync failures
+    pub sync_failure_count: usize,
+    /// Number of consecutive fetch failures
+    pub fetch_failure_count: usize,
 }
 
 impl Default for SyncState {
@@ -90,6 +112,10 @@ impl Default for SyncState {
             sync_block_requested: VecDeque::new(),
             block_just_received: VecDeque::new(),
             fetch_flag: false,
+            last_sync_request_time: None,
+            last_fetch_request_time: None,
+            sync_failure_count: 0,
+            fetch_failure_count: 0,
         }
     }
 }

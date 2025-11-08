@@ -23,3 +23,18 @@
 - rocksdb: 0.21
 - secp256k1: 0.28
 - async-trait: 0.1
+
+### Robustness Patterns
+- Use TimeoutTracker for request/response timeouts with configurable durations
+- Implement RetryPolicy with exponential backoff (base_delay * 2^retry_count)
+- Apply RateLimiter using token bucket algorithm (reset window per second)
+- Use BackpressureController with 80% threshold for applying backpressure
+- Track failure counts per peer and reset on success to avoid flapping
+- Timestamp all critical operations (last_sync_request_time, last_fetch_request_time)
+
+### Metrics Collection
+- Use Arc<RwLock<T>> for thread-safe metrics updates across async tasks
+- Separate metrics into logical categories (P2P, Sync, Block processing)
+- Record both counts and rates (total + per-second windows)
+- Track both success and failure paths for comprehensive visibility
+- Provide snapshot methods for non-blocking reads of metrics state

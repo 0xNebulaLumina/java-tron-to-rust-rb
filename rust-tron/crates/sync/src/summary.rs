@@ -244,6 +244,9 @@ mod tests {
             max_blocks_in_queue: 1000,
             sync_batch_size: 200,
             fetch_threshold: 50,
+            sync_timeout_secs: 120,
+            block_fetch_timeout_secs: 60,
+            max_sync_retries: 5,
         });
 
         let builder = SummaryBuilder::new(config);

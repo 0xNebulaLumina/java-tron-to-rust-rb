@@ -67,6 +67,26 @@ pub struct P2pConfig {
     /// Maximum frame size in bytes
     #[serde(default = "default_max_frame_size")]
     pub max_frame_size: usize,
+
+    /// Message response timeout in seconds
+    #[serde(default = "default_message_timeout")]
+    pub message_timeout_secs: u64,
+
+    /// Maximum retry attempts for failed connections
+    #[serde(default = "default_max_retries")]
+    pub max_retries: usize,
+
+    /// Retry backoff base in seconds (exponential backoff)
+    #[serde(default = "default_retry_backoff_base")]
+    pub retry_backoff_base_secs: u64,
+
+    /// Maximum messages per second per peer (rate limiting)
+    #[serde(default = "default_max_messages_per_sec")]
+    pub max_messages_per_sec: usize,
+
+    /// Maximum pending outbound messages per peer (backpressure)
+    #[serde(default = "default_max_pending_messages")]
+    pub max_pending_messages: usize,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -86,6 +106,18 @@ pub struct SyncConfig {
     /// Fetch threshold to trigger next fetch
     #[serde(default = "default_fetch_threshold")]
     pub fetch_threshold: usize,
+
+    /// Sync operation timeout in seconds
+    #[serde(default = "default_sync_timeout")]
+    pub sync_timeout_secs: u64,
+
+    /// Block fetch timeout in seconds
+    #[serde(default = "default_block_fetch_timeout")]
+    pub block_fetch_timeout_secs: u64,
+
+    /// Maximum sync retries before considering peer unresponsive
+    #[serde(default = "default_max_sync_retries")]
+    pub max_sync_retries: usize,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -141,6 +173,26 @@ fn default_max_frame_size() -> usize {
     32 * 1024 * 1024 // 32MB
 }
 
+fn default_message_timeout() -> u64 {
+    30 // 30 seconds
+}
+
+fn default_max_retries() -> usize {
+    3
+}
+
+fn default_retry_backoff_base() -> u64 {
+    2 // 2 seconds base, exponential: 2s, 4s, 8s, etc.
+}
+
+fn default_max_messages_per_sec() -> usize {
+    100 // Max 100 messages per second per peer
+}
+
+fn default_max_pending_messages() -> usize {
+    1000 // Max 1000 pending messages per peer
+}
+
 fn default_max_blocks_per_fetch() -> usize {
     100
 }
@@ -155,6 +207,18 @@ fn default_sync_batch_size() -> usize {
 
 fn default_fetch_threshold() -> usize {
     50
+}
+
+fn default_sync_timeout() -> u64 {
+    120 // 2 minutes
+}
+
+fn default_block_fetch_timeout() -> u64 {
+    60 // 1 minute
+}
+
+fn default_max_sync_retries() -> usize {
+    5
 }
 
 fn default_data_dir() -> PathBuf {
@@ -184,12 +248,20 @@ impl Default for Config {
                 ping_interval_secs: default_ping_interval(),
                 frame_codec: default_frame_codec(),
                 max_frame_size: default_max_frame_size(),
+                message_timeout_secs: default_message_timeout(),
+                max_retries: default_max_retries(),
+                retry_backoff_base_secs: default_retry_backoff_base(),
+                max_messages_per_sec: default_max_messages_per_sec(),
+                max_pending_messages: default_max_pending_messages(),
             },
             sync: SyncConfig {
                 max_blocks_per_fetch: default_max_blocks_per_fetch(),
                 max_blocks_in_queue: default_max_blocks_in_queue(),
                 sync_batch_size: default_sync_batch_size(),
                 fetch_threshold: default_fetch_threshold(),
+                sync_timeout_secs: default_sync_timeout(),
+                block_fetch_timeout_secs: default_block_fetch_timeout(),
+                max_sync_retries: default_max_sync_retries(),
             },
             storage: StorageConfig {
                 data_dir: default_data_dir(),

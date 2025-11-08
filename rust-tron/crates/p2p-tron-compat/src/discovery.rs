@@ -189,6 +189,11 @@ mod tests {
             ping_interval_secs: 30,
             frame_codec: "U32BE".to_string(),
             max_frame_size: 32 * 1024 * 1024,
+            message_timeout_secs: 30,
+            max_retries: 3,
+            retry_backoff_base_secs: 2,
+            max_messages_per_sec: 100,
+            max_pending_messages: 1000,
         });
 
         let discovery = Discovery::new(config);
@@ -215,6 +220,11 @@ mod tests {
             ping_interval_secs: 30,
             frame_codec: "U32BE".to_string(),
             max_frame_size: 32 * 1024 * 1024,
+            message_timeout_secs: 30,
+            max_retries: 3,
+            retry_backoff_base_secs: 2,
+            max_messages_per_sec: 100,
+            max_pending_messages: 1000,
         });
 
         let discovery = Discovery::new(config);

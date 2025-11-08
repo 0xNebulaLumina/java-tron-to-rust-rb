@@ -1,10 +1,13 @@
 use std::collections::HashMap;
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use tokio::time::interval;
 use tron_chain_adapter::ChainAdapter;
 use tron_config::SyncConfig;
-use tron_p2p_core::{Message, Peer, PeerManager, PeerState};
+use tron_p2p_core::{
+    BackpressureController, Message, Peer, PeerManager, PeerState, RateLimiter, RetryPolicy,
+    TimeoutTracker,
+};
 use tron_types::{BlockId, PeerId};
 use tracing::{debug, info, warn};
 
@@ -23,10 +26,19 @@ pub struct SyncEngine {
     inventory_handler: BlockChainInventoryHandler,
     fetch_handler: FetchInvDataHandler,
     block_handler: BlockHandler,
+
+    // Robustness components
+    sync_timeout_tracker: TimeoutTracker,
+    fetch_timeout_tracker: TimeoutTracker,
+    retry_policy: RetryPolicy,
 }
 
 impl SyncEngine {
     pub fn new(config: SyncConfig, peer_manager: Arc<PeerManager>) -> Self {
+        let sync_timeout = config.sync_timeout_secs;
+        let fetch_timeout = config.block_fetch_timeout_secs;
+        let max_retries = config.max_sync_retries;
+
         let config = Arc::new(config);
         let summary_builder = Arc::new(SummaryBuilder::new(config.clone()));
 
@@ -38,6 +50,10 @@ impl SyncEngine {
             inventory_handler: BlockChainInventoryHandler::new(summary_builder),
             fetch_handler: FetchInvDataHandler::new(),
             block_handler: BlockHandler::new(),
+
+            sync_timeout_tracker: TimeoutTracker::new(sync_timeout),
+            fetch_timeout_tracker: TimeoutTracker::new(fetch_timeout),
+            retry_policy: RetryPolicy::new(max_retries, 2),
         }
     }
 
@@ -168,11 +184,50 @@ impl SyncEngine {
                 continue;
             }
 
+            // Check for fetch timeout
+            let timed_out = {
+                let sync_state = peer.sync_state.read();
+                self.fetch_timeout_tracker
+                    .is_timed_out(sync_state.last_fetch_request_time)
+            };
+
+            if timed_out {
+                warn!("Fetch timeout for peer {}", peer.id);
+                let mut sync_state = peer.sync_state.write();
+                sync_state.fetch_failure_count += 1;
+
+                // Check if should retry
+                if !self.retry_policy.should_retry(sync_state.fetch_failure_count) {
+                    warn!(
+                        "Max fetch retries exceeded for peer {}, disconnecting",
+                        peer.id
+                    );
+                    peer.set_state(PeerState::Disconnected);
+                    continue;
+                }
+
+                // Return requested blocks to fetch queue for retry
+                while let Some(block_id) = sync_state.sync_block_requested.pop_front() {
+                    sync_state.sync_block_to_fetch.push_front(block_id);
+                }
+                sync_state.last_fetch_request_time = None;
+            }
+
             let (can_fetch, blocks_to_fetch) = {
                 let sync_state = peer.sync_state.read();
 
                 if !sync_state.fetch_flag {
                     continue;
+                }
+
+                // Check retry backoff
+                if sync_state.fetch_failure_count > 0 {
+                    if !self
+                        .retry_policy
+                        .can_retry_now(sync_state.fetch_failure_count, sync_state.last_fetch_request_time)
+                    {
+                        continue; // Still in backoff period
+                    }
                 }
 
                 // Calculate how many blocks we can request
@@ -195,19 +250,25 @@ impl SyncEngine {
             };
 
             if can_fetch {
+                if peer.sync_state.read().fetch_failure_count > 0 {
+                    self.retry_policy
+                        .log_retry(&peer.id, peer.sync_state.read().fetch_failure_count, "block fetch");
+                }
+
                 info!(
                     "Fetching {} blocks from peer {}",
                     blocks_to_fetch.len(),
                     peer.id
                 );
 
-                // Mark as requested
+                // Mark as requested and set timestamp
                 {
                     let mut sync_state = peer.sync_state.write();
                     for block_id in &blocks_to_fetch {
                         sync_state.sync_block_to_fetch.retain(|id| id != block_id);
                         sync_state.sync_block_requested.push_back(*block_id);
                     }
+                    sync_state.last_fetch_request_time = Some(Instant::now());
                 }
 
                 // Build and send FETCH_INV_DATA
@@ -242,6 +303,13 @@ impl SyncEngine {
                     peer.id
                 );
 
+                // Reset failure counters on successful receive
+                {
+                    let mut sync_state = peer.sync_state.write();
+                    sync_state.fetch_failure_count = 0;
+                    sync_state.last_fetch_request_time = None;
+                }
+
                 // Check if sync is complete
                 let sync_complete = {
                     let sync_state = peer.sync_state.read();
@@ -257,6 +325,7 @@ impl SyncEngine {
                         let mut sync_state = peer.sync_state.write();
                         sync_state.need_sync_from_peer = false;
                         sync_state.fetch_flag = false;
+                        sync_state.sync_failure_count = 0;
                     }
                 }
             }
