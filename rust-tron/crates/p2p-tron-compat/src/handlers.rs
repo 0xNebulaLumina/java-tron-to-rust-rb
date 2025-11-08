@@ -92,10 +92,23 @@ impl MessageHandler {
         let peer_version = hello.version;
         debug!("Peer {} version: {}", peer_id, peer_version);
 
+        // TODO: Validate network/version/genesis/solid/head; on mismatch, disconnect with mapped ReasonCode
+        // For now, accept all versions for Phase 1 testing
+
         debug!("HELLO accepted from {}", peer_id);
 
-        // Don't respond with our HELLO here - that should be sent during handshake initiation
-        Ok(None)
+        // Respond with our HELLO for bidirectional exchange
+        // TODO: In full implementation, get chain state from ChainAdapter for genesis/solid/head
+        // For Phase 1, use dummy values to establish basic handshake
+        let listen_addr = "0.0.0.0:18888".parse().unwrap();  // Default Tron P2P port
+        let genesis_id = tron_types::Hash::new([0u8; 32]);
+        let solid_id = tron_types::Hash::new([0u8; 32]);
+        let head_id = tron_types::Hash::new([0u8; 32]);
+
+        let response = self.create_hello(listen_addr, &genesis_id, &solid_id, &head_id);
+        debug!("Sending HELLO response to {}", peer_id);
+
+        Ok(Some(response))
     }
 
     /// Handle PING message - respond with PONG

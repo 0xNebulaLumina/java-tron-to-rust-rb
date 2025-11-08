@@ -15,69 +15,111 @@ pub enum Message {
     SyncBlockChain(ChainInventory),
     BlockChainInventory(ChainInventory),
     FetchInvData(Inventory),
+    FetchBlockHeaders(Inventory),
     Block(Block),
+    Blocks(Bytes),                      // BLOCKS (0x04) - batch blocks
+    BlockHeaders(Bytes),                // BLOCKHEADERS (0x05)
     Inventory(Inventory),
+    BlockInventory(Inventory),          // BLOCK_INVENTORY (0x12)
 
     // Transaction messages (parse but don't serve in phase 1)
     Trx(Transaction),
+    Trxs(Bytes),                        // TRXS (0x03) - batch transactions
     TrxInventory(Inventory),
 
     // PBFT messages (parse but ignore in phase 1)
     PbftCommit(Bytes),
-    PbftSrl(Bytes),
+    PbftMsg(Bytes),                     // PBFT_MSG (0x34)
 
     // Item not found
     ItemNotFound(Inventory),
 
-    // Unknown/future message types
+    // Discovery messages
+    DiscoverPing(Bytes),
+    DiscoverPong(Bytes),
+    DiscoverFindPeer(Bytes),
+    DiscoverPeers(Bytes),
+
+    // Unknown/future message types - preserves original type byte
     Unknown { msg_type: u8, data: Bytes },
 }
 
 impl Message {
     /// Get the message type code
-    pub fn message_type(&self) -> MessageType {
+    /// For Unknown messages, returns None since we don't have a valid MessageType
+    pub fn message_type(&self) -> Option<MessageType> {
         match self {
-            Self::Trx(_) => MessageType::Trx,
-            Self::Block(_) => MessageType::Block,
-            Self::TrxInventory(_) => MessageType::TrxInventory,
-            Self::Inventory(_) => MessageType::Inventory,
-            Self::FetchInvData(_) => MessageType::FetchInvData,
-            Self::SyncBlockChain(_) => MessageType::SyncBlockChain,
-            Self::BlockChainInventory(_) => MessageType::BlockChainInventory,
-            Self::ItemNotFound(_) => MessageType::ItemNotFound,
-            Self::PbftCommit(_) => MessageType::PbftCommitMsg,
-            Self::PbftSrl(_) => MessageType::PbftSrlMsg,
-            Self::Hello(_) => MessageType::P2pHello,
-            Self::Disconnect(_) => MessageType::P2pDisconnect,
-            Self::Ping(_) => MessageType::P2pPing,
-            Self::Pong(_) => MessageType::P2pPong,
-            Self::Unknown { msg_type, .. } => {
-                MessageType::from_u8(*msg_type).unwrap_or(MessageType::P2pDisconnect)
-            }
+            Self::Trx(_) => Some(MessageType::Trx),
+            Self::Block(_) => Some(MessageType::Block),
+            Self::Trxs(_) => Some(MessageType::Trxs),
+            Self::Blocks(_) => Some(MessageType::Blocks),
+            Self::BlockHeaders(_) => Some(MessageType::BlockHeaders),
+            Self::TrxInventory(_) => Some(MessageType::TrxInventory),
+            Self::BlockInventory(_) => Some(MessageType::BlockInventory),
+            Self::Inventory(_) => Some(MessageType::Inventory),
+            Self::FetchInvData(_) => Some(MessageType::FetchInvData),
+            Self::FetchBlockHeaders(_) => Some(MessageType::FetchBlockHeaders),
+            Self::SyncBlockChain(_) => Some(MessageType::SyncBlockChain),
+            Self::BlockChainInventory(_) => Some(MessageType::BlockChainInventory),
+            Self::ItemNotFound(_) => Some(MessageType::ItemNotFound),
+            Self::PbftCommit(_) => Some(MessageType::PbftCommitMsg),
+            Self::PbftMsg(_) => Some(MessageType::PbftMsg),
+            Self::Hello(_) => Some(MessageType::P2pHello),
+            Self::Disconnect(_) => Some(MessageType::P2pDisconnect),
+            Self::Ping(_) => Some(MessageType::P2pPing),
+            Self::Pong(_) => Some(MessageType::P2pPong),
+            Self::DiscoverPing(_) => Some(MessageType::DiscoverPing),
+            Self::DiscoverPong(_) => Some(MessageType::DiscoverPong),
+            Self::DiscoverFindPeer(_) => Some(MessageType::DiscoverFindPeer),
+            Self::DiscoverPeers(_) => Some(MessageType::DiscoverPeers),
+            Self::Unknown { .. } => None, // Unknown preserves original type in encode
         }
     }
 
     /// Encode message to bytes (type byte + protobuf payload)
     pub fn encode(&self) -> Result<Bytes, prost::EncodeError> {
-        let msg_type = self.message_type().as_u8();
         let mut buf = Vec::with_capacity(1024);
-        buf.push(msg_type);
 
+        // For Unknown messages, preserve the original type byte
         match self {
-            Self::Hello(msg) => msg.encode(&mut buf)?,
-            Self::Disconnect(msg) => msg.encode(&mut buf)?,
-            Self::Ping(msg) => msg.encode(&mut buf)?,
-            Self::Pong(msg) => msg.encode(&mut buf)?,
-            Self::SyncBlockChain(msg) => msg.encode(&mut buf)?,
-            Self::BlockChainInventory(msg) => msg.encode(&mut buf)?,
-            Self::FetchInvData(msg) => msg.encode(&mut buf)?,
-            Self::Block(msg) => msg.encode(&mut buf)?,
-            Self::Inventory(msg) => msg.encode(&mut buf)?,
-            Self::Trx(msg) => msg.encode(&mut buf)?,
-            Self::TrxInventory(msg) => msg.encode(&mut buf)?,
-            Self::ItemNotFound(msg) => msg.encode(&mut buf)?,
-            Self::PbftCommit(data) | Self::PbftSrl(data) => buf.extend_from_slice(data),
-            Self::Unknown { data, .. } => buf.extend_from_slice(data),
+            Self::Unknown { msg_type, data } => {
+                buf.push(*msg_type);
+                buf.extend_from_slice(data);
+            }
+            _ => {
+                // For known messages, use the MessageType enum
+                let msg_type = self.message_type()
+                    .expect("Known message should have MessageType")
+                    .as_u8();
+                buf.push(msg_type);
+
+                match self {
+                    Self::Hello(msg) => msg.encode(&mut buf)?,
+                    Self::Disconnect(msg) => msg.encode(&mut buf)?,
+                    Self::Ping(msg) => msg.encode(&mut buf)?,
+                    Self::Pong(msg) => msg.encode(&mut buf)?,
+                    Self::SyncBlockChain(msg) => msg.encode(&mut buf)?,
+                    Self::BlockChainInventory(msg) => msg.encode(&mut buf)?,
+                    Self::FetchInvData(msg) => msg.encode(&mut buf)?,
+                    Self::FetchBlockHeaders(msg) => msg.encode(&mut buf)?,
+                    Self::Block(msg) => msg.encode(&mut buf)?,
+                    Self::Inventory(msg) => msg.encode(&mut buf)?,
+                    Self::BlockInventory(msg) => msg.encode(&mut buf)?,
+                    Self::Trx(msg) => msg.encode(&mut buf)?,
+                    Self::TrxInventory(msg) => msg.encode(&mut buf)?,
+                    Self::ItemNotFound(msg) => msg.encode(&mut buf)?,
+                    Self::Blocks(data)
+                    | Self::Trxs(data)
+                    | Self::BlockHeaders(data)
+                    | Self::PbftCommit(data)
+                    | Self::PbftMsg(data)
+                    | Self::DiscoverPing(data)
+                    | Self::DiscoverPong(data)
+                    | Self::DiscoverFindPeer(data)
+                    | Self::DiscoverPeers(data) => buf.extend_from_slice(data),
+                    Self::Unknown { .. } => unreachable!("Handled above"),
+                }
+            }
         }
 
         Ok(Bytes::from(buf))
@@ -94,42 +136,57 @@ impl Message {
         let msg_type = data[0];
         let payload = &data[1..];
 
-        let msg_type_enum = MessageType::from_u8(msg_type)
-            .ok_or_else(|| crate::P2pError::InvalidMessageType(msg_type))?;
-
-        let message = match msg_type_enum {
-            MessageType::P2pHello => {
-                Self::Hello(HelloMessage::decode(payload)?)
+        // Try to decode as a known message type
+        let message = if let Some(msg_type_enum) = MessageType::from_u8(msg_type) {
+            match msg_type_enum {
+                MessageType::P2pHello => {
+                    Self::Hello(HelloMessage::decode(payload)?)
+                }
+                MessageType::P2pDisconnect => {
+                    Self::Disconnect(DisconnectMessage::decode(payload)?)
+                }
+                MessageType::P2pPing => Self::Ping(PingMessage::decode(payload)?),
+                MessageType::P2pPong => Self::Pong(PongMessage::decode(payload)?),
+                MessageType::SyncBlockChain => {
+                    Self::SyncBlockChain(ChainInventory::decode(payload)?)
+                }
+                MessageType::BlockChainInventory => {
+                    Self::BlockChainInventory(ChainInventory::decode(payload)?)
+                }
+                MessageType::FetchInvData => {
+                    Self::FetchInvData(Inventory::decode(payload)?)
+                }
+                MessageType::FetchBlockHeaders => {
+                    Self::FetchBlockHeaders(Inventory::decode(payload)?)
+                }
+                MessageType::Block => Self::Block(Block::decode(payload)?),
+                MessageType::Blocks => Self::Blocks(Bytes::copy_from_slice(payload)),
+                MessageType::BlockHeaders => Self::BlockHeaders(Bytes::copy_from_slice(payload)),
+                MessageType::Inventory => Self::Inventory(Inventory::decode(payload)?),
+                MessageType::BlockInventory => {
+                    Self::BlockInventory(Inventory::decode(payload)?)
+                }
+                MessageType::Trx => Self::Trx(Transaction::decode(payload)?),
+                MessageType::Trxs => Self::Trxs(Bytes::copy_from_slice(payload)),
+                MessageType::TrxInventory => {
+                    Self::TrxInventory(Inventory::decode(payload)?)
+                }
+                MessageType::ItemNotFound => {
+                    Self::ItemNotFound(Inventory::decode(payload)?)
+                }
+                MessageType::PbftCommitMsg => Self::PbftCommit(Bytes::copy_from_slice(payload)),
+                MessageType::PbftMsg => Self::PbftMsg(Bytes::copy_from_slice(payload)),
+                MessageType::DiscoverPing => Self::DiscoverPing(Bytes::copy_from_slice(payload)),
+                MessageType::DiscoverPong => Self::DiscoverPong(Bytes::copy_from_slice(payload)),
+                MessageType::DiscoverFindPeer => Self::DiscoverFindPeer(Bytes::copy_from_slice(payload)),
+                MessageType::DiscoverPeers => Self::DiscoverPeers(Bytes::copy_from_slice(payload)),
             }
-            MessageType::P2pDisconnect => {
-                Self::Disconnect(DisconnectMessage::decode(payload)?)
-            }
-            MessageType::P2pPing => Self::Ping(PingMessage::decode(payload)?),
-            MessageType::P2pPong => Self::Pong(PongMessage::decode(payload)?),
-            MessageType::SyncBlockChain => {
-                Self::SyncBlockChain(ChainInventory::decode(payload)?)
-            }
-            MessageType::BlockChainInventory => {
-                Self::BlockChainInventory(ChainInventory::decode(payload)?)
-            }
-            MessageType::FetchInvData => {
-                Self::FetchInvData(Inventory::decode(payload)?)
-            }
-            MessageType::Block => Self::Block(Block::decode(payload)?),
-            MessageType::Inventory => Self::Inventory(Inventory::decode(payload)?),
-            MessageType::Trx => Self::Trx(Transaction::decode(payload)?),
-            MessageType::TrxInventory => {
-                Self::TrxInventory(Inventory::decode(payload)?)
-            }
-            MessageType::ItemNotFound => {
-                Self::ItemNotFound(Inventory::decode(payload)?)
-            }
-            MessageType::PbftCommitMsg => Self::PbftCommit(Bytes::copy_from_slice(payload)),
-            MessageType::PbftSrlMsg => Self::PbftSrl(Bytes::copy_from_slice(payload)),
-            _ => Self::Unknown {
+        } else {
+            // Unknown message type - preserve it for passthrough
+            Self::Unknown {
                 msg_type,
                 data: Bytes::copy_from_slice(payload),
-            },
+            }
         };
 
         Ok(message)
@@ -154,9 +211,59 @@ mod tests {
     #[test]
     fn test_message_type_extraction() {
         let hello = Message::Hello(HelloMessage::default());
-        assert_eq!(hello.message_type(), MessageType::P2pHello);
+        assert_eq!(hello.message_type(), Some(MessageType::P2pHello));
 
         let block = Message::Block(Block::default());
-        assert_eq!(block.message_type(), MessageType::Block);
+        assert_eq!(block.message_type(), Some(MessageType::Block));
+    }
+
+    #[test]
+    fn test_unknown_message_preserves_type() {
+        // Create an unknown message with type 0xFF
+        let unknown_type = 0xFF;
+        let payload = vec![1, 2, 3, 4];
+        let unknown = Message::Unknown {
+            msg_type: unknown_type,
+            data: Bytes::from(payload.clone()),
+        };
+
+        // message_type() should return None for unknown
+        assert_eq!(unknown.message_type(), None);
+
+        // Encode should preserve the original type byte
+        let encoded = unknown.encode().unwrap();
+        assert_eq!(encoded[0], unknown_type);
+        assert_eq!(&encoded[1..], &payload[..]);
+
+        // Decode should recreate the Unknown variant
+        let decoded = Message::decode(&encoded).unwrap();
+        match decoded {
+            Message::Unknown { msg_type, data } => {
+                assert_eq!(msg_type, unknown_type);
+                assert_eq!(data.as_ref(), &payload[..]);
+            }
+            _ => panic!("Expected Unknown variant"),
+        }
+    }
+
+    #[test]
+    fn test_all_message_types_roundtrip() {
+        // Test critical message types with correct codes
+        let test_cases = vec![
+            (MessageType::ItemNotFound, 0x10),
+            (MessageType::FetchBlockHeaders, 0x11),
+            (MessageType::BlockInventory, 0x12),
+            (MessageType::TrxInventory, 0x13),
+            (MessageType::PbftCommitMsg, 0x14),
+            (MessageType::P2pHello, 0x20),
+            (MessageType::DiscoverFindPeer, 0x32),
+            (MessageType::PbftMsg, 0x34),
+        ];
+
+        for (msg_type, expected_code) in test_cases {
+            assert_eq!(msg_type.as_u8(), expected_code);
+            let recovered = MessageType::from_u8(expected_code).unwrap();
+            assert_eq!(recovered, msg_type);
+        }
     }
 }

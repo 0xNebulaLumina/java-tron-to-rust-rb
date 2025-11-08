@@ -26,16 +26,16 @@ Date: 2025-11-08
 **Workstreams and TODOs**
 
 1) Protocol Parity (MessageTypes + Protobuf)
-- [ ] Align `MessageType` numeric values to java-tron exactly (source of truth: `java-tron/chainbase/src/main/java/org/tron/core/net/message/MessageTypes.java`).
+- [x] Align `MessageType` numeric values to java-tron exactly (source of truth: `java-tron/chainbase/src/main/java/org/tron/core/net/message/MessageTypes.java`).
   - Map precisely:
     - `TRX = 0x01`, `BLOCK = 0x02`, `TRXS = 0x03`, `BLOCKS = 0x04`, `BLOCKHEADERS = 0x05`
     - `INVENTORY = 0x06`, `FETCH_INV_DATA = 0x07`, `SYNC_BLOCK_CHAIN = 0x08`, `BLOCK_CHAIN_INVENTORY = 0x09`
     - `ITEM_NOT_FOUND = 0x10`, `FETCH_BLOCK_HEADERS = 0x11`, `BLOCK_INVENTORY = 0x12`, `TRX_INVENTORY = 0x13`, `PBFT_COMMIT_MSG = 0x14`
     - `P2P_HELLO = 0x20`, `P2P_DISCONNECT = 0x21`, `P2P_PING = 0x22`, `P2P_PONG = 0x23`
     - `DISCOVER_PING = 0x30`, `DISCOVER_PONG = 0x31`, `DISCOVER_FIND_PEER = 0x32`, `DISCOVER_PEERS = 0x33`, `PBFT_MSG = 0x34`
-- [ ] Update `tron-p2p-core::Message` variants and encode/decode to reflect the above. Keep an `Unknown { msg_type, data }` passthrough.
-- [ ] Ensure `Unknown` never re-encodes as a different type; preserve original type byte on encode.
-- [ ] Add unit tests asserting every mapped code round-trips `u8 <-> enum` and matches the java constants we adopt.
+- [x] Update `tron-p2p-core::Message` variants and encode/decode to reflect the above. Keep an `Unknown { msg_type, data }` passthrough.
+- [x] Ensure `Unknown` never re-encodes as a different type; preserve original type byte on encode.
+- [x] Add unit tests asserting every mapped code round-trips `u8 <-> enum` and matches the java constants we adopt.
 - [ ] Golden-vector tests: construct Hello/Inventory/ChainInventory/FETCH messages as raw bytes (using prost output) with the correct type byte and assert decode/encode round-trip identity.
 - [ ] Protobuf: continue to generate from `java-tron/protocol/src/main/protos/`; add tests for selected messages to ensure field presence and defaults align (e.g., `HelloMessage` `from`, `version`, `block ids`).
 
@@ -43,22 +43,22 @@ Definition of Done (WS1)
 - All message codes match java-tron; codec tests pass; no accidental remapping for unknown types; golden-vector tests in place.
 
 2) Handshake & Identity (HELLO, Ping/Pong)
-- [ ] Inbound HELLO: respond (if we didn’t initiate) with our HELLO after validation.
+- [x] Inbound HELLO: respond (if we didn't initiate) with our HELLO after validation.
 - [ ] Validate network/version/genesis/solid/head; on mismatch, disconnect with mapped `ReasonCode`.
 - [ ] Fill `HelloMessage.from.node_id` with a stable node ID; design simple persistent node identity (e.g., load/save to data dir) for Phase 1.
-- [ ] Record peer head/solid/genesis IDs and numbers from HELLO into `Peer.sync_state`.
-- [ ] Keepalive: ensure PING → PONG response path is reliable under load; maintain latency metric.
+- [x] Record peer head/solid/genesis IDs and numbers from HELLO into `Peer.sync_state`.
+- [x] Keepalive: ensure PING → PONG response path is reliable under load; maintain latency metric.
 
 Definition of Done (WS2)
 - Bidirectional HELLO works; invalid peers get proper disconnect; node ID persists; ping latency tracked.
 
 3) Transport Wiring (Node ↔ Transport ↔ Sync)
-- [ ] In `tron-node`, wire transport `events()` to pass messages to `SyncEngine` and send any returned responses via `Transport::send(peer, msg)`.
-- [ ] Implement sends from engine for:
-  - [ ] `SYNC_BLOCK_CHAIN` request to candidate peers
-  - [ ] `FETCH_INV_DATA` requests for queued block IDs
-- [ ] Avoid duplicating `PeerManager`: use the transport’s peer tracking (or pass a shared instance) so engine/handlers reference the same peers.
-- [ ] Ensure connection lifecycle emits `NewConnection` early enough to seed `Peer` objects for sync.
+- [x] In `tron-node`, wire transport `events()` to pass messages to `SyncEngine` and send any returned responses via `Transport::send(peer, msg)`.
+- [x] Implement sends from engine for:
+  - [x] `SYNC_BLOCK_CHAIN` request to candidate peers
+  - [x] `FETCH_INV_DATA` requests for queued block IDs
+- [x] Avoid duplicating `PeerManager`: use the transport's peer tracking (or pass a shared instance) so engine/handlers reference the same peers.
+- [x] Ensure connection lifecycle emits `NewConnection` early enough to seed `Peer` objects for sync.
 
 Definition of Done (WS3)
 - Messages produced by sync/handlers are actually sent; peer state is shared (no duplicate managers); can observe SYNC → INVENTORY → FETCH messages on the wire.

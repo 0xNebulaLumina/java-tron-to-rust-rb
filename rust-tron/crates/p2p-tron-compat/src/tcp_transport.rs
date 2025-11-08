@@ -57,7 +57,10 @@ impl TcpTransport {
     async fn handle_connection_event(&self, event: ConnectionEvent) {
         match event {
             ConnectionEvent::MessageReceived { peer_id, message } => {
-                debug!("Transport received message from {}: {:?}", peer_id, message.message_type());
+                let msg_type = message.message_type()
+                    .map(|t| format!("{:?}", t))
+                    .unwrap_or_else(|| "Unknown".to_string());
+                debug!("Transport received message from {}: {}", peer_id, msg_type);
 
                 // Handle protocol messages (Hello, Ping, Pong)
                 match self.message_handler.handle_message(&peer_id, message.clone()).await {
@@ -210,6 +213,16 @@ impl TcpTransport {
         peer.set_state(PeerState::Synced); // Should be updated after HELLO exchange
 
         Ok(peer_id)
+    }
+
+    /// Send a message to a peer
+    pub fn send(&self, peer_id: &PeerId, message: Message) -> Result<(), P2pError> {
+        self.connection_manager.send(peer_id, message)
+    }
+
+    /// Get a reference to the connection manager (for advanced use)
+    pub fn connection_manager(&self) -> &Arc<ConnectionManager> {
+        &self.connection_manager
     }
 }
 

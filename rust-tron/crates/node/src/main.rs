@@ -63,6 +63,10 @@ async fn main() -> anyhow::Result<()> {
     let peer_manager = Arc::new(PeerManager::new());
     let sync_engine = Arc::new(SyncEngine::new(config.sync.clone(), peer_manager.clone()));
 
+    // Create channel for sync engine outgoing messages
+    let (sync_outgoing_tx, mut sync_outgoing_rx) = tokio::sync::mpsc::unbounded_channel();
+    sync_engine.set_outgoing_sender(sync_outgoing_tx);
+
     tracing::info!("Sync engine initialized");
     tracing::info!("");
     tracing::info!("Node is running. Press Ctrl+C to stop.");
@@ -75,10 +79,22 @@ async fn main() -> anyhow::Result<()> {
         sync_engine_clone.sync_loop(sync_chain).await;
     });
 
+    // Spawn task to handle outgoing sync messages
+    let outgoing_connection_manager = transport.connection_manager().clone();
+    let outgoing_handle = tokio::spawn(async move {
+        while let Some(outgoing) = sync_outgoing_rx.recv().await {
+            tracing::debug!("Sending sync message to peer {}", outgoing.peer_id);
+            if let Err(e) = outgoing_connection_manager.send(&outgoing.peer_id, outgoing.message) {
+                tracing::warn!("Failed to send sync message to {}: {}", outgoing.peer_id, e);
+            }
+        }
+    });
+
     // Main event loop - handle transport events and route to sync engine
     let event_chain = chain_adapter.clone();
     let event_sync_engine = sync_engine.clone();
     let event_peer_manager = peer_manager.clone();
+    let event_connection_manager = transport.connection_manager().clone();
     let event_loop_handle = tokio::spawn(async move {
         let mut events = transport.events();
 
@@ -89,7 +105,10 @@ async fn main() -> anyhow::Result<()> {
 
                     match event {
                         TransportEvent::Message { peer_id, message } => {
-                            tracing::debug!("Received message from {}: {:?}", peer_id, message.message_type());
+                            let msg_type = message.message_type()
+                                .map(|t| format!("{:?}", t))
+                                .unwrap_or_else(|| "Unknown".to_string());
+                            tracing::debug!("Received message from {}: {}", peer_id, msg_type);
 
                             // Route message to sync engine
                             let responses = event_sync_engine
@@ -97,14 +116,15 @@ async fn main() -> anyhow::Result<()> {
                                 .await;
 
                             // Send any response messages
-                            // TODO: Implement transport.send() when available
-                            if !responses.is_empty() {
-                                tracing::debug!("Generated {} response messages", responses.len());
+                            for response in responses {
+                                if let Err(e) = event_connection_manager.send(&peer_id, response) {
+                                    tracing::warn!("Failed to send response to {}: {}", peer_id, e);
+                                }
                             }
                         }
                         TransportEvent::NewConnection { peer_id, addr } => {
                             tracing::info!("New connection from peer {} at {}", peer_id, addr);
-                            // TODO: Create Peer object and add to peer_manager
+                            // Peer is already created by transport, just log
                         }
                         TransportEvent::Disconnected { peer_id } => {
                             tracing::info!("Peer disconnected: {}", peer_id);
@@ -124,6 +144,7 @@ async fn main() -> anyhow::Result<()> {
 
     // Cancel background tasks
     sync_loop_handle.abort();
+    outgoing_handle.abort();
     event_loop_handle.abort();
 
     Ok(())

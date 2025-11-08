@@ -127,7 +127,10 @@ impl ConnectionHandler {
                 Some(result) = stream.next() => {
                     match result {
                         Ok(message) => {
-                            debug!("Received message from {}: {:?}", peer_id, message.message_type());
+                            let msg_type = message.message_type()
+                                .map(|t| format!("{:?}", t))
+                                .unwrap_or_else(|| "Unknown".to_string());
+                            debug!("Received message from {}: {}", peer_id, msg_type);
                             self.connection.peer.update_message_stats(false, 0);
 
                             // Send event to transport
@@ -161,7 +164,10 @@ impl ConnectionHandler {
 
                 // Outgoing messages to peer
                 Some(message) = self.rx_outgoing.recv() => {
-                    debug!("Sending message to {}: {:?}", peer_id, message.message_type());
+                    let msg_type = message.message_type()
+                        .map(|t| format!("{:?}", t))
+                        .unwrap_or_else(|| "Unknown".to_string());
+                    debug!("Sending message to {}: {}", peer_id, msg_type);
 
                     if let Err(e) = sink.send(message).await {
                         error!("Error sending message to {}: {}", peer_id, e);

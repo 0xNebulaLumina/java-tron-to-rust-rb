@@ -1,7 +1,9 @@
+use parking_lot::Mutex;
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use tokio::time::interval;
+use tokio::sync::mpsc;
 use tron_chain_adapter::ChainAdapter;
 use tron_config::SyncConfig;
 use tron_p2p_core::{
@@ -12,9 +14,16 @@ use tron_types::{BlockId, PeerId};
 use tracing::{debug, info, warn};
 
 use crate::{
-    build_fetch_request, BlockChainInventoryHandler, BlockHandler, FetchInvDataHandler,
-    SummaryBuilder, SyncBlockChainHandler,
+    build_fetch_request, build_sync_request, BlockChainInventoryHandler, BlockHandler,
+    FetchInvDataHandler, SummaryBuilder, SyncBlockChainHandler,
 };
+
+/// Message to send to a peer
+#[derive(Debug, Clone)]
+pub struct OutgoingMessage {
+    pub peer_id: PeerId,
+    pub message: Message,
+}
 
 /// Main synchronization engine
 /// Reference: java-tron SyncService.java
@@ -31,6 +40,9 @@ pub struct SyncEngine {
     sync_timeout_tracker: TimeoutTracker,
     fetch_timeout_tracker: TimeoutTracker,
     retry_policy: RetryPolicy,
+
+    // Channel to send outgoing messages
+    outgoing_tx: Arc<Mutex<Option<mpsc::UnboundedSender<OutgoingMessage>>>>,
 }
 
 impl SyncEngine {
@@ -54,6 +66,28 @@ impl SyncEngine {
             sync_timeout_tracker: TimeoutTracker::new(sync_timeout),
             fetch_timeout_tracker: TimeoutTracker::new(fetch_timeout),
             retry_policy: RetryPolicy::new(max_retries, 2),
+            outgoing_tx: Arc::new(Mutex::new(None)),
+        }
+    }
+
+    /// Set the outgoing message sender
+    pub fn set_outgoing_sender(&self, tx: mpsc::UnboundedSender<OutgoingMessage>) {
+        *self.outgoing_tx.lock() = Some(tx);
+    }
+
+    /// Send a message to a peer (internal helper)
+    fn send_message(&self, peer_id: &PeerId, message: Message) {
+        let tx_opt = self.outgoing_tx.lock().clone();
+        if let Some(tx) = tx_opt {
+            let outgoing = OutgoingMessage {
+                peer_id: peer_id.clone(),
+                message,
+            };
+            if let Err(e) = tx.send(outgoing) {
+                warn!("Failed to send outgoing message: {}", e);
+            }
+        } else {
+            debug!("No outgoing sender configured, message not sent");
         }
     }
 
@@ -109,7 +143,10 @@ impl SyncEngine {
                 }
             }
             _ => {
-                debug!("Unhandled message type: {:?}", message.message_type());
+                let msg_type = message.message_type()
+                    .map(|t| format!("{:?}", t))
+                    .unwrap_or_else(|| "Unknown".to_string());
+                debug!("Unhandled message type: {}", msg_type);
             }
         }
 
@@ -169,10 +206,20 @@ impl SyncEngine {
             if need_sync {
                 info!("Triggering sync with peer {}", peer.id);
 
-                // Send SYNC_BLOCK_CHAIN request
-                // In production, this would be sent via transport
-                // For now, we just log it
-                debug!("TODO: Send SYNC_BLOCK_CHAIN to peer {}", peer.id);
+                // Build sync summary and send SYNC_BLOCK_CHAIN request
+                match build_sync_request(chain).await {
+                    Ok(sync_msg) => {
+                        debug!("Sending SYNC_BLOCK_CHAIN to peer {}", peer.id);
+                        self.send_message(&peer.id, sync_msg);
+
+                        // Update sync state
+                        let mut sync_state = peer.sync_state.write();
+                        sync_state.last_sync_request_time = Some(Instant::now());
+                    }
+                    Err(e) => {
+                        warn!("Failed to build SYNC_BLOCK_CHAIN request: {}", e);
+                    }
+                }
             }
         }
     }
@@ -272,13 +319,13 @@ impl SyncEngine {
                 }
 
                 // Build and send FETCH_INV_DATA
-                // In production, this would be sent via transport
-                let _fetch_msg = build_fetch_request(&blocks_to_fetch);
+                let fetch_msg = build_fetch_request(&blocks_to_fetch);
                 debug!(
-                    "TODO: Send FETCH_INV_DATA to peer {} for {} blocks",
+                    "Sending FETCH_INV_DATA to peer {} for {} blocks",
                     peer.id,
                     blocks_to_fetch.len()
                 );
+                self.send_message(&peer.id, fetch_msg);
             }
         }
     }

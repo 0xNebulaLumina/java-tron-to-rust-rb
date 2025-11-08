@@ -279,6 +279,55 @@ fn compute_block_id(block: &Block) -> ChainResult<BlockId> {
     Ok(Hash::sha256(&buf))
 }
 
+/// Build SYNC_BLOCK_CHAIN request with our chain summary
+pub async fn build_sync_request<C: ChainAdapter>(
+    chain: &Arc<C>,
+) -> Result<Message, tron_chain_adapter::ChainError> {
+    use tron_proto::chain_inventory::BlockId as ProtoBlockId;
+
+    const MAX_SUMMARY_SIZE: usize = 100; // Maximum summary size
+
+    // Get our chain state
+    let head_id = chain.get_head_block_id().await?;
+    let head_num = chain.get_head_block_num().await?;
+
+    // Build summary: head + exponential backoff to genesis
+    let mut ids = vec![];
+    ids.push(ProtoBlockId {
+        hash: head_id.to_vec().into(),
+        number: head_num as i64,
+    });
+
+    // Add exponential backoff blocks
+    let mut step = 1u64;
+    let mut current = head_num;
+    while current > 0 && ids.len() < MAX_SUMMARY_SIZE {
+        current = current.saturating_sub(step);
+        if let Ok(block_id) = chain.get_block_id_by_num(current).await {
+            ids.push(ProtoBlockId {
+                hash: block_id.to_vec().into(),
+                number: current as i64,
+            });
+        }
+        step *= 2; // Exponential backoff
+    }
+
+    // Always include genesis
+    if current > 0 {
+        if let Ok(genesis_id) = chain.get_genesis_block_id().await {
+            ids.push(ProtoBlockId {
+                hash: genesis_id.to_vec().into(),
+                number: 0,
+            });
+        }
+    }
+
+    Ok(Message::SyncBlockChain(tron_proto::ChainInventory {
+        ids,
+        remain_num: 0,
+    }))
+}
+
 /// Build FETCH_INV_DATA request for blocks
 pub fn build_fetch_request(block_ids: &[BlockId]) -> Message {
     let ids: Vec<Vec<u8>> = block_ids
