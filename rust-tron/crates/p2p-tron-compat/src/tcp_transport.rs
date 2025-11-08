@@ -150,8 +150,8 @@ impl TcpTransport {
     }
 
     /// Initiate outbound connection and handshake
-    async fn initiate_connection(
-        &self,
+    pub async fn initiate_connection(
+        &mut self,
         addr: SocketAddr,
         genesis_id: &BlockId,
         solid_id: &BlockId,
