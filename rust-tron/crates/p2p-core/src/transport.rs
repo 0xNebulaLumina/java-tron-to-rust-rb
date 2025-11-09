@@ -27,7 +27,7 @@ pub trait Transport: Send + Sync {
     async fn dial(&mut self, addr: SocketAddr) -> P2pResult<PeerId>;
 
     /// Send a message to a peer
-    async fn send(&mut self, peer_id: &PeerId, message: Message) -> P2pResult<()>;
+    async fn send(&self, peer_id: &PeerId, message: Message) -> P2pResult<()>;
 
     /// Get stream of transport events
     fn events(&mut self) -> BoxStream<'static, TransportEvent>;

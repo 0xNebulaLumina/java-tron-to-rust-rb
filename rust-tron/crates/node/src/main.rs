@@ -37,8 +37,15 @@ async fn main() -> anyhow::Result<()> {
     tracing::info!("  Head:    {}", head_id);
     tracing::info!("");
 
-    // Create TCP transport
-    let mut transport = TcpTransport::new(config.p2p.clone(), config.network.clone());
+    // Create shared peer manager
+    let peer_manager = Arc::new(PeerManager::new());
+
+    // Create TCP transport with shared peer manager
+    let mut transport = TcpTransport::with_peer_manager(
+        config.p2p.clone(),
+        config.network.clone(),
+        peer_manager.clone(),
+    );
 
     // Start listening for inbound connections
     tracing::info!("Starting P2P listener on {}", config.p2p.listen_addr);
@@ -59,8 +66,7 @@ async fn main() -> anyhow::Result<()> {
         tracing::info!("Add seed nodes to config.p2p.seed_nodes to connect to the network");
     }
 
-    // Create peer manager and sync engine
-    let peer_manager = Arc::new(PeerManager::new());
+    // Create sync engine with shared peer manager
     let sync_engine = Arc::new(SyncEngine::new(config.sync.clone(), peer_manager.clone()));
 
     // Create channel for sync engine outgoing messages
@@ -80,11 +86,11 @@ async fn main() -> anyhow::Result<()> {
     });
 
     // Spawn task to handle outgoing sync messages
-    let outgoing_connection_manager = transport.connection_manager().clone();
+    let transport_sender = transport.create_sender();
     let outgoing_handle = tokio::spawn(async move {
         while let Some(outgoing) = sync_outgoing_rx.recv().await {
             tracing::debug!("Sending sync message to peer {}", outgoing.peer_id);
-            if let Err(e) = outgoing_connection_manager.send(&outgoing.peer_id, outgoing.message) {
+            if let Err(e) = transport_sender.send(&outgoing.peer_id, outgoing.message) {
                 tracing::warn!("Failed to send sync message to {}: {}", outgoing.peer_id, e);
             }
         }
@@ -94,7 +100,7 @@ async fn main() -> anyhow::Result<()> {
     let event_chain = chain_adapter.clone();
     let event_sync_engine = sync_engine.clone();
     let event_peer_manager = peer_manager.clone();
-    let event_connection_manager = transport.connection_manager().clone();
+    let event_transport_sender = transport.create_sender();
     let event_loop_handle = tokio::spawn(async move {
         let mut events = transport.events();
 
@@ -117,7 +123,7 @@ async fn main() -> anyhow::Result<()> {
 
                             // Send any response messages
                             for response in responses {
-                                if let Err(e) = event_connection_manager.send(&peer_id, response) {
+                                if let Err(e) = event_transport_sender.send(&peer_id, response) {
                                     tracing::warn!("Failed to send response to {}: {}", peer_id, e);
                                 }
                             }

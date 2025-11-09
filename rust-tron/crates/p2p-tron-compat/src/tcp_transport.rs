@@ -28,9 +28,16 @@ pub struct TcpTransport {
 
 impl TcpTransport {
     pub fn new(config: P2pConfig, network_config: NetworkConfig) -> Self {
+        Self::with_peer_manager(config, network_config, Arc::new(PeerManager::new()))
+    }
+
+    pub fn with_peer_manager(
+        config: P2pConfig,
+        network_config: NetworkConfig,
+        peer_manager: Arc<PeerManager>,
+    ) -> Self {
         let config = Arc::new(config);
         let network_config = Arc::new(network_config);
-        let peer_manager = Arc::new(PeerManager::new());
         let connection_manager = Arc::new(ConnectionManager::new(config.max_connections));
 
         let message_handler = Arc::new(MessageHandler::new(
@@ -224,6 +231,27 @@ impl TcpTransport {
     pub fn connection_manager(&self) -> &Arc<ConnectionManager> {
         &self.connection_manager
     }
+
+    /// Create a message sender that can be shared across tasks
+    /// This allows sending messages without requiring &mut self
+    pub fn create_sender(&self) -> TcpTransportSender {
+        TcpTransportSender {
+            connection_manager: self.connection_manager.clone(),
+        }
+    }
+}
+
+/// A clonable sender interface for TcpTransport
+/// Allows sending messages from multiple tasks without &mut access to transport
+#[derive(Clone)]
+pub struct TcpTransportSender {
+    connection_manager: Arc<ConnectionManager>,
+}
+
+impl TcpTransportSender {
+    pub fn send(&self, peer_id: &PeerId, message: Message) -> Result<(), P2pError> {
+        self.connection_manager.send(peer_id, message)
+    }
 }
 
 #[async_trait]
@@ -320,7 +348,7 @@ impl Transport for TcpTransport {
         self.initiate_connection(addr, &genesis_id, &solid_id, &head_id).await
     }
 
-    async fn send(&mut self, peer_id: &PeerId, message: Message) -> P2pResult<()> {
+    async fn send(&self, peer_id: &PeerId, message: Message) -> P2pResult<()> {
         self.connection_manager.send(peer_id, message)
     }
 

@@ -6,6 +6,7 @@ use tokio::time::interval;
 use tokio::sync::mpsc;
 use tron_chain_adapter::ChainAdapter;
 use tron_config::SyncConfig;
+use tron_metrics::MetricsCollector;
 use tron_p2p_core::{
     BackpressureController, Message, Peer, PeerManager, PeerState, RateLimiter, RetryPolicy,
     TimeoutTracker,
@@ -41,6 +42,9 @@ pub struct SyncEngine {
     fetch_timeout_tracker: TimeoutTracker,
     retry_policy: RetryPolicy,
 
+    // Metrics
+    metrics: Arc<MetricsCollector>,
+
     // Channel to send outgoing messages
     outgoing_tx: Arc<Mutex<Option<mpsc::UnboundedSender<OutgoingMessage>>>>,
 }
@@ -53,6 +57,7 @@ impl SyncEngine {
 
         let config = Arc::new(config);
         let summary_builder = Arc::new(SummaryBuilder::new(config.clone()));
+        let metrics = Arc::new(MetricsCollector::new());
 
         Self {
             config,
@@ -61,13 +66,19 @@ impl SyncEngine {
             sync_handler: SyncBlockChainHandler::new(summary_builder.clone()),
             inventory_handler: BlockChainInventoryHandler::new(summary_builder),
             fetch_handler: FetchInvDataHandler::new(),
-            block_handler: BlockHandler::new(),
+            block_handler: BlockHandler::with_metrics(metrics.clone()),
 
             sync_timeout_tracker: TimeoutTracker::new(sync_timeout),
             fetch_timeout_tracker: TimeoutTracker::new(fetch_timeout),
             retry_policy: RetryPolicy::new(max_retries, 2),
+            metrics,
             outgoing_tx: Arc::new(Mutex::new(None)),
         }
+    }
+
+    /// Get metrics collector reference
+    pub fn metrics(&self) -> &Arc<MetricsCollector> {
+        &self.metrics
     }
 
     /// Set the outgoing message sender
@@ -215,6 +226,9 @@ impl SyncEngine {
                         // Update sync state
                         let mut sync_state = peer.sync_state.write();
                         sync_state.last_sync_request_time = Some(Instant::now());
+
+                        // Record sync started
+                        self.metrics.record_sync_started();
                     }
                     Err(e) => {
                         warn!("Failed to build SYNC_BLOCK_CHAIN request: {}", e);
@@ -240,6 +254,7 @@ impl SyncEngine {
 
             if timed_out {
                 warn!("Fetch timeout for peer {}", peer.id);
+                self.metrics.record_fetch_timeout();
                 let mut sync_state = peer.sync_state.write();
                 sync_state.fetch_failure_count += 1;
 
@@ -308,6 +323,9 @@ impl SyncEngine {
                     peer.id
                 );
 
+                // Record block fetch request
+                self.metrics.record_block_fetch(blocks_to_fetch.len());
+
                 // Mark as requested and set timestamp
                 {
                     let mut sync_state = peer.sync_state.write();
@@ -366,6 +384,7 @@ impl SyncEngine {
 
                 if sync_complete {
                     info!("Sync complete with peer {}", peer.id);
+                    self.metrics.record_sync_completed(true);
                     peer.set_state(PeerState::Synced);
 
                     {

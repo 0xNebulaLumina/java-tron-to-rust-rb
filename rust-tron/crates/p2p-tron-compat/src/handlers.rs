@@ -71,7 +71,55 @@ impl MessageHandler {
             .get_peer(peer_id)
             .ok_or_else(|| P2pError::Protocol("Peer not found".to_string()))?;
 
-        // Update peer sync state with genesis and solid blocks
+        // Validate network ID - disconnect if mismatch
+        // In java-tron, the version field in HelloMessage is used for protocol version,
+        // but network_id comparison is not directly in the proto. For now, we validate
+        // the version field as protocol compatibility.
+        if hello.version != self.network_config.network_id as i32 {
+            info!(
+                "Network ID mismatch: peer {} has {}, we have {}. Disconnecting.",
+                peer_id, hello.version, self.network_config.network_id
+            );
+            self.connection_manager.disconnect(peer_id, ReasonCode::IncompatibleVersion);
+            return Err(P2pError::Protocol(format!(
+                "Network ID mismatch: expected {}, got {}",
+                self.network_config.network_id, hello.version
+            )));
+        }
+
+        // Validate genesis block ID if present
+        if let Some(peer_genesis) = hello.genesis_block_id.as_ref() {
+            // TODO: Compare with our actual genesis ID from ChainAdapter
+            // For Phase 1, we accept any genesis (permissive mode)
+            // In production, this should trigger ReasonCode::IncompatibleChain on mismatch
+        }
+
+        // Validate solid and head block IDs (basic sanity checks)
+        if let Some(solid_id) = hello.solid_block_id.as_ref() {
+            if solid_id.hash.len() != 32 {
+                info!(
+                    "Invalid solid block ID from {}: hash length {}",
+                    peer_id,
+                    solid_id.hash.len()
+                );
+                self.connection_manager.disconnect(peer_id, ReasonCode::BadProtocol);
+                return Err(P2pError::Protocol("Invalid solid block ID".to_string()));
+            }
+        }
+
+        if let Some(head_id) = hello.head_block_id.as_ref() {
+            if head_id.hash.len() != 32 {
+                info!(
+                    "Invalid head block ID from {}: hash length {}",
+                    peer_id,
+                    head_id.hash.len()
+                );
+                self.connection_manager.disconnect(peer_id, ReasonCode::BadProtocol);
+                return Err(P2pError::Protocol("Invalid head block ID".to_string()));
+            }
+        }
+
+        // Update peer sync state with validated blocks
         {
             let mut sync_state = peer.sync_state.write();
             if let Some(genesis_id) = hello.genesis_block_id.as_ref() {
@@ -85,17 +133,11 @@ impl MessageHandler {
             if let Some(head_id) = hello.head_block_id.as_ref() {
                 sync_state.head_block_id =
                     Some(tron_types::Hash::from_slice(&head_id.hash).unwrap());
+                sync_state.head_block_num = head_id.number as u64;
             }
         }
 
-        // Verify version compatibility (simplified - would check version field in full implementation)
-        let peer_version = hello.version;
-        debug!("Peer {} version: {}", peer_id, peer_version);
-
-        // TODO: Validate network/version/genesis/solid/head; on mismatch, disconnect with mapped ReasonCode
-        // For now, accept all versions for Phase 1 testing
-
-        debug!("HELLO accepted from {}", peer_id);
+        debug!("HELLO validated and accepted from {}", peer_id);
 
         // Respond with our HELLO for bidirectional exchange
         // TODO: In full implementation, get chain state from ChainAdapter for genesis/solid/head

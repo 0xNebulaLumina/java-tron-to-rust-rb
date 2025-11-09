@@ -1284,6 +1284,7 @@ dependencies = [
  "tracing",
  "tron-chain-adapter",
  "tron-config",
+ "tron-metrics",
  "tron-p2p-core",
  "tron-proto",
  "tron-types",

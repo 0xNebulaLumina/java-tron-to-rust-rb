@@ -11,6 +11,7 @@ tron-types = { path = "../types" }
 tron-p2p-core = { path = "../p2p-core" }
 tron-chain-adapter = { path = "../chain-adapter" }
 tron-config = { path = "../config" }
+tron-metrics = { path = "../metrics" }
 tokio.workspace = true
 futures.workspace = true
 thiserror.workspace = true

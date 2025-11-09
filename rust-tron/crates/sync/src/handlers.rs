@@ -1,5 +1,7 @@
 use std::sync::Arc;
+use std::time::Instant;
 use tron_chain_adapter::{ChainAdapter, ChainResult};
+use tron_metrics::MetricsCollector;
 use tron_p2p_core::{Message, Peer, PeerState};
 use tron_proto::{Block, ChainInventory, Inventory};
 use tron_types::BlockId;
@@ -189,11 +191,19 @@ impl FetchInvDataHandler {
 
 /// Handles incoming BLOCK messages
 /// Reference: java-tron BlockMsgHandler.java
-pub struct BlockHandler;
+pub struct BlockHandler {
+    metrics: Option<Arc<MetricsCollector>>,
+}
 
 impl BlockHandler {
     pub fn new() -> Self {
-        Self
+        Self { metrics: None }
+    }
+
+    pub fn with_metrics(metrics: Arc<MetricsCollector>) -> Self {
+        Self {
+            metrics: Some(metrics),
+        }
     }
 
     /// Handle incoming BLOCK from peer
@@ -203,6 +213,8 @@ impl BlockHandler {
         peer: &Arc<Peer>,
         block: Block,
     ) -> ChainResult<()> {
+        let start_time = Instant::now();
+
         let block_num = block
             .block_header
             .as_ref()
@@ -239,7 +251,15 @@ impl BlockHandler {
         }
 
         // Process the block
-        match chain.process_block(block, is_syncing).await {
+        let result = chain.process_block(block, is_syncing).await;
+
+        // Record metrics
+        let processing_time = start_time.elapsed();
+        if let Some(metrics) = &self.metrics {
+            metrics.record_block_processed(block_num, processing_time, result.is_ok());
+        }
+
+        match result {
             Ok(_) => {
                 info!("Successfully processed block #{} from peer {}", block_num, peer.id);
                 Ok(())

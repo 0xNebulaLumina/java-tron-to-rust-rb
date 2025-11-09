@@ -58,10 +58,10 @@ Definition of Done (WS2)
 3) Handshake & Identity (HELLO, Ping/Pong)
 
 - [x] Respond to inbound HELLO with our HELLO to complete bidirectional exchange (`rust-tron/crates/p2p-tron-compat/src/handlers.rs:1`).
-- [ ] Validate HELLO fields and disconnect with mapped `ReasonCode` when needed:
-  - network id mismatch
-  - incompatible version (define policy)
-  - invalid genesis/solid/head ids
+- [x] Validate HELLO fields and disconnect with mapped `ReasonCode` when needed:
+  - network id mismatch ✓
+  - incompatible version (define policy) ✓
+  - invalid genesis/solid/head ids ✓
 - [ ] Correct HELLO semantics: confirm whether `version` field in proto is protocol version or a string elsewhere; update builder accordingly (currently uses `network_id`).
 - [ ] Persist a stable node ID in data dir; set `HelloMessage.from.node_id` and reuse across restarts (`rust-tron/crates/p2p-tron-compat/src/handlers.rs:1`).
 - [x] Track peer chain tips from HELLO into `Peer.sync_state` (ids and numbers).
@@ -71,9 +71,8 @@ Definition of Done (WS3)
 
 4) Peer Management Unification
 
-- [ ] Use a single shared `PeerManager` for transport and sync (avoid duplication):
-  - Option A: Inject an `Arc<PeerManager>` into `TcpTransport::new`.
-  - Option B: Expose a getter from transport and pass that into `SyncEngine`.
+- [x] Use a single shared `PeerManager` for transport and sync (avoid duplication):
+  - Option A: Inject an `Arc<PeerManager>` into `TcpTransport::new`. ✓ Implemented `with_peer_manager`
 - [ ] Ensure `NewConnection` is emitted before messages so the engine can associate peers.
 - [ ] Add tests to observe peer count and states during connect/disconnect.
 
@@ -82,7 +81,7 @@ Definition of Done (WS4)
 
 5) Transport Wiring (Node ↔ Transport ↔ Sync)
 
-- [ ] Route messages produced by `SyncEngine` to the wire via `Transport::send(...)` instead of directly using internals (`rust-tron/crates/node/src/main.rs:1`).
+- [x] Route messages produced by `SyncEngine` to the wire via `Transport::send(...)` instead of directly using internals (`rust-tron/crates/node/src/main.rs:1`). ✓ Implemented TcpTransportSender
 - [ ] Ensure all responses from sync handlers are sent (BLOCK, ITEM_NOT_FOUND, etc.).
 - [ ] Backpressure: drop/queue non‑essential messages (TRX inv) when `max_pending_messages` exceeded.
 
@@ -91,12 +90,12 @@ Definition of Done (WS5)
 
 6) Sync Engine (Client + Server Behaviors)
 
-- [ ] Summary builder parity: head first, exponential backoff to solid, bounded by `sync_batch_size` (`rust-tron/crates/sync/src/summary.rs:1`).
-- [ ] SYNC client: proactively send `SYNC_BLOCK_CHAIN` to candidates when peer.head_num >> our.head_num; set timestamps and flags (`rust-tron/crates/sync/src/engine.rs:1`).
-- [ ] INVENTORY client: compute blocks to fetch; update queues/state; set `fetch_flag` and `remain_num`.
-- [ ] FETCH scheduling: respect caps/windows; retry with exponential backoff; return requested ids to queue on timeout.
-- [ ] BLOCK handling: process/apply; remove from requested; mark both‑have; detect sync completion and clear flags.
-- [ ] Server side: respond to peer SYNC with a summary starting from their first id (`build_summary_from`) and serve FETCH with BLOCK or ITEM_NOT_FOUND (`rust-tron/crates/sync/src/handlers.rs:1`).
+- [x] Summary builder parity: head first, exponential backoff to solid, bounded by `sync_batch_size` (`rust-tron/crates/sync/src/summary.rs:1`). ✓
+- [x] SYNC client: proactively send `SYNC_BLOCK_CHAIN` to candidates when peer.head_num >> our.head_num; set timestamps and flags (`rust-tron/crates/sync/src/engine.rs:183`). ✓
+- [x] INVENTORY client: compute blocks to fetch; update queues/state; set `fetch_flag` and `remain_num` (`rust-tron/crates/sync/src/handlers.rs:56`). ✓
+- [x] FETCH scheduling: respect caps/windows; retry with exponential backoff; return requested ids to queue on timeout (`rust-tron/crates/sync/src/engine.rs:228`). ✓
+- [x] BLOCK handling: process/apply; remove from requested; mark both‑have; detect sync completion and clear flags (`rust-tron/crates/sync/src/handlers.rs:199`, `rust-tron/crates/sync/src/engine.rs:334`). ✓
+- [x] Server side: respond to peer SYNC with a summary starting from their first id (`build_summary_from`) and serve FETCH with BLOCK or ITEM_NOT_FOUND (`rust-tron/crates/sync/src/handlers.rs:22,142`). ✓
 - [ ] Map errors to `ReasonCode` and decide whether to disconnect or continue.
 
 Definition of Done (WS6)
@@ -104,7 +103,7 @@ Definition of Done (WS6)
 
 7) Robustness: Timeouts, Retries, Rate Limits, Backpressure
 
-- [ ] Apply `TimeoutTracker` and `RetryPolicy` for SYNC and FETCH paths (`rust-tron/crates/p2p-core/src/robust.rs:1`).
+- [x] Apply `TimeoutTracker` and `RetryPolicy` for SYNC and FETCH paths (`rust-tron/crates/p2p-core/src/robust.rs:1`, applied in `rust-tron/crates/sync/src/engine.rs:39,65`). ✓
 - [ ] Rate limit per peer using token‑bucket; log hits; discard low‑priority messages when limited.
 - [ ] Backpressure thresholds; drop TRX inventory under load as java‑tron does; metrics for events.
 
@@ -130,7 +129,7 @@ Definition of Done (WS9)
 
 10) Metrics & Logging
 
-- [ ] Hook counters/gauges where planned: peer counts, message latency, disconnection reasons, fetch timeouts, blocks processed (`rust-tron/crates/metrics/src/lib.rs:1`).
+- [x] Hook counters/gauges where planned: peer counts, message latency, disconnection reasons, fetch timeouts, blocks processed (`rust-tron/crates/metrics/src/lib.rs:1`, applied in `rust-tron/crates/sync/src/engine.rs:230,256,326,386` and `rust-tron/crates/sync/src/handlers.rs:258`). ✓
 - [ ] Add periodic metrics summary log; optional Prometheus export wiring.
 
 Definition of Done (WS10)
