@@ -58,6 +58,16 @@ Rust-Tron implements wire-level compatibility with java-tron:
 - **Message Types**: Exact numeric codes from `MessageTypes.java`
 - **Protos**: Generated from java-tron's `.proto` files
 - **Disconnect Codes**: Mapped to `Protocol.ReasonCode`
+- **Frame Codec**: Protobuf Varint32 length prefix (java-tron's `ProtobufVarint32FrameDecoder`)
+
+### Frame Encoding
+
+Java-tron uses **Protobuf Varint32** framing for all P2P messages:
+- Frame format: `[varint32 length][message type byte][protobuf payload]`
+- Reference: `java-tron/framework/src/test/java/org/tron/core/net/BaseNet.java`
+- Uses `ProtobufVarint32FrameDecoder` and `ProtobufVarint32LengthFieldPrepender`
+
+Rust-tron defaults to `frame_codec = "Varint"` for java-tron compatibility. Alternative codecs (U32BE, U32LE) are provided for testing but should not be used with java-tron nodes.
 
 ## Configuration
 
@@ -73,10 +83,13 @@ node_type = "FullNode"
 listen_addr = "0.0.0.0:18888"
 seed_nodes = [
     # Add mainnet seed nodes here
+    # Example: "3.218.206.3:18888"
 ]
 max_connections = 30
 min_connections = 8
-frame_codec = "U32BE"  # U32BE, U32LE, or Varint
+# Frame codec: "Varint" (default, for java-tron compatibility)
+# Alternatives: "U32BE", "U32LE" (for testing only, not compatible with java-tron)
+frame_codec = "Varint"
 
 [sync]
 max_blocks_per_fetch = 100

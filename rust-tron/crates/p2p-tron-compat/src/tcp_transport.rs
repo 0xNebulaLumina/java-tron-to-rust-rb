@@ -5,9 +5,10 @@ use std::sync::Arc;
 use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::mpsc;
 use tracing::{debug, error, info, warn};
+use tron_chain_adapter::ChainAdapter;
 use tron_config::{NetworkConfig, P2pConfig};
 use tron_p2p_core::{
-    Message, Peer, PeerManager, PeerState, Transport, TransportEvent, P2pError, P2pResult,
+    Message, NodeIdentity, Peer, PeerManager, PeerState, Transport, TransportEvent, P2pError, P2pResult,
 };
 use tron_proto::ReasonCode;
 use tron_types::{BlockId, PeerId};
@@ -21,20 +22,35 @@ pub struct TcpTransport {
     peer_manager: Arc<PeerManager>,
     connection_manager: Arc<ConnectionManager>,
     message_handler: Arc<MessageHandler>,
+    chain_adapter: Arc<dyn ChainAdapter>,
+    node_identity: Arc<NodeIdentity>,
     event_tx: mpsc::UnboundedSender<TransportEvent>,
     event_rx: Option<mpsc::UnboundedReceiver<TransportEvent>>,
     listen_addr: Option<SocketAddr>,
 }
 
 impl TcpTransport {
-    pub fn new(config: P2pConfig, network_config: NetworkConfig) -> Self {
-        Self::with_peer_manager(config, network_config, Arc::new(PeerManager::new()))
+    pub fn new(
+        config: P2pConfig,
+        network_config: NetworkConfig,
+        chain_adapter: Arc<dyn ChainAdapter>,
+        node_identity: Arc<NodeIdentity>,
+    ) -> Self {
+        Self::with_peer_manager(
+            config,
+            network_config,
+            Arc::new(PeerManager::new()),
+            chain_adapter,
+            node_identity,
+        )
     }
 
     pub fn with_peer_manager(
         config: P2pConfig,
         network_config: NetworkConfig,
         peer_manager: Arc<PeerManager>,
+        chain_adapter: Arc<dyn ChainAdapter>,
+        node_identity: Arc<NodeIdentity>,
     ) -> Self {
         let config = Arc::new(config);
         let network_config = Arc::new(network_config);
@@ -44,6 +60,8 @@ impl TcpTransport {
             network_config.clone(),
             peer_manager.clone(),
             connection_manager.clone(),
+            chain_adapter.clone(),
+            node_identity.clone(),
         ));
 
         let (event_tx, event_rx) = mpsc::unbounded_channel();
@@ -54,6 +72,8 @@ impl TcpTransport {
             peer_manager,
             connection_manager,
             message_handler,
+            chain_adapter,
+            node_identity,
             event_tx,
             event_rx: Some(event_rx),
             listen_addr: None,
@@ -137,20 +157,28 @@ impl TcpTransport {
             }
         });
 
-        // Spawn event forwarder
+        // Emit NewConnection event once
+        let _ = self.event_tx.send(TransportEvent::NewConnection {
+            peer_id: peer_id.clone(),
+            addr,
+        });
+
+        // Spawn event forwarder for connection events
         let event_tx = self.event_tx.clone();
-        let peer_id_clone = peer_id.clone();
         tokio::spawn(async move {
             while let Some(event) = rx_events.recv().await {
-                if event_tx.send(TransportEvent::NewConnection {
-                    peer_id: peer_id_clone.clone(),
-                    addr,
-                }).is_err() {
-                    break;
+                // Forward connection events (messages, disconnects, errors)
+                match event {
+                    ConnectionEvent::MessageReceived { peer_id, message } => {
+                        let _ = event_tx.send(TransportEvent::Message { peer_id, message });
+                    }
+                    ConnectionEvent::Disconnected { peer_id, .. } => {
+                        let _ = event_tx.send(TransportEvent::Disconnected { peer_id });
+                    }
+                    ConnectionEvent::Error { .. } => {
+                        // Errors are logged but not forwarded as transport events
+                    }
                 }
-
-                // Forward other events too
-                // (This is simplified - should distinguish first connection vs messages)
             }
         });
 
@@ -189,9 +217,28 @@ impl TcpTransport {
         // Add to connection manager
         self.connection_manager.add(peer_id.clone(), connection, tx_outgoing.clone())?;
 
-        // Send HELLO message
+        // Send HELLO message with real chain state
         let listen_addr = self.listen_addr.unwrap_or_else(|| "0.0.0.0:18888".parse().unwrap());
-        let hello = self.message_handler.create_hello(listen_addr, genesis_id, solid_id, head_id);
+
+        // Get block numbers
+        let solid_num = if let Ok(block) = self.chain_adapter.get_block_by_id(solid_id).await {
+            block.block_header
+                .and_then(|h| h.raw_data)
+                .map(|r| r.number)
+                .unwrap_or(0)
+        } else {
+            0
+        };
+        let head_num = self.chain_adapter.get_head_block_num().await.unwrap_or(0);
+
+        let hello = self.message_handler.create_hello(
+            listen_addr,
+            genesis_id,
+            solid_id,
+            solid_num,
+            head_id,
+            head_num,
+        );
 
         tx_outgoing.send(hello).map_err(|_| {
             P2pError::Protocol("Failed to send HELLO: channel closed".to_string())
@@ -199,8 +246,6 @@ impl TcpTransport {
 
         // Spawn connection handler
         let (tx_events, mut rx_events) = mpsc::unbounded_channel();
-        let event_tx = self.event_tx.clone();
-        let peer_id_clone = peer_id.clone();
 
         tokio::spawn(async move {
             if let Err(e) = handler.run(stream, tx_events).await {
@@ -208,11 +253,28 @@ impl TcpTransport {
             }
         });
 
-        // Spawn event forwarder
+        // Emit NewConnection event once
+        let _ = self.event_tx.send(TransportEvent::NewConnection {
+            peer_id: peer_id.clone(),
+            addr,
+        });
+
+        // Spawn event forwarder for connection events
+        let event_tx = self.event_tx.clone();
         tokio::spawn(async move {
             while let Some(event) = rx_events.recv().await {
-                // Process events
-                // (Simplified - should be part of main event loop)
+                // Forward connection events (messages, disconnects, errors)
+                match event {
+                    ConnectionEvent::MessageReceived { peer_id, message } => {
+                        let _ = event_tx.send(TransportEvent::Message { peer_id, message });
+                    }
+                    ConnectionEvent::Disconnected { peer_id, .. } => {
+                        let _ = event_tx.send(TransportEvent::Disconnected { peer_id });
+                    }
+                    ConnectionEvent::Error { .. } => {
+                        // Errors are logged but not forwarded as transport events
+                    }
+                }
             }
         });
 
@@ -339,11 +401,13 @@ impl Transport for TcpTransport {
     }
 
     async fn dial(&mut self, addr: SocketAddr) -> P2pResult<PeerId> {
-        // For dial, we need genesis/solid/head block IDs
-        // In a real implementation, these would come from the chain adapter
-        let genesis_id = BlockId::new([0u8; 32]);
-        let solid_id = BlockId::new([0u8; 32]);
-        let head_id = BlockId::new([0u8; 32]);
+        // Get real chain state from chain adapter
+        let genesis_id = self.chain_adapter.get_genesis_block_id().await
+            .unwrap_or_else(|_| BlockId::new([0u8; 32]));
+        let solid_id = self.chain_adapter.get_solid_block_id().await
+            .unwrap_or_else(|_| BlockId::new([0u8; 32]));
+        let head_id = self.chain_adapter.get_head_block_id().await
+            .unwrap_or_else(|_| BlockId::new([0u8; 32]));
 
         self.initiate_connection(addr, &genesis_id, &solid_id, &head_id).await
     }

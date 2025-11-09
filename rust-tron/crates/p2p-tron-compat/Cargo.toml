@@ -10,6 +10,7 @@ tron-proto = { path = "../proto" }
 tron-types = { path = "../types" }
 tron-p2p-core = { path = "../p2p-core" }
 tron-config = { path = "../config" }
+tron-chain-adapter = { path = "../chain-adapter" }
 tokio.workspace = true
 tokio-util.workspace = true
 tokio-stream = { version = "0.1", features = ["sync"] }
@@ -22,3 +23,4 @@ async-trait = "0.1"
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["rt", "macros"] }
+tempfile = "3.8"

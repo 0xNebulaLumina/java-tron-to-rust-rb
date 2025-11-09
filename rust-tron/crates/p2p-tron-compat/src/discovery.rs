@@ -1,13 +1,32 @@
 use std::net::{SocketAddr, ToSocketAddrs};
 use std::sync::Arc;
 use tokio::time::{interval, Duration};
-use tracing::{debug, error, info, warn};
+use tracing::{debug, info, warn};
 use tron_config::P2pConfig;
 use tron_types::{BlockId, PeerId};
 
 use crate::TcpTransport;
 
 /// Peer discovery manager
+///
+/// Provides two discovery mechanisms:
+/// 1. **Seed nodes** (required): Static list of known peers for bootstrap
+/// 2. **DNS discovery** (optional): Dynamic peer discovery via DNS TXT records
+///
+/// ## Configuration
+///
+/// Seed nodes are configured via `config.p2p.seed_nodes` and are used for
+/// initial network bootstrap. DNS discovery is configured via
+/// `config.p2p.dns_tree_urls` and is optional - if the list is empty,
+/// DNS discovery will be skipped.
+///
+/// ## Interoperability
+///
+/// - Seed node format: "ip:port" or "hostname:port" (e.g., "3.218.206.3:18888")
+/// - DNS discovery: Optional ENR tree format (not required for basic operation)
+///
+/// For java-tron interoperability, seed nodes are sufficient. DNS discovery
+/// can be added later if needed for dynamic peer discovery.
 pub struct Discovery {
     config: Arc<P2pConfig>,
     seeds: Vec<String>,
@@ -86,9 +105,21 @@ impl Discovery {
             .ok_or_else(|| format!("No addresses resolved for {}", addr_str).into())
     }
 
-    /// Discover peers from DNS tree
-    /// Reference: java-tron's DNS-based discovery
+    /// Discover peers from DNS tree (OPTIONAL - not required for basic operation)
+    ///
+    /// This method provides dynamic peer discovery via DNS TXT records.
+    /// It is completely optional and the node will work fine with just seed nodes.
+    ///
+    /// Returns an empty list if `dns_tree_urls` is empty or if DNS discovery
+    /// is not fully implemented yet.
+    ///
+    /// Reference: java-tron's DNS-based discovery (not widely used in practice)
     pub async fn discover_from_dns(&self) -> Vec<String> {
+        // Skip DNS discovery if no URLs configured
+        if self.dns_tree_urls.is_empty() {
+            debug!("DNS discovery skipped: no dns_tree_urls configured");
+            return Vec::new();
+        }
         info!("Discovering peers from {} DNS tree URLs", self.dns_tree_urls.len());
 
         let mut discovered_peers = Vec::new();

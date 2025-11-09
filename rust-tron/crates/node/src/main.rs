@@ -46,11 +46,13 @@ async fn main() -> anyhow::Result<()> {
     // Create shared peer manager
     let peer_manager = Arc::new(PeerManager::new());
 
-    // Create TCP transport with shared peer manager
+    // Create TCP transport with shared peer manager and dependencies
     let mut transport = TcpTransport::with_peer_manager(
         config.p2p.clone(),
         config.network.clone(),
         peer_manager.clone(),
+        chain_adapter.clone(),
+        Arc::new(node_identity),
     );
 
     // Start listening for inbound connections

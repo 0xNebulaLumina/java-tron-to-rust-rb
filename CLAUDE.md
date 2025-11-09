@@ -44,3 +44,16 @@
 - Confirmed from java-tron source: ProtobufVarint32FrameDecoder and ProtobufVarint32LengthFieldPrepender
 - Source reference: java-tron/framework/src/test/java/org/tron/core/net/BaseNet.java
 - Frame format: [varint32 length][message type byte][protobuf payload]
+
+### HELLO Message Population
+- HELLO messages must include real chain state from ChainAdapter (genesis/solid/head block IDs and numbers)
+- Node identity from NodeIdentity must be included in the Endpoint.node_id field
+- MessageHandler, TcpTransport require Arc<dyn ChainAdapter> and Arc<NodeIdentity> dependencies
+- Block numbers must be fetched separately from block IDs (extract from Block.block_header.raw_data.number)
+- Use fallback values (zeros) when chain adapter calls fail to maintain connectivity
+
+### Connection Robustness
+- RateLimiter enforced on incoming messages to prevent DoS (disconnect on rate limit exceeded)
+- BackpressureController enforced on outgoing channel to prevent memory exhaustion (drop messages when limit exceeded)
+- Connection timeout uses last_activity timestamp (updated on any message send/receive)
+- NewConnection transport event must be emitted exactly once per connection (not in event forwarding loop)

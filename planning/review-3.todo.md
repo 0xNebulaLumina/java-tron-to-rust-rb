@@ -65,26 +65,26 @@ Acceptance (Phase 1 end)
 - [x] Frame codec with U32BE/U32LE/Varint variants.
 - [x] Transport trait abstraction.
 - [x] NodeIdentity persistence (random 32‑byte id).
-- [ ] Default codec in config to Varint and document interop rationale.
+- [x] Default codec in config to Varint and document interop rationale.
 - [ ] Add codec golden tests for varint framing (multi‑byte lengths, partial frames, max size).
 - [ ] Add Unknown passthrough test with arbitrary type‑byte preserved.
 
 4.4 Tron‑Compat Transport (`rust-tron/crates/p2p-tron-compat`)
 - Handshake
-  - [ ] Inbound HELLO reply must use real ChainAdapter genesis/solid/head + NodeIdentity.node_id in Hello.from.node_id.
-  - [ ] Outbound dial already sends HELLO; ensure it uses ChainAdapter provided IDs in all flows (seeds + manual dial).
+  - [x] Inbound HELLO reply must use real ChainAdapter genesis/solid/head + NodeIdentity.node_id in Hello.from.node_id.
+  - [x] Outbound dial already sends HELLO; ensure it uses ChainAdapter provided IDs in all flows (seeds + manual dial).
 - Liveness
   - [x] Periodic PING with latency accounting on PONG.
-  - [ ] Enforce connection timeout using last activity (ping/pong or message).
+  - [x] Enforce connection timeout using last activity (ping/pong or message).
 - Rate limiting & backpressure
-  - [ ] Enforce RateLimiter on incoming message handling (drop/queue with metrics when exceeded).
-  - [ ] Enforce BackpressureController on outgoing channel (apply backpressure, metrics on threshold crossings).
+  - [x] Enforce RateLimiter on incoming message handling (drop/queue with metrics when exceeded).
+  - [x] Enforce BackpressureController on outgoing channel (apply backpressure, metrics on threshold crossings).
   - [ ] Drop TRX inventory/messages when backpressured (Phase 1) to prioritize block sync.
 - Events & state
-  - [ ] Ensure exactly one NewConnection event per connection; avoid duplicate placeholder forwards.
+  - [x] Ensure exactly one NewConnection event per connection; avoid duplicate placeholder forwards.
   - [ ] Peer state transitions: Idle → Handshaking → Synced/SyncingBlocks/Disconnected; record timestamps.
 - Discovery
-  - [ ] Clarify DNS discovery as optional; leave stub but add config gate + logs.
+  - [x] Clarify DNS discovery as optional; leave stub but add config gate + logs.
   - [ ] Document seed format and resolution rules; improve error messages.
 - Tests
   - [ ] Loopback integration: listener + dial, HELLO exchange, PING/PONG, a small message round‑trip.
@@ -117,7 +117,7 @@ Acceptance (Phase 1 end)
 
 4.7 Config (`rust-tron/crates/config`)
 - [x] Config structs and defaults.
-- [ ] Default `frame_codec = "Varint"` for interop with java‑tron; document how to override.
+- [x] Default `frame_codec = "Varint"` for interop with java‑tron; document how to override.
 - [ ] Document seed_nodes format and DNS tree limits; add example config with multiple seeds.
 - [ ] Add CLI/env overrides in node (Phase 1 QoL).
 
@@ -128,7 +128,7 @@ Acceptance (Phase 1 end)
 
 4.9 Node (`rust-tron/crates/node`)
 - [x] Wiring of config + identity + transport + sync + event loop.
-- [ ] Pass ChainAdapter and NodeIdentity context into transport/message handler to populate HELLO in inbound path.
+- [x] Pass ChainAdapter and NodeIdentity context into transport/message handler to populate HELLO in inbound path.
 - [ ] CLI flags: `--config`, `--log-format json|text`, `--varint|--u32be|--u32le` override.
 - [ ] Graceful shutdown improvements: disconnect peers with ReasonCode::Requested.
 

@@ -1,7 +1,8 @@
 use std::sync::Arc;
 use tracing::{debug, info};
+use tron_chain_adapter::ChainAdapter;
 use tron_config::NetworkConfig;
-use tron_p2p_core::{Message, PeerManager, P2pError};
+use tron_p2p_core::{Message, NodeIdentity, PeerManager, P2pError};
 use tron_proto::{
     hello_message, DisconnectMessage, Endpoint, HelloMessage, PingMessage, PongMessage,
     ReasonCode,
@@ -15,6 +16,8 @@ pub struct MessageHandler {
     network_config: Arc<NetworkConfig>,
     peer_manager: Arc<PeerManager>,
     connection_manager: Arc<ConnectionManager>,
+    chain_adapter: Arc<dyn ChainAdapter>,
+    node_identity: Arc<NodeIdentity>,
 }
 
 impl MessageHandler {
@@ -22,11 +25,15 @@ impl MessageHandler {
         network_config: Arc<NetworkConfig>,
         peer_manager: Arc<PeerManager>,
         connection_manager: Arc<ConnectionManager>,
+        chain_adapter: Arc<dyn ChainAdapter>,
+        node_identity: Arc<NodeIdentity>,
     ) -> Self {
         Self {
             network_config,
             peer_manager,
             connection_manager,
+            chain_adapter,
+            node_identity,
         }
     }
 
@@ -135,14 +142,29 @@ impl MessageHandler {
         debug!("HELLO validated and accepted from {}", peer_id);
 
         // Respond with our HELLO for bidirectional exchange
-        // TODO: In full implementation, get chain state from ChainAdapter for genesis/solid/head
-        // For Phase 1, use dummy values to establish basic handshake
+        // Get real chain state from ChainAdapter
         let listen_addr = "0.0.0.0:18888".parse().unwrap();  // Default Tron P2P port
-        let genesis_id = tron_types::Hash::new([0u8; 32]);
-        let solid_id = tron_types::Hash::new([0u8; 32]);
-        let head_id = tron_types::Hash::new([0u8; 32]);
 
-        let response = self.create_hello(listen_addr, &genesis_id, &solid_id, &head_id);
+        // Fetch chain state from chain adapter
+        let genesis_id = self.chain_adapter.get_genesis_block_id().await
+            .unwrap_or_else(|_| tron_types::BlockId::new([0u8; 32]));
+        let solid_id = self.chain_adapter.get_solid_block_id().await
+            .unwrap_or_else(|_| tron_types::BlockId::new([0u8; 32]));
+        let head_id = self.chain_adapter.get_head_block_id().await
+            .unwrap_or_else(|_| tron_types::BlockId::new([0u8; 32]));
+
+        // Get block numbers (genesis is always 0)
+        let solid_num = if let Ok(block) = self.chain_adapter.get_block_by_id(&solid_id).await {
+            block.block_header
+                .and_then(|h| h.raw_data)
+                .map(|r| r.number)
+                .unwrap_or(0)
+        } else {
+            0
+        };
+        let head_num = self.chain_adapter.get_head_block_num().await.unwrap_or(0);
+
+        let response = self.create_hello(listen_addr, &genesis_id, &solid_id, solid_num, &head_id, head_num);
         debug!("Sending HELLO response to {}", peer_id);
 
         Ok(Some(response))
@@ -176,12 +198,14 @@ impl MessageHandler {
         listen_addr: std::net::SocketAddr,
         genesis_id: &tron_types::BlockId,
         solid_id: &tron_types::BlockId,
+        solid_num: i64,
         head_id: &tron_types::BlockId,
+        head_num: u64,
     ) -> Message {
         let from_endpoint = Endpoint {
             address: listen_addr.ip().to_string().into_bytes().into(),
             port: listen_addr.port() as i32,
-            node_id: vec![].into(),  // Our node ID would go here
+            node_id: self.node_identity.as_bytes().to_vec().into(),
             address_ipv6: vec![].into(),
         };
 
@@ -194,11 +218,11 @@ impl MessageHandler {
             }),
             solid_block_id: Some(hello_message::BlockId {
                 hash: solid_id.to_vec().into(),
-                number: 0,  // Should be actual solid block number
+                number: solid_num,
             }),
             head_block_id: Some(hello_message::BlockId {
                 hash: head_id.to_vec().into(),
-                number: 0,  // Should be actual head block number
+                number: head_num as i64,
             }),
             timestamp: std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -215,9 +239,15 @@ impl MessageHandler {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use tron_chain_adapter::MemoryChainAdapter;
+    use tron_types::Hash;
 
     #[test]
     fn test_create_hello() {
+        // Create a temporary directory for node identity
+        let temp_dir = tempfile::TempDir::new().unwrap();
+        let node_identity = Arc::new(NodeIdentity::load_or_create(temp_dir.path()).unwrap());
+
         let network_config = Arc::new(NetworkConfig {
             network_id: 11111,
             p2p_version: 0,
@@ -228,19 +258,48 @@ mod tests {
         let peer_manager = Arc::new(PeerManager::new());
         let connection_manager = Arc::new(ConnectionManager::new(10));
 
-        let handler = MessageHandler::new(network_config, peer_manager, connection_manager);
+        // Create a simple genesis block for the chain adapter
+        let genesis_block = tron_proto::Block {
+            block_header: Some(tron_proto::BlockHeader {
+                raw_data: Some(tron_proto::block_header::Raw {
+                    timestamp: 0,
+                    tx_trie_root: Hash::sha256(b"test-genesis").to_vec().into(),
+                    parent_hash: vec![0u8; 32].into(),
+                    number: 0,
+                    witness_id: 0,
+                    witness_address: vec![].into(),
+                    version: 0,
+                    account_state_root: vec![].into(),
+                }),
+                witness_signature: vec![].into(),
+            }),
+            transactions: vec![],
+        };
+
+        let chain_adapter = Arc::new(MemoryChainAdapter::with_genesis(genesis_block).unwrap());
+
+        let handler = MessageHandler::new(
+            network_config,
+            peer_manager,
+            connection_manager,
+            chain_adapter,
+            node_identity.clone(),
+        );
 
         let listen_addr = "127.0.0.1:18888".parse().unwrap();
-        let genesis_id = tron_types::Hash::new([0u8; 32]);
-        let solid_id = tron_types::Hash::new([1u8; 32]);
-        let head_id = tron_types::Hash::new([2u8; 32]);
+        let genesis_id = tron_types::BlockId::new([0u8; 32]);
+        let solid_id = tron_types::BlockId::new([1u8; 32]);
+        let head_id = tron_types::BlockId::new([2u8; 32]);
 
-        let hello_msg = handler.create_hello(listen_addr, &genesis_id, &solid_id, &head_id);
+        let hello_msg = handler.create_hello(listen_addr, &genesis_id, &solid_id, 0, &head_id, 0);
 
         match hello_msg {
             Message::Hello(hello) => {
                 assert_eq!(hello.version, 0);
                 assert_eq!(hello.code_version, b"test/0.1.0");
+                // Verify node_id is populated
+                assert_eq!(hello.from.as_ref().unwrap().node_id.len(), 32);
+                assert_eq!(hello.from.as_ref().unwrap().node_id.as_ref(), node_identity.as_bytes());
             }
             _ => panic!("Expected Hello message"),
         }

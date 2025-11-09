@@ -1,5 +1,3 @@
-use bytes::Bytes;
-use futures::stream::SplitSink;
 use futures::{SinkExt, StreamExt};
 use parking_lot::RwLock;
 use std::net::SocketAddr;
@@ -11,8 +9,8 @@ use tokio::time;
 use tokio_util::codec::Framed;
 use tracing::{debug, error, info, warn};
 use tron_config::P2pConfig;
-use tron_p2p_core::{Message, Peer, PeerState, TronFrameCodec, P2pError};
-use tron_proto::{DisconnectMessage, PingMessage, PongMessage, ReasonCode};
+use tron_p2p_core::{BackpressureController, Message, Peer, PeerState, RateLimiter, TronFrameCodec, P2pError};
+use tron_proto::{DisconnectMessage, PingMessage, ReasonCode};
 use tron_types::PeerId;
 
 /// Connection state for a single peer
@@ -67,6 +65,12 @@ pub struct ConnectionHandler {
     config: Arc<P2pConfig>,
     tx_outgoing: mpsc::UnboundedSender<Message>,
     rx_outgoing: mpsc::UnboundedReceiver<Message>,
+    rate_limiter: RateLimiter,
+    rate_limit_count: usize,
+    rate_limit_window: Option<Instant>,
+    backpressure: BackpressureController,
+    pending_outgoing: usize,
+    last_activity: Instant,
 }
 
 impl ConnectionHandler {
@@ -80,6 +84,12 @@ impl ConnectionHandler {
         (
             Self {
                 connection,
+                rate_limiter: RateLimiter::new(config.max_messages_per_sec),
+                rate_limit_count: 0,
+                rate_limit_window: None,
+                backpressure: BackpressureController::new(config.max_pending_messages),
+                pending_outgoing: 0,
+                last_activity: Instant::now(),
                 config,
                 tx_outgoing,
                 rx_outgoing,
@@ -127,6 +137,22 @@ impl ConnectionHandler {
                 Some(result) = stream.next() => {
                     match result {
                         Ok(message) => {
+                            // Update last activity timestamp
+                            self.last_activity = Instant::now();
+
+                            // Check rate limit for incoming messages
+                            if !self.rate_limiter.allow_message(
+                                &mut self.rate_limit_count,
+                                &mut self.rate_limit_window
+                            ) {
+                                warn!("Rate limit exceeded for peer {}, disconnecting", peer_id);
+                                let _ = tx_events.send(ConnectionEvent::Disconnected {
+                                    peer_id: peer_id.clone(),
+                                    reason: ReasonCode::TooManyPeers, // Using closest reason code
+                                });
+                                break;
+                            }
+
                             let msg_type = message.message_type()
                                 .map(|t| format!("{:?}", t))
                                 .unwrap_or_else(|| "Unknown".to_string());
@@ -164,13 +190,33 @@ impl ConnectionHandler {
 
                 // Outgoing messages to peer
                 Some(message) = self.rx_outgoing.recv() => {
+                    // Update last activity timestamp
+                    self.last_activity = Instant::now();
+
+                    // Check backpressure before sending
+                    if !self.backpressure.can_send(self.pending_outgoing) {
+                        warn!("Backpressure limit exceeded for peer {}, dropping message", peer_id);
+                        // Drop the message rather than disconnecting
+                        // This allows the connection to recover
+                        continue;
+                    }
+
+                    if self.backpressure.should_apply_backpressure(self.pending_outgoing) {
+                        debug!("Applying backpressure for peer {} ({} pending)",
+                               peer_id, self.pending_outgoing);
+                    }
+
                     let msg_type = message.message_type()
                         .map(|t| format!("{:?}", t))
                         .unwrap_or_else(|| "Unknown".to_string());
                     debug!("Sending message to {}: {}", peer_id, msg_type);
 
+                    // Increment pending count before send
+                    self.pending_outgoing += 1;
+
                     if let Err(e) = sink.send(message).await {
                         error!("Error sending message to {}: {}", peer_id, e);
+                        self.pending_outgoing = self.pending_outgoing.saturating_sub(1);
                         let _ = tx_events.send(ConnectionEvent::Error {
                             peer_id: peer_id.clone(),
                             error: P2pError::Io(std::io::Error::new(
@@ -181,14 +227,29 @@ impl ConnectionHandler {
                         break;
                     }
 
+                    // Decrement pending count after successful send
+                    self.pending_outgoing = self.pending_outgoing.saturating_sub(1);
                     self.connection.peer.update_message_stats(true, 0);
                 }
 
-                // Check connection timeout
+                // Check connection timeout using last activity
                 _ = time::sleep(Duration::from_secs(10)) => {
                     let timeout = Duration::from_secs(self.config.connection_timeout_secs);
+
+                    // Check last activity time (any message activity)
+                    if self.last_activity.elapsed() >= timeout {
+                        warn!("Connection to {} timed out (no activity for {:?})",
+                              peer_id, self.last_activity.elapsed());
+                        let _ = tx_events.send(ConnectionEvent::Disconnected {
+                            peer_id: peer_id.clone(),
+                            reason: ReasonCode::TimeOut,
+                        });
+                        break;
+                    }
+
+                    // Also check ping/pong health for redundancy
                     if !self.connection.is_alive(timeout) {
-                        warn!("Connection to {} timed out", peer_id);
+                        warn!("Connection to {} timed out (no pong received)", peer_id);
                         let _ = tx_events.send(ConnectionEvent::Disconnected {
                             peer_id: peer_id.clone(),
                             reason: ReasonCode::TimeOut,
