@@ -57,3 +57,12 @@
 - BackpressureController enforced on outgoing channel to prevent memory exhaustion (drop messages when limit exceeded)
 - Connection timeout uses last_activity timestamp (updated on any message send/receive)
 - NewConnection transport event must be emitted exactly once per connection (not in event forwarding loop)
+
+### M2 Transport Event Wiring (Review-4)
+- Transport event forwarders must route ConnectionEvents through MessageHandler BEFORE forwarding to application
+- HELLO/PING/PONG are handled at transport level and NOT forwarded to application (filtered out)
+- Only unhandled messages (SYNC/FETCH/BLOCK) are forwarded as TransportEvent::Message
+- Each event forwarder (inbound accept, outbound dial, listen loop) needs separate wiring to message_handler
+- Genesis block validation: compare peer's genesisBlockId with local genesis; disconnect with ReasonCode::IncompatibleChain on mismatch
+- Hello message fields: lowestBlockNum (0 for fullnode), nodeType (0=FULL from config, 1=LITE), version (P2P protocol version, not network ID)
+- NodeType enum from java-tron: FULL(0), LITE(1) - determined by config.network.node_type string

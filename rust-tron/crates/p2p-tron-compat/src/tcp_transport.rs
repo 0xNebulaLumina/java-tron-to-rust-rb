@@ -163,20 +163,46 @@ impl TcpTransport {
             addr,
         });
 
-        // Spawn event forwarder for connection events
+        // Spawn event forwarder that routes through protocol handler
+        let message_handler = self.message_handler.clone();
+        let connection_manager = self.connection_manager.clone();
+        let peer_manager = self.peer_manager.clone();
         let event_tx = self.event_tx.clone();
         tokio::spawn(async move {
             while let Some(event) = rx_events.recv().await {
-                // Forward connection events (messages, disconnects, errors)
+                // Route through message handler to handle HELLO/PING/PONG
                 match event {
                     ConnectionEvent::MessageReceived { peer_id, message } => {
-                        let _ = event_tx.send(TransportEvent::Message { peer_id, message });
+                        match message_handler.handle_message(&peer_id, message.clone()).await {
+                            Ok(Some(response)) => {
+                                // Send response back to peer
+                                if let Err(e) = connection_manager.send(&peer_id, response) {
+                                    tracing::warn!("Failed to send response to {}: {}", peer_id, e);
+                                }
+                            }
+                            Ok(None) => {
+                                // Forward unhandled messages to application
+                                if !matches!(message, Message::Ping(_) | Message::Pong(_) | Message::Hello(_)) {
+                                    let _ = event_tx.send(TransportEvent::Message {
+                                        peer_id,
+                                        message,
+                                    });
+                                }
+                            }
+                            Err(e) => {
+                                tracing::error!("Error handling message from {}: {}", peer_id, e);
+                            }
+                        }
                     }
-                    ConnectionEvent::Disconnected { peer_id, .. } => {
+                    ConnectionEvent::Disconnected { peer_id, reason } => {
+                        tracing::info!("Peer {} disconnected: {:?}", peer_id, reason);
+                        connection_manager.remove(&peer_id);
+                        peer_manager.remove_peer(&peer_id);
                         let _ = event_tx.send(TransportEvent::Disconnected { peer_id });
                     }
-                    ConnectionEvent::Error { .. } => {
-                        // Errors are logged but not forwarded as transport events
+                    ConnectionEvent::Error { peer_id, error } => {
+                        tracing::error!("Connection error from {}: {}", peer_id, error);
+                        connection_manager.disconnect(&peer_id, error.to_reason_code());
                     }
                 }
             }
@@ -259,20 +285,46 @@ impl TcpTransport {
             addr,
         });
 
-        // Spawn event forwarder for connection events
+        // Spawn event forwarder that routes through protocol handler
+        let message_handler = self.message_handler.clone();
+        let connection_manager = self.connection_manager.clone();
+        let peer_manager = self.peer_manager.clone();
         let event_tx = self.event_tx.clone();
         tokio::spawn(async move {
             while let Some(event) = rx_events.recv().await {
-                // Forward connection events (messages, disconnects, errors)
+                // Route through message handler to handle HELLO/PING/PONG
                 match event {
                     ConnectionEvent::MessageReceived { peer_id, message } => {
-                        let _ = event_tx.send(TransportEvent::Message { peer_id, message });
+                        match message_handler.handle_message(&peer_id, message.clone()).await {
+                            Ok(Some(response)) => {
+                                // Send response back to peer
+                                if let Err(e) = connection_manager.send(&peer_id, response) {
+                                    tracing::warn!("Failed to send response to {}: {}", peer_id, e);
+                                }
+                            }
+                            Ok(None) => {
+                                // Forward unhandled messages to application
+                                if !matches!(message, Message::Ping(_) | Message::Pong(_) | Message::Hello(_)) {
+                                    let _ = event_tx.send(TransportEvent::Message {
+                                        peer_id,
+                                        message,
+                                    });
+                                }
+                            }
+                            Err(e) => {
+                                tracing::error!("Error handling message from {}: {}", peer_id, e);
+                            }
+                        }
                     }
-                    ConnectionEvent::Disconnected { peer_id, .. } => {
+                    ConnectionEvent::Disconnected { peer_id, reason } => {
+                        tracing::info!("Peer {} disconnected: {:?}", peer_id, reason);
+                        connection_manager.remove(&peer_id);
+                        peer_manager.remove_peer(&peer_id);
                         let _ = event_tx.send(TransportEvent::Disconnected { peer_id });
                     }
-                    ConnectionEvent::Error { .. } => {
-                        // Errors are logged but not forwarded as transport events
+                    ConnectionEvent::Error { peer_id, error } => {
+                        tracing::error!("Connection error from {}: {}", peer_id, error);
+                        connection_manager.disconnect(&peer_id, error.to_reason_code());
                     }
                 }
             }
@@ -331,6 +383,7 @@ impl Transport for TcpTransport {
         let network_config = self.network_config.clone();
         let peer_manager = self.peer_manager.clone();
         let connection_manager = self.connection_manager.clone();
+        let message_handler = self.message_handler.clone();
         let event_tx = self.event_tx.clone();
 
         tokio::spawn(async move {
@@ -359,7 +412,9 @@ impl Transport for TcpTransport {
                         // Spawn connection handler
                         let (tx_events, mut rx_events) = mpsc::unbounded_channel();
                         let event_tx_clone = event_tx.clone();
-                        let peer_id_clone = peer_id.clone();
+                        let message_handler_clone = message_handler.clone();
+                        let connection_manager_clone = connection_manager.clone();
+                        let peer_manager_clone = peer_manager.clone();
 
                         tokio::spawn(async move {
                             if let Err(e) = handler.run(stream, tx_events).await {
@@ -367,22 +422,44 @@ impl Transport for TcpTransport {
                             }
                         });
 
-                        // Forward events
+                        // Forward events through protocol handler
                         tokio::spawn(async move {
                             while let Some(event) = rx_events.recv().await {
                                 match event {
                                     ConnectionEvent::MessageReceived { peer_id, message } => {
-                                        let _ = event_tx_clone.send(TransportEvent::Message {
-                                            peer_id,
-                                            message,
-                                        });
+                                        match message_handler_clone.handle_message(&peer_id, message.clone()).await {
+                                            Ok(Some(response)) => {
+                                                // Send response back to peer
+                                                if let Err(e) = connection_manager_clone.send(&peer_id, response) {
+                                                    tracing::warn!("Failed to send response to {}: {}", peer_id, e);
+                                                }
+                                            }
+                                            Ok(None) => {
+                                                // Forward unhandled messages to application
+                                                if !matches!(message, Message::Ping(_) | Message::Pong(_) | Message::Hello(_)) {
+                                                    let _ = event_tx_clone.send(TransportEvent::Message {
+                                                        peer_id,
+                                                        message,
+                                                    });
+                                                }
+                                            }
+                                            Err(e) => {
+                                                tracing::error!("Error handling message from {}: {}", peer_id, e);
+                                            }
+                                        }
                                     }
-                                    ConnectionEvent::Disconnected { peer_id, .. } => {
+                                    ConnectionEvent::Disconnected { peer_id, reason } => {
+                                        tracing::info!("Peer {} disconnected: {:?}", peer_id, reason);
+                                        connection_manager_clone.remove(&peer_id);
+                                        peer_manager_clone.remove_peer(&peer_id);
                                         let _ = event_tx_clone.send(TransportEvent::Disconnected {
                                             peer_id,
                                         });
                                     }
-                                    _ => {}
+                                    ConnectionEvent::Error { peer_id, error } => {
+                                        tracing::error!("Connection error from {}: {}", peer_id, error);
+                                        connection_manager_clone.disconnect(&peer_id, error.to_reason_code());
+                                    }
                                 }
                             }
                         });

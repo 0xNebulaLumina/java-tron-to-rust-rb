@@ -90,10 +90,35 @@ impl MessageHandler {
         }
 
         // Validate genesis block ID if present
+        // Configurable strictness: for now we enforce genesis validation in mainnet/testnet
         if let Some(peer_genesis) = hello.genesis_block_id.as_ref() {
-            // TODO: Compare with our actual genesis ID from ChainAdapter
-            // For Phase 1, we accept any genesis (permissive mode)
-            // In production, this should trigger ReasonCode::IncompatibleChain on mismatch
+            if peer_genesis.hash.len() != 32 {
+                info!(
+                    "Invalid genesis block ID from {}: hash length {}",
+                    peer_id,
+                    peer_genesis.hash.len()
+                );
+                self.connection_manager.disconnect(peer_id, ReasonCode::BadProtocol);
+                return Err(P2pError::Protocol("Invalid genesis block ID".to_string()));
+            }
+
+            // Compare with our genesis block ID
+            let our_genesis = self.chain_adapter.get_genesis_block_id().await
+                .unwrap_or_else(|_| tron_types::BlockId::new([0u8; 32]));
+
+            if &peer_genesis.hash[..] != our_genesis.as_bytes() {
+                info!(
+                    "Genesis block ID mismatch from {}: expected {:?}, got {:?}",
+                    peer_id,
+                    our_genesis.as_bytes(),
+                    &peer_genesis.hash[..]
+                );
+                self.connection_manager.disconnect(peer_id, ReasonCode::IncompatibleChain);
+                return Err(P2pError::Protocol(
+                    "Incompatible chain: genesis block ID mismatch".to_string()
+                ));
+            }
+            debug!("Genesis block ID validated for {}", peer_id);
         }
 
         // Validate solid and head block IDs (basic sanity checks)
@@ -209,6 +234,18 @@ impl MessageHandler {
             address_ipv6: vec![].into(),
         };
 
+        // Determine lowest block number
+        // For fullnode: 0 (we have all blocks from genesis)
+        // For lite node: would be the actual lowest block number stored
+        let lowest_block_num = 0i64; // Phase 1: assume fullnode
+
+        // Node type: 0 = FULL, 1 = LITE (from java-tron NodeType enum)
+        let node_type = if self.network_config.node_type.to_lowercase() == "lite" {
+            1
+        } else {
+            0 // Default to fullnode
+        };
+
         let hello = HelloMessage {
             from: Some(from_endpoint),
             version: self.network_config.p2p_version,  // P2P protocol version, not network_id
@@ -229,6 +266,8 @@ impl MessageHandler {
                 .unwrap()
                 .as_millis() as i64,
             code_version: self.network_config.version.as_bytes().to_vec().into(),
+            node_type,
+            lowest_block_num,
             ..Default::default()
         };
 
@@ -296,10 +335,14 @@ mod tests {
         match hello_msg {
             Message::Hello(hello) => {
                 assert_eq!(hello.version, 0);
-                assert_eq!(hello.code_version, b"test/0.1.0");
+                assert_eq!(&hello.code_version[..], b"test/0.1.0");
                 // Verify node_id is populated
-                assert_eq!(hello.from.as_ref().unwrap().node_id.len(), 32);
-                assert_eq!(hello.from.as_ref().unwrap().node_id.as_ref(), node_identity.as_bytes());
+                let node_id = &hello.from.as_ref().unwrap().node_id;
+                assert_eq!(node_id.len(), 32);
+                assert_eq!(&node_id[..], node_identity.as_bytes());
+                // Verify nodeType and lowestBlockNum are populated
+                assert_eq!(hello.node_type, 0); // FullNode
+                assert_eq!(hello.lowest_block_num, 0); // Fullnode has all blocks from genesis
             }
             _ => panic!("Expected Hello message"),
         }

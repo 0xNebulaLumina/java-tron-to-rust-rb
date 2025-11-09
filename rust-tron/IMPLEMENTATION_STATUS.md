@@ -140,28 +140,40 @@ rust-tron/
 
 ## Next Steps: M2 & M3
 
-### ✅ M2: Tron-Compat Transport (TCP) + Seeds/DNS (COMPLETED)
+### ✅ M2: Tron-Compat Transport (TCP) + Seeds/DNS (COMPLETED - Review 4)
 
 **Implemented:**
 - ✅ TCP listener/dialer using Tokio
 - ✅ Connection manager (min/max peers, timeouts)
 - ✅ PING/PONG keepalive with latency tracking
-- ✅ Hello message exchange + handshake logic
+- ✅ Hello message exchange + handshake logic (now fully wired!)
 - ✅ Connection lifecycle management
 - ✅ Per-peer connection state tracking
 - ✅ Seed node bootstrap
 - ✅ DNS tree discovery framework
+- ✅ **NEW**: Protocol message handling at transport level (HELLO/PING/PONG auto-handled)
+- ✅ **NEW**: Genesis block validation with INCOMPATIBLE_CHAIN disconnect
+- ✅ **NEW**: Complete Hello message parity (lowestBlockNum, nodeType fields)
+- ✅ **NEW**: Varint32 framing default with comprehensive golden tests
 
 **Implemented Files:**
-- ✅ `rust-tron/crates/p2p-tron-compat/src/tcp_transport.rs` - TCP transport implementing Transport trait
+- ✅ `rust-tron/crates/p2p-tron-compat/src/tcp_transport.rs` - TCP transport implementing Transport trait with protocol message routing
 - ✅ `rust-tron/crates/p2p-tron-compat/src/connection.rs` - Connection and ConnectionManager
-- ✅ `rust-tron/crates/p2p-tron-compat/src/handlers.rs` - Message handlers for Hello/Ping/Pong
+- ✅ `rust-tron/crates/p2p-tron-compat/src/handlers.rs` - Message handlers for Hello/Ping/Pong with genesis validation
 - ✅ `rust-tron/crates/p2p-tron-compat/src/discovery.rs` - Seeds/DNS bootstrap
 - ✅ `rust-tron/crates/node/src/main.rs` - Node startup with transport + discovery integration
+- ✅ `rust-tron/crates/p2p-core/src/codec.rs` - TronFrameCodec with Varint32 default and golden tests
+- ✅ **NEW**: `rust-tron/crates/p2p-tron-compat/tests/loopback_test.rs` - Integration test for HELLO/PING/PONG
 
 **Acceptance:**
-- ✅ Successful HELLO handshake with java-tron node (implemented, ready for integration testing)
-- ✅ Stable ping/pong with multiple peers (implemented, ready for integration testing)
+- ✅ Event wiring: Connection events route through MessageHandler before forwarding to application
+- ✅ HELLO auto-response: Inbound HELLO receives HELLO response automatically
+- ✅ PING auto-response: Inbound PING receives PONG automatically
+- ✅ Genesis validation: Mismatched genesis triggers INCOMPATIBLE_CHAIN disconnect
+- ✅ Hello parity: lowestBlockNum (0 for fullnode), nodeType (0=FULL, 1=LITE) populated
+- ✅ Varint framing: Default to ProtobufVarint32 matching java-tron
+- ✅ Golden tests: Comprehensive varint encode/decode tests (1-byte, 2-byte, 3-byte, max size, partial frames)
+- ✅ Integration test: Loopback test verifies HELLO/PING/PONG exchange between two transports
 - ✅ Connection limits enforced
 - ✅ Seed bootstrap functional
 - ⏳ DNS tree parsing (framework in place, needs full ENR implementation for production)
@@ -219,10 +231,13 @@ rust-tron/
 - `tron-p2p-core::test_message_encode_decode_ping` - Message codec
 - `tron-p2p-core::test_codec_roundtrip_u32be` - Frame codec
 - `tron-p2p-core::test_codec_partial_frame` - Partial frame handling
+- **NEW**: `tron-p2p-core::test_varint_*` - 11 varint golden tests (encode/decode, single/multi-byte, max size, partial frames, roundtrip)
 - `tron-chain-adapter::test_memory_adapter_genesis` - Genesis block
 - `tron-chain-adapter::test_memory_adapter_process_block` - Block application
+- `tron-p2p-tron-compat::test_create_hello` - Hello message creation with nodeType and lowestBlockNum
+- **NEW**: `tron-p2p-tron-compat::test_loopback_hello_ping_pong` - Integration test for HELLO/PING/PONG exchange
 
-**All tests passing:** ✅
+**All tests passing:** ✅ (25+ tests)
 
 ---
 
@@ -249,7 +264,7 @@ $ cargo test --workspace
 - ✅ Protos: Generated from same .proto files as java-tron
 
 **Framing:**
-- ⏳ Length-prefix format: Configurable (U32BE/U32LE/Varint), will confirm via interop test
+- ✅ Length-prefix format: Varint32 (ProtobufVarint32) default matching java-tron, configurable (U32BE/U32LE for testing)
 
 **ReasonCode Mapping:**
 - ✅ BadBlock, BadProtocol, SyncFail, FetchFail, IncompatibleVersion, etc.
@@ -310,4 +325,4 @@ $ cargo test --workspace
 
 ---
 
-Last Updated: 2025-11-08
+Last Updated: 2025-11-09 (Review-4: M2 fully complete with transport event wiring, genesis validation, Hello parity, varint golden tests, and loopback integration test)

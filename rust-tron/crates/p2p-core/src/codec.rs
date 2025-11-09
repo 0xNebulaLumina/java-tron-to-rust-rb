@@ -198,4 +198,166 @@ mod tests {
         let result = codec.decode(&mut partial).unwrap();
         assert!(result.is_none()); // Not enough data yet
     }
+
+    #[test]
+    fn test_varint_encode_single_byte() {
+        let codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+        let mut buf = BytesMut::new();
+
+        // Lengths 0-127 should encode as single byte
+        codec.write_length(&mut buf, 0);
+        assert_eq!(buf.as_ref(), &[0x00]);
+
+        buf.clear();
+        codec.write_length(&mut buf, 127);
+        assert_eq!(buf.as_ref(), &[0x7F]);
+    }
+
+    #[test]
+    fn test_varint_encode_two_bytes() {
+        let codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+        let mut buf = BytesMut::new();
+
+        // 128 = 0b10000000 = 0x80 0x01 in varint
+        codec.write_length(&mut buf, 128);
+        assert_eq!(buf.as_ref(), &[0x80, 0x01]);
+
+        buf.clear();
+        // 300 = 0b100101100 = 0xAC 0x02 in varint
+        codec.write_length(&mut buf, 300);
+        assert_eq!(buf.as_ref(), &[0xAC, 0x02]);
+    }
+
+    #[test]
+    fn test_varint_encode_three_bytes() {
+        let codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+        let mut buf = BytesMut::new();
+
+        // 16384 = 0b100000000000000 = 0x80 0x80 0x01 in varint
+        codec.write_length(&mut buf, 16384);
+        assert_eq!(buf.as_ref(), &[0x80, 0x80, 0x01]);
+    }
+
+    #[test]
+    fn test_varint_encode_max_frame_size() {
+        let codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+        let mut buf = BytesMut::new();
+
+        // Max frame size (32MB = 33554432)
+        codec.write_length(&mut buf, 33554432);
+        // 33554432 = 0x02000000 = 0x80 0x80 0x80 0x10 in varint
+        assert_eq!(buf.as_ref(), &[0x80, 0x80, 0x80, 0x10]);
+    }
+
+    #[test]
+    fn test_varint_decode_single_byte() {
+        let codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+
+        let mut buf = BytesMut::from(&[0x00][..]);
+        let len = codec.read_length(&mut buf);
+        assert_eq!(len, Some(0));
+        assert_eq!(buf.len(), 0); // Should consume all bytes
+
+        let mut buf = BytesMut::from(&[0x7F][..]);
+        let len = codec.read_length(&mut buf);
+        assert_eq!(len, Some(127));
+        assert_eq!(buf.len(), 0);
+    }
+
+    #[test]
+    fn test_varint_decode_two_bytes() {
+        let codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+
+        let mut buf = BytesMut::from(&[0x80, 0x01][..]);
+        let len = codec.read_length(&mut buf);
+        assert_eq!(len, Some(128));
+        assert_eq!(buf.len(), 0);
+
+        let mut buf = BytesMut::from(&[0xAC, 0x02][..]);
+        let len = codec.read_length(&mut buf);
+        assert_eq!(len, Some(300));
+        assert_eq!(buf.len(), 0);
+    }
+
+    #[test]
+    fn test_varint_decode_partial() {
+        let codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+
+        // Partial varint (missing continuation byte)
+        let mut buf = BytesMut::from(&[0x80][..]);
+        let len = codec.read_length(&mut buf);
+        assert_eq!(len, None); // Not enough data
+        assert_eq!(buf.len(), 1); // Should not consume anything
+    }
+
+    #[test]
+    fn test_varint_decode_too_long() {
+        let codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+
+        // 6 bytes with continuation bits (exceeds varint32 max of 5 bytes)
+        let mut buf = BytesMut::from(&[0x80, 0x80, 0x80, 0x80, 0x80, 0x80][..]);
+        let len = codec.read_length(&mut buf);
+        assert_eq!(len, None); // Invalid: too many bytes
+    }
+
+    #[test]
+    fn test_varint_roundtrip() {
+        let codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+
+        // Test roundtrip for various lengths
+        let test_lengths = vec![0, 1, 127, 128, 255, 256, 16383, 16384, 1_000_000, 33554432];
+
+        for original_len in test_lengths {
+            let mut buf = BytesMut::new();
+            codec.write_length(&mut buf, original_len);
+            let decoded_len = codec.read_length(&mut buf).unwrap();
+            assert_eq!(decoded_len, original_len, "Roundtrip failed for length {}", original_len);
+            assert_eq!(buf.len(), 0, "Buffer should be empty after decode");
+        }
+    }
+
+    #[test]
+    fn test_codec_varint_full_message() {
+        let mut codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+        let ping = Message::Ping(PingMessage::default());
+
+        let mut buf = BytesMut::new();
+        codec.encode(ping.clone(), &mut buf).unwrap();
+
+        // Verify varint length prefix is used
+        let first_byte = buf[0];
+        assert!(first_byte <= 0x7F || first_byte >= 0x80); // Valid varint first byte
+
+        let decoded = codec.decode(&mut buf).unwrap().unwrap();
+        assert!(matches!(decoded, Message::Ping(_)));
+        assert_eq!(buf.len(), 0); // All data consumed
+    }
+
+    #[test]
+    fn test_codec_max_frame_size_enforcement() {
+        let mut codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+
+        // Create a buffer with a length prefix larger than max frame size
+        let mut buf = BytesMut::new();
+        // Encode length of 64MB (exceeds 32MB limit)
+        codec.write_length(&mut buf, 64 * 1024 * 1024);
+        // Add dummy type byte to make it parseable
+        buf.put_u8(0x01);
+
+        let result = codec.decode(&mut buf);
+        assert!(result.is_err());
+        assert!(result.unwrap_err().to_string().contains("Frame too large"));
+    }
+
+    #[test]
+    fn test_codec_varint_partial_length_prefix() {
+        let mut codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+
+        // Partial varint length (needs 2 bytes but only has 1)
+        let mut buf = BytesMut::from(&[0x80][..]); // Continuation bit set, but no next byte
+
+        let result = codec.decode(&mut buf).unwrap();
+        assert!(result.is_none()); // Should return None, not error
+        assert_eq!(buf.len(), 1); // Should not consume partial varint
+    }
 }

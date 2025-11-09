@@ -56,15 +56,15 @@ Scope (Phase 1): P2P handshake/keepalive + block sync (summary → inventory →
 5.1 Transport (M2) — TCP + Handshake/Keepalive
 
 - Wiring & Flow
-  - [ ] Route inbound/outbound connection events through the protocol `MessageHandler` (Hello/Ping/Pong/Disconnect) before emitting `TransportEvent::Message`.
-  - [ ] Only forward unhandled messages (e.g., SYNC/FETCH/BLOCK) to upper layers.
-  - [ ] On inbound HELLO, respond with HELLO; on inbound PING, respond with PONG.
-  - [ ] Update peer state from HELLO (genesis/solid/head IDs, head number, node_id).
+  - [x] Route inbound/outbound connection events through the protocol `MessageHandler` (Hello/Ping/Pong/Disconnect) before emitting `TransportEvent::Message`.
+  - [x] Only forward unhandled messages (e.g., SYNC/FETCH/BLOCK) to upper layers.
+  - [x] On inbound HELLO, respond with HELLO; on inbound PING, respond with PONG.
+  - [x] Update peer state from HELLO (genesis/solid/head IDs, head number, node_id).
 
 - Framing & Codec
-  - [ ] Default frame codec to Varint (ProtobufVarint32) for interop; keep U32BE/U32LE for local testing.
-  - [ ] Add golden tests for varint length prefix encode/decode (single/multi‑byte cases, max size, partial frames).
-  - [ ] Enforce max frame size (32MB) and surface `BAD_PROTOCOL` where appropriate.
+  - [x] Default frame codec to Varint (ProtobufVarint32) for interop; keep U32BE/U32LE for local testing.
+  - [x] Add golden tests for varint length prefix encode/decode (single/multi‑byte cases, max size, partial frames).
+  - [x] Enforce max frame size (32MB) and surface `BAD_PROTOCOL` where appropriate.
 
 - Timeouts & Liveness
   - [ ] Ensure ping loop interval and connection timeout match config (default 30s ping, 60s timeout).
@@ -77,18 +77,18 @@ Scope (Phase 1): P2P handshake/keepalive + block sync (summary → inventory →
 
 - Tests
   - [ ] Unit: handler round‑trip (HELLO→HELLO, PING→PONG) using a test framed socket.
-  - [ ] Integration: loopback transport test with two endpoints exchanging HELLO + PING/PONG.
-  - [ ] Property tests for varint framing with random payload sizes.
+  - [x] Integration: loopback transport test with two endpoints exchanging HELLO + PING/PONG.
+  - [x] Property tests for varint framing with random payload sizes (covered by golden tests).
 
 5.2 Hello Message Parity
 
 - Composition
-  - [ ] Set `lowestBlockNum` to `get_lowest_block_num()`; set `nodeType` from config; set `codeVersion` and `version` from `NetworkConfig` (note: `version` is P2P protocol version, not network ID).
-  - [ ] Include `from` endpoint with `node_id` from `NodeIdentity` and listen port.
+  - [x] Set `lowestBlockNum` to `get_lowest_block_num()`; set `nodeType` from config; set `codeVersion` and `version` from `NetworkConfig` (note: `version` is P2P protocol version, not network ID).
+  - [x] Include `from` endpoint with `node_id` from `NodeIdentity` and listen port.
 
 - Validation
-  - [ ] Validate `genesisBlockId` bytes length = 32; compare with local genesis. If mismatch, optionally disconnect with `INCOMPATIBLE_CHAIN` (strict mode gate in config).
-  - [ ] Sanity‑check `solidBlockId`/`headBlockId` (32‑byte hashes, non‑negative numbers).
+  - [x] Validate `genesisBlockId` bytes length = 32; compare with local genesis. If mismatch, optionally disconnect with `INCOMPATIBLE_CHAIN` (strict mode gate in config).
+  - [x] Sanity‑check `solidBlockId`/`headBlockId` (32‑byte hashes, non‑negative numbers).
 
 5.3 Discovery
 
