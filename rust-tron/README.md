@@ -87,9 +87,18 @@ seed_nodes = [
 ]
 max_connections = 30
 min_connections = 8
+
 # Frame codec: "Varint" (default, for java-tron compatibility)
 # Alternatives: "U32BE", "U32LE" (for testing only, not compatible with java-tron)
 frame_codec = "Varint"
+
+# DNS discovery (optional/experimental, disabled by default)
+# Leave empty to disable. Seeds are sufficient for mainnet interop.
+dns_tree_urls = []
+# dns_tree_urls = ["enrtree://..."]  # Enable for testing only
+
+# Drop TRX messages when under backpressure (prioritizes block sync)
+drop_trx_when_busy = true
 
 [sync]
 max_blocks_per_fetch = 100

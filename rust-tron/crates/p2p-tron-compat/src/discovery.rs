@@ -35,6 +35,15 @@ pub struct Discovery {
 
 impl Discovery {
     pub fn new(config: Arc<P2pConfig>) -> Self {
+        let dns_enabled = !config.dns_tree_urls.is_empty();
+
+        if dns_enabled {
+            info!("DNS discovery enabled (experimental) with {} URLs", config.dns_tree_urls.len());
+            warn!("DNS discovery is experimental and may not return peers until fully implemented");
+        } else {
+            info!("DNS discovery disabled (default) - using seed nodes only");
+        }
+
         Self {
             seeds: config.seed_nodes.clone(),
             dns_tree_urls: config.dns_tree_urls.clone(),

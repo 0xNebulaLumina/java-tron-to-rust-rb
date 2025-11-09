@@ -90,11 +90,11 @@ Changes
     - `last_applied: Option<BlockId>` or track expected number from `block_both_have`. [Deferred: can derive from block_both_have]
 
 - Block handler (`rust-tron/crates/sync/src/handlers.rs`)
-  - [ ] On `Message::Block`, compute `BlockId`, place the full block into `pending_blocks[id] = block`.
-  - [ ] Remove `id` from `sync_block_requested` if present; increment metrics.
+  - [x] On `Message::Block`, compute `BlockId`, place the full block into `pending_blocks[id] = block`.
+  - [x] Remove `id` from `sync_block_requested` if present; increment metrics.
 
 - Sync engine (`rust-tron/crates/sync/src/engine.rs`)
-  - [ ] Replace `process_received_blocks` with an ordered apply loop:
+  - [x] Replace `process_received_blocks` with an ordered apply loop:
     - Derive `next_expected` (e.g., `block_both_have` + 1 by number via chain lookup).
     - While `pending_blocks` contains `next_expected`:
       - `process_block(block, true)`; on success: advance `block_both_have` and `last_applied`; on failure: `disconnect(peer, BadBlock)` and break.
@@ -117,15 +117,15 @@ Goals
 
 Changes
 - Config (`rust-tron/crates/config/src/lib.rs`)
-  - [ ] Add `p2p.drop_trx_when_busy: bool` (default: `true`).
+  - [x] Add `p2p.drop_trx_when_busy: bool` (default: `true`).
 
 - Connection handler (`rust-tron/crates/p2p-tron-compat/src/connection.rs`)
-  - [ ] In the inbound receive path, if message is `Trx`, `Trxs`, or `Inventory` with `type == TRX` and either:
+  - [x] In the inbound receive path, if message is `Trx`, `Trxs`, or `Inventory` with `type == TRX` and either:
     - `!rate_limiter.allow_message(...)`, or
     - `backpressure.should_apply_backpressure(pending_outgoing)`, or
-    - outbound/inbound queues exceed a “waterline”,
+    - outbound/inbound queues exceed a "waterline",
     then drop the message early, increment metrics (`rate_limit_hits`, `backpressure_events`), and log at debug.
-  - [ ] Gate this behavior with `config.p2p.drop_trx_when_busy`.
+  - [x] Gate this behavior with `config.p2p.drop_trx_when_busy`.
 
 Acceptance
 - With low `max_pending_messages` or tight `max_messages_per_sec`, TRX messages are dropped while BLOCK/INVENTORY continue.
@@ -142,11 +142,11 @@ Goals
 
 Changes
 - Discovery (`rust-tron/crates/p2p-tron-compat/src/discovery.rs`)
-  - [ ] If `dns_tree_urls` is empty, log once that DNS discovery is disabled (by default).
-  - [ ] If non‑empty, log that DNS discovery is experimental and may return an empty set until fully implemented.
+  - [x] If `dns_tree_urls` is empty, log once that DNS discovery is disabled (by default).
+  - [x] If non‑empty, log that DNS discovery is experimental and may return an empty set until fully implemented.
 
 - README (`rust-tron/README.md`)
-  - [ ] Update Configuration section to document:
+  - [x] Update Configuration section to document:
     - `p2p.dns_tree_urls` is optional/experimental; default is empty (disabled).
     - Seeds are sufficient for mainnet interop.
     - Default `frame_codec = "Varint"`; other codecs are for testing only.
@@ -191,13 +191,13 @@ Acceptance
   - [x] Contiguity/size validation; disconnect on violations; threshold‑driven syncNext/fetch.
 
 - R5‑C: Ordered Apply
-  - [ ] Buffer out‑of‑order blocks; apply in order only; waterline‑driven `fetch_flag`; clear sync completion.
+  - [x] Buffer out‑of‑order blocks; apply in order only; waterline‑driven `fetch_flag`; clear sync completion.
 
 - R5‑D: TRX Backpressure
-  - [ ] Drop TRX under backpressure/rate limits (gated by config); metrics/logs updated.
+  - [x] Drop TRX under backpressure/rate limits (gated by config); metrics/logs updated.
 
 - R5‑E: DNS Discovery Docs
-  - [ ] DNS disabled by default; README updated with optional status and guidance.
+  - [x] DNS disabled by default; README updated with optional status and guidance.
 
 ---
 

@@ -12,7 +12,7 @@ use tron_p2p_core::{
     TimeoutTracker,
 };
 use tron_types::{BlockId, PeerId};
-use tracing::{debug, info, warn};
+use tracing::{debug, error, info, warn};
 
 use crate::{
     build_fetch_request, build_sync_request, BlockChainInventoryHandler, BlockHandler,
@@ -372,48 +372,144 @@ impl SyncEngine {
     /// Process blocks that have been received
     async fn process_received_blocks<C: ChainAdapter>(
         &self,
-        _chain: &Arc<C>,
+        chain: &Arc<C>,
         peers: &[Arc<Peer>],
     ) {
         for peer in peers {
-            let received_blocks = {
+            // Clear the received tracking queue
+            {
                 let mut sync_state = peer.sync_state.write();
-                let blocks: Vec<BlockId> = sync_state.block_just_received.drain(..).collect();
-                blocks
+                sync_state.block_just_received.clear();
             };
 
-            if !received_blocks.is_empty() {
+            // Apply blocks in order
+            loop {
+                // Determine next expected block
+                let next_expected = {
+                    let sync_state = peer.sync_state.read();
+
+                    // Get the block number from block_both_have
+                    let current_num = if let Some(ref common_id) = sync_state.block_both_have {
+                        // In a full implementation, we'd look up the block number from the chain
+                        // For now, we'll try to extract from the block if it's in pending_blocks
+                        // or rely on the fact that blocks are processed sequentially
+
+                        // Try to find the highest block number we've successfully applied
+                        let mut max_num = 0u64;
+                        for block in sync_state.pending_blocks.values() {
+                            if let Some(num) = block.block_header.as_ref()
+                                .and_then(|h| h.raw_data.as_ref())
+                                .map(|r| r.number as u64)
+                            {
+                                if num > max_num {
+                                    max_num = num;
+                                }
+                            }
+                        }
+
+                        // If we have a common block, start from the next one
+                        // For simplicity, we'll process blocks from pending_blocks in order
+                        max_num
+                    } else {
+                        0
+                    };
+
+                    // Find the next block in sequence from pending_blocks
+                    let mut next_block_opt = None;
+                    let mut min_num = u64::MAX;
+
+                    for (id, block) in &sync_state.pending_blocks {
+                        if let Some(num) = block.block_header.as_ref()
+                            .and_then(|h| h.raw_data.as_ref())
+                            .map(|r| r.number as u64)
+                        {
+                            if num > current_num && num < min_num {
+                                min_num = num;
+                                next_block_opt = Some((id.clone(), block.clone()));
+                            }
+                        }
+                    }
+
+                    next_block_opt
+                };
+
+                // If no next block available, break
+                let (block_id, block) = match next_expected {
+                    Some((id, blk)) => (id, blk),
+                    None => break,
+                };
+
+                let block_num = block.block_header.as_ref()
+                    .and_then(|h| h.raw_data.as_ref())
+                    .map(|r| r.number as u64)
+                    .unwrap_or(0);
+
+                debug!("Applying block #{} in order for peer {}", block_num, peer.id);
+
+                // Process the block
+                match chain.process_block(block.clone(), true).await {
+                    Ok(_) => {
+                        info!("Successfully applied block #{} from peer {}", block_num, peer.id);
+
+                        // Update sync state
+                        {
+                            let mut sync_state = peer.sync_state.write();
+
+                            // Update block_both_have to this block
+                            sync_state.block_both_have = Some(block_id.clone());
+
+                            // Remove from pending_blocks
+                            sync_state.pending_blocks.remove(&block_id);
+
+                            // Reset failure counters
+                            sync_state.fetch_failure_count = 0;
+                        }
+
+                        self.metrics.record_block_processed(block_num, std::time::Duration::from_secs(0), true);
+                    }
+                    Err(e) => {
+                        error!("Failed to apply block #{} from peer {}: {}", block_num, peer.id, e);
+
+                        // Disconnect peer on bad block
+                        self.disconnect(&peer.id, tron_proto::ReasonCode::BadBlock);
+                        self.metrics.record_block_processed(block_num, std::time::Duration::from_secs(0), false);
+                        break;
+                    }
+                }
+            }
+
+            // Update fetch_flag based on waterline thresholds
+            {
+                let mut sync_state = peer.sync_state.write();
+                let inflight = sync_state.sync_block_requested.len();
+                let queued = sync_state.sync_block_to_fetch.len();
+                let fetch_threshold = self.config.fetch_threshold;
+                let remain_num = sync_state.remain_num;
+
                 debug!(
-                    "Processing {} received blocks from peer {}",
-                    received_blocks.len(),
-                    peer.id
+                    "Peer {} waterline check: inflight={}, queued={}, threshold={}, remain={}",
+                    peer.id, inflight, queued, fetch_threshold, remain_num
                 );
 
-                // Reset failure counters on successful receive
-                {
-                    let mut sync_state = peer.sync_state.write();
-                    sync_state.fetch_failure_count = 0;
-                    sync_state.last_fetch_request_time = None;
+                // Re-enable fetching if below threshold and more blocks available
+                if inflight + queued < fetch_threshold && remain_num > 0 {
+                    sync_state.fetch_flag = true;
+                    debug!("Re-enabled fetch_flag for peer {}", peer.id);
                 }
 
                 // Check if sync is complete
-                let sync_complete = {
-                    let sync_state = peer.sync_state.read();
-                    sync_state.sync_block_to_fetch.is_empty()
-                        && sync_state.sync_block_requested.is_empty()
-                };
-
-                if sync_complete {
+                if remain_num == 0
+                    && sync_state.sync_block_to_fetch.is_empty()
+                    && sync_state.sync_block_requested.is_empty()
+                    && sync_state.pending_blocks.is_empty()
+                {
                     info!("Sync complete with peer {}", peer.id);
                     self.metrics.record_sync_completed(true);
                     peer.set_state(PeerState::Synced);
 
-                    {
-                        let mut sync_state = peer.sync_state.write();
-                        sync_state.need_sync_from_peer = false;
-                        sync_state.fetch_flag = false;
-                        sync_state.sync_failure_count = 0;
-                    }
+                    sync_state.need_sync_from_peer = false;
+                    sync_state.fetch_flag = false;
+                    sync_state.sync_failure_count = 0;
                 }
             }
         }

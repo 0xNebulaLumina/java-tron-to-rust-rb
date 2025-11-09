@@ -308,10 +308,14 @@ impl BlockHandler {
         };
 
         if is_syncing {
-            // Add to received queue
+            // Store full block in pending_blocks for ordered processing
             {
                 let mut sync_state = peer.sync_state.write();
-                sync_state.block_just_received.push_back(block_id);
+
+                // Store the block
+                sync_state.pending_blocks.insert(block_id.clone(), block.clone());
+                debug!("Stored block #{} in pending_blocks for peer {} (total pending: {})",
+                       block_num, peer.id, sync_state.pending_blocks.len());
 
                 // Remove from requested queue
                 if let Some(pos) = sync_state
@@ -321,10 +325,22 @@ impl BlockHandler {
                 {
                     sync_state.sync_block_requested.remove(pos);
                 }
+
+                // Add to received queue for tracking
+                sync_state.block_just_received.push_back(block_id);
             }
+
+            // Don't process immediately - ordered apply loop will handle it
+            info!("Buffered block #{} from peer {} for ordered processing", block_num, peer.id);
+
+            if let Some(metrics) = &self.metrics {
+                metrics.record_block_processed(block_num, start_time.elapsed(), true);
+            }
+
+            return Ok(());
         }
 
-        // Process the block
+        // For non-syncing blocks, process immediately
         let result = chain.process_block(block, is_syncing).await;
 
         // Record metrics

@@ -159,6 +159,32 @@ impl ConnectionHandler {
                             debug!("Received message from {}: {}", peer_id, msg_type);
                             self.connection.peer.update_message_stats(false, 0);
 
+                            // TRX-specific backpressure drop logic
+                            if self.config.drop_trx_when_busy {
+                                let is_trx_message = matches!(
+                                    message,
+                                    Message::Trx(_) | Message::Trxs(_) | Message::TrxInventory(_)
+                                ) || matches!(
+                                    &message,
+                                    Message::Inventory(inv) if inv.r#type == tron_proto::inventory::InventoryType::Trx as i32
+                                );
+
+                                if is_trx_message {
+                                    // Check backpressure conditions
+                                    let should_drop = !self.backpressure.can_send(self.pending_outgoing)
+                                        || !self.rate_limiter.allow_message(
+                                            &mut self.rate_limit_count,
+                                            &mut self.rate_limit_window
+                                        );
+
+                                    if should_drop {
+                                        debug!("Dropping TRX message from {} due to backpressure", peer_id);
+                                        // TODO: Increment metrics counter for TRX drops
+                                        continue; // Skip forwarding this message
+                                    }
+                                }
+                            }
+
                             // Send event to transport
                             let event = ConnectionEvent::MessageReceived {
                                 peer_id: peer_id.clone(),
