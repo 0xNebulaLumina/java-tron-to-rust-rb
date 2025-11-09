@@ -71,20 +71,15 @@ impl MessageHandler {
             .get_peer(peer_id)
             .ok_or_else(|| P2pError::Protocol("Peer not found".to_string()))?;
 
-        // Validate network ID - disconnect if mismatch
-        // In java-tron, the version field in HelloMessage is used for protocol version,
-        // but network_id comparison is not directly in the proto. For now, we validate
-        // the version field as protocol compatibility.
-        if hello.version != self.network_config.network_id as i32 {
-            info!(
-                "Network ID mismatch: peer {} has {}, we have {}. Disconnecting.",
-                peer_id, hello.version, self.network_config.network_id
+        // Note: java-tron does NOT strictly validate the version field
+        // The version field is the P2P protocol version (default: 0), not network ID
+        // java-tron only validates genesis/solid/head block IDs in HelloMessage.valid()
+        // We log the version for informational purposes but don't disconnect on mismatch
+        if hello.version != self.network_config.p2p_version {
+            debug!(
+                "P2P version difference: peer {} has {}, we have {} (continuing anyway)",
+                peer_id, hello.version, self.network_config.p2p_version
             );
-            self.connection_manager.disconnect(peer_id, ReasonCode::IncompatibleVersion);
-            return Err(P2pError::Protocol(format!(
-                "Network ID mismatch: expected {}, got {}",
-                self.network_config.network_id, hello.version
-            )));
         }
 
         // Validate genesis block ID if present
@@ -192,7 +187,7 @@ impl MessageHandler {
 
         let hello = HelloMessage {
             from: Some(from_endpoint),
-            version: self.network_config.network_id as i32,  // Using network_id as version
+            version: self.network_config.p2p_version,  // P2P protocol version, not network_id
             genesis_block_id: Some(hello_message::BlockId {
                 hash: genesis_id.to_vec().into(),
                 number: 0,
@@ -209,6 +204,7 @@ impl MessageHandler {
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
                 .as_millis() as i64,
+            code_version: self.network_config.version.as_bytes().to_vec().into(),
             ..Default::default()
         };
 
@@ -224,6 +220,7 @@ mod tests {
     fn test_create_hello() {
         let network_config = Arc::new(NetworkConfig {
             network_id: 11111,
+            p2p_version: 0,
             version: "test/0.1.0".to_string(),
             node_type: "FullNode".to_string(),
         });
@@ -242,7 +239,8 @@ mod tests {
 
         match hello_msg {
             Message::Hello(hello) => {
-                assert_eq!(hello.version, 11111);
+                assert_eq!(hello.version, 0);
+                assert_eq!(hello.code_version, b"test/0.1.0");
             }
             _ => panic!("Expected Hello message"),
         }

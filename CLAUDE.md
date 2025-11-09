@@ -38,3 +38,9 @@
 - Record both counts and rates (total + per-second windows)
 - Track both success and failure paths for comprehensive visibility
 - Provide snapshot methods for non-blocking reads of metrics state
+
+### java-tron P2P Protocol Details
+- Message framing uses Protobuf Varint32 length prefix (not U32BE or U32LE)
+- Confirmed from java-tron source: ProtobufVarint32FrameDecoder and ProtobufVarint32LengthFieldPrepender
+- Source reference: java-tron/framework/src/test/java/org/tron/core/net/BaseNet.java
+- Frame format: [varint32 length][message type byte][protobuf payload]

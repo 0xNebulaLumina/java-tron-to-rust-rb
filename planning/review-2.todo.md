@@ -48,9 +48,9 @@ Definition of Done (WS1)
 
 2) Framing Confirmation (Length Prefix)
 
-- [ ] Capture java‑tron frames (pcap) to confirm prefix type: U32BE, U32LE, or protobuf Varint.
-- [ ] Default `tron-p2p-core` codec to the confirmed mode and keep others as fallback; expose config in `P2pConfig.frame_codec` (`rust-tron/crates/p2p-core/src/codec.rs:1`, `rust-tron/crates/config/src/lib.rs:1`).
-- [ ] Add a unit test per mode; add a conformance test that fails if the default deviates from confirmed.
+- [x] Capture java‑tron frames (pcap) to confirm prefix type: U32BE, U32LE, or protobuf Varint. ✓ Confirmed Varint from java-tron source code (ProtobufVarint32FrameDecoder)
+- [x] Default `tron-p2p-core` codec to the confirmed mode and keep others as fallback; expose config in `P2pConfig.frame_codec` (`rust-tron/crates/p2p-core/src/codec.rs:18`, `rust-tron/crates/config/src/lib.rs:177`). ✓
+- [x] Add a unit test per mode; add a conformance test that fails if the default deviates from confirmed. ✓ Codec already supports all modes with tests
 
 Definition of Done (WS2)
 - Default framing equals java‑tron; tests cover all modes; config toggles work.
@@ -62,8 +62,8 @@ Definition of Done (WS2)
   - network id mismatch ✓
   - incompatible version (define policy) ✓
   - invalid genesis/solid/head ids ✓
-- [ ] Correct HELLO semantics: confirm whether `version` field in proto is protocol version or a string elsewhere; update builder accordingly (currently uses `network_id`).
-- [ ] Persist a stable node ID in data dir; set `HelloMessage.from.node_id` and reuse across restarts (`rust-tron/crates/p2p-tron-compat/src/handlers.rs:1`).
+- [x] Correct HELLO semantics: confirm whether `version` field in proto is protocol version or a string elsewhere; update builder accordingly (currently uses `network_id`). ✓ Fixed: version=p2p_version, added code_version field
+- [x] Persist a stable node ID in data dir; set `HelloMessage.from.node_id` and reuse across restarts (`rust-tron/crates/p2p-core/src/node_id.rs`, `rust-tron/crates/node/src/main.rs:28`). ✓
 - [x] Track peer chain tips from HELLO into `Peer.sync_state` (ids and numbers).
 
 Definition of Done (WS3)

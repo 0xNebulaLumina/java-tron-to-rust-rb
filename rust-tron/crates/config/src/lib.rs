@@ -17,6 +17,10 @@ pub struct NetworkConfig {
     #[serde(default = "default_network_id")]
     pub network_id: u32,
 
+    /// P2P protocol version (not network ID!)
+    #[serde(default = "default_p2p_version")]
+    pub p2p_version: i32,
+
     /// Node version string
     #[serde(default = "default_version")]
     pub version: String,
@@ -137,6 +141,11 @@ fn default_network_id() -> u32 {
     NetworkId::MAINNET.as_u32()
 }
 
+fn default_p2p_version() -> i32 {
+    // java-tron defaults to 0 for P2P protocol version
+    0
+}
+
 fn default_version() -> String {
     "rust-tron/0.1.0".to_string()
 }
@@ -166,7 +175,8 @@ fn default_ping_interval() -> u64 {
 }
 
 fn default_frame_codec() -> String {
-    "U32BE".to_string()
+    // java-tron uses ProtobufVarint32 framing
+    "Varint".to_string()
 }
 
 fn default_max_frame_size() -> usize {
@@ -234,6 +244,7 @@ impl Default for Config {
         Self {
             network: NetworkConfig {
                 network_id: default_network_id(),
+                p2p_version: default_p2p_version(),
                 version: default_version(),
                 node_type: "FullNode".to_string(),
             },

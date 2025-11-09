@@ -3,7 +3,7 @@ use futures::StreamExt;
 use tron_chain_adapter::{ChainAdapter, MemoryChainAdapter};
 use tron_config::Config;
 use tron_metrics::init_logging;
-use tron_p2p_core::{PeerManager, Transport};
+use tron_p2p_core::{NodeIdentity, PeerManager, Transport};
 use tron_p2p_tron_compat::{Discovery, TcpTransport};
 use tron_sync::SyncEngine;
 use tron_types::Hash;
@@ -19,8 +19,14 @@ async fn main() -> anyhow::Result<()> {
     // Load configuration
     let config = Config::default();
     tracing::info!("Network ID: {}", config.network.network_id);
+    tracing::info!("P2P Version: {}", config.network.p2p_version);
     tracing::info!("Listen address: {}", config.p2p.listen_addr);
     tracing::info!("Max connections: {}", config.p2p.max_connections);
+    tracing::info!("");
+
+    // Load or create node identity
+    let node_identity = NodeIdentity::load_or_create(&config.storage.data_dir)?;
+    tracing::info!("Node ID: {}", node_identity.node_id());
     tracing::info!("");
 
     // Initialize chain adapter (in-memory for phase 1)

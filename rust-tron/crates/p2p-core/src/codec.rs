@@ -17,8 +17,9 @@ pub enum FrameCodecConfig {
 
 impl Default for FrameCodecConfig {
     fn default() -> Self {
-        // Default to U32BE - will confirm via interop testing
-        Self::U32BE
+        // java-tron uses ProtobufVarint32FrameDecoder/ProtobufVarint32LengthFieldPrepender
+        // Confirmed from: java-tron/framework/src/test/java/org/tron/core/net/BaseNet.java
+        Self::Varint
     }
 }
 
