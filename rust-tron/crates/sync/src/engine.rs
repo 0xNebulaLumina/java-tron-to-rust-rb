@@ -102,6 +102,23 @@ impl SyncEngine {
         }
     }
 
+    /// Disconnect from a peer with a given reason
+    /// Sends a Disconnect message and marks the peer as disconnected
+    pub fn disconnect(&self, peer_id: &PeerId, reason: tron_proto::ReasonCode) {
+        info!("Disconnecting peer {} with reason {:?}", peer_id, reason);
+
+        // Send disconnect message
+        let disconnect_msg = tron_proto::DisconnectMessage {
+            reason: reason as i32,
+        };
+        self.send_message(peer_id, Message::Disconnect(disconnect_msg));
+
+        // Mark peer as disconnected if it exists
+        if let Some(peer) = self.peer_manager.get_peer(peer_id) {
+            peer.set_state(PeerState::Disconnected);
+        }
+    }
+
     /// Handle incoming sync-related message
     pub async fn handle_message<C: ChainAdapter>(
         &self,
@@ -135,7 +152,11 @@ impl SyncEngine {
                 {
                     Ok(Some(response)) => responses.push(response),
                     Ok(None) => {}
-                    Err(e) => warn!("Error handling BLOCK_CHAIN_INVENTORY: {}", e),
+                    Err(e) => {
+                        warn!("Invalid inventory from peer {}: {}", peer_id, e);
+                        self.disconnect(peer_id, tron_proto::ReasonCode::BadProtocol);
+                        return Vec::new();
+                    }
                 }
             }
             Message::FetchInvData(fetch_request) => {

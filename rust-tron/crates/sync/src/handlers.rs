@@ -6,6 +6,7 @@ use tron_p2p_core::{Message, Peer, PeerState};
 use tron_proto::{Block, ChainInventory, Inventory};
 use tron_types::BlockId;
 use tracing::{debug, error, info, warn};
+use anyhow::Context;
 
 use crate::SummaryBuilder;
 
@@ -54,6 +55,39 @@ impl BlockChainInventoryHandler {
         Self { summary_builder }
     }
 
+    /// Validate inventory invariants
+    /// Returns error if validation fails (should trigger disconnect)
+    fn validate_inventory(&self, inventory: &ChainInventory, sync_batch_size: usize) -> ChainResult<()> {
+        use tron_chain_adapter::ChainError;
+
+        // 1. Must be non-empty
+        if inventory.ids.is_empty() {
+            return Err(ChainError::InvalidBlock("Empty inventory".to_string()));
+        }
+
+        // 2. Length must not exceed sync_batch_size
+        if inventory.ids.len() > sync_batch_size {
+            return Err(ChainError::InvalidBlock(format!(
+                "Inventory size {} exceeds batch limit {}",
+                inventory.ids.len(),
+                sync_batch_size
+            )));
+        }
+
+        // 3. Check for duplicate IDs
+        // Note: Full contiguity check (strictly increasing block numbers) would require
+        // looking up block numbers from chain. For now, we just check for duplicates.
+        let mut seen_ids = std::collections::HashSet::new();
+        for id in &inventory.ids {
+            // Convert Vec<u8> to a comparable form
+            if !seen_ids.insert(id.hash.clone()) {
+                return Err(ChainError::InvalidBlock("Duplicate block ID in inventory".to_string()));
+            }
+        }
+
+        Ok(())
+    }
+
     /// Handle incoming BLOCK_CHAIN_INVENTORY from peer
     /// Peer is telling us about their chain
     pub async fn handle<C: ChainAdapter>(
@@ -69,9 +103,12 @@ impl BlockChainInventoryHandler {
             inventory.remain_num
         );
 
-        if inventory.ids.is_empty() {
-            warn!("Received empty inventory from peer {}", peer.id);
-            return Ok(None);
+        // Validate inventory invariants
+        // Get sync_batch_size from summary_builder's config
+        let sync_batch_size = self.summary_builder.config().sync_batch_size;
+        if let Err(e) = self.validate_inventory(&inventory, sync_batch_size) {
+            error!("Invalid inventory from peer {}: {}", peer.id, e);
+            return Err(e);
         }
 
         // Find common block
@@ -111,25 +148,62 @@ impl BlockChainInventoryHandler {
             peer.id
         );
 
-        // Update peer sync state
-        {
+        // Update peer sync state and determine next action
+        let should_request_more_inventory = {
             let mut sync_state = peer.sync_state.write();
             sync_state.block_both_have = Some(common_block);
             sync_state.need_sync_from_peer = true;
             sync_state.remain_num = inventory.remain_num;
 
             // Queue blocks to fetch
-            sync_state.sync_block_to_fetch.clear();
-            for block_id in blocks_to_fetch {
-                sync_state.sync_block_to_fetch.push_back(block_id);
+            for block_id in &blocks_to_fetch {
+                sync_state.sync_block_to_fetch.push_back(block_id.clone());
             }
 
-            sync_state.fetch_flag = true;
-        }
+            // Determine if we should request more inventory or start fetching
+            let window_inflight = sync_state.sync_block_requested.len();
+            let window_queued = sync_state.sync_block_to_fetch.len();
+            let fetch_threshold = self.summary_builder.config().fetch_threshold;
+
+            debug!(
+                "Peer {} sync state: inflight={}, queued={}, threshold={}, remain={}",
+                peer.id, window_inflight, window_queued, fetch_threshold, inventory.remain_num
+            );
+
+            // If window is not full and peer has more blocks, request more inventory
+            if window_inflight + window_queued < fetch_threshold && inventory.remain_num > 0 {
+                info!(
+                    "Requesting more inventory from peer {} (window: {}/{}, remain: {})",
+                    peer.id,
+                    window_inflight + window_queued,
+                    fetch_threshold,
+                    inventory.remain_num
+                );
+                true
+            } else {
+                // Window is full or peer has no more blocks, enable fetching
+                info!(
+                    "Enabling fetch for peer {} (window: {}/{}, remain: {})",
+                    peer.id,
+                    window_inflight + window_queued,
+                    fetch_threshold,
+                    inventory.remain_num
+                );
+                sync_state.fetch_flag = true;
+                false
+            }
+        };
 
         peer.set_state(PeerState::SyncingBlocks);
 
-        Ok(None) // Fetch will be triggered by sync engine
+        // If we should request more inventory, build and return a new sync request
+        if should_request_more_inventory {
+            // Build a new SYNC_BLOCK_CHAIN request to get more inventory
+            let sync_request = self.summary_builder.build_summary(chain).await?;
+            Ok(Some(Message::SyncBlockChain(sync_request)))
+        } else {
+            Ok(None) // Fetch will be triggered by sync engine
+        }
     }
 }
 

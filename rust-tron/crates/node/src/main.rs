@@ -1,5 +1,6 @@
 use std::sync::Arc;
 use futures::StreamExt;
+use clap::Parser;
 use tron_chain_adapter::{ChainAdapter, MemoryChainAdapter};
 use tron_config::Config;
 use tron_metrics::init_logging;
@@ -8,20 +9,86 @@ use tron_p2p_tron_compat::{Discovery, TcpTransport};
 use tron_sync::SyncEngine;
 use tron_types::Hash;
 
+/// Tron Rust Node - P2P Block Sync Implementation (Phase 1)
+#[derive(Parser, Debug)]
+#[command(name = "tron-node")]
+#[command(about = "Tron Rust P2P Node", long_about = None)]
+struct Cli {
+    /// Config file path
+    #[arg(short, long, value_name = "FILE")]
+    config: Option<String>,
+
+    /// Listen address (overrides config)
+    #[arg(short, long, value_name = "ADDR")]
+    listen: Option<String>,
+
+    /// Seed nodes (overrides config, can be specified multiple times)
+    #[arg(short, long, value_name = "ADDR")]
+    seed: Vec<String>,
+
+    /// Frame codec (Varint, U32BE, U32LE)
+    #[arg(long, value_name = "CODEC")]
+    frame_codec: Option<String>,
+
+    /// Maximum connections (overrides config)
+    #[arg(long, value_name = "NUM")]
+    max_connections: Option<usize>,
+
+    /// Log level (trace, debug, info, warn, error)
+    #[arg(long, value_name = "LEVEL", default_value = "info")]
+    log_level: String,
+}
+
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
+    // Parse CLI arguments
+    let cli = Cli::parse();
+
+    // Set log level from CLI
+    std::env::set_var("RUST_LOG", &cli.log_level);
     init_logging();
 
     tracing::info!("=== Tron Rust Node ===");
     tracing::info!("Phase 1: P2P Block Sync Implementation");
     tracing::info!("");
 
-    // Load configuration
-    let config = Config::default();
-    tracing::info!("Network ID: {}", config.network.network_id);
-    tracing::info!("P2P Version: {}", config.network.p2p_version);
-    tracing::info!("Listen address: {}", config.p2p.listen_addr);
-    tracing::info!("Max connections: {}", config.p2p.max_connections);
+    // Load configuration from file and environment
+    let mut config = Config::load_with_env(cli.config.as_deref())?;
+
+    // Apply CLI overrides
+    if let Some(listen) = &cli.listen {
+        config.p2p.listen_addr = listen.parse()
+            .map_err(|_| anyhow::anyhow!("Invalid listen address: {}", listen))?;
+    }
+    if !cli.seed.is_empty() {
+        config.p2p.seed_nodes = cli.seed;
+    }
+    if let Some(codec) = &cli.frame_codec {
+        config.p2p.frame_codec = codec.clone();
+    }
+    if let Some(max_conn) = cli.max_connections {
+        config.p2p.max_connections = max_conn;
+    }
+
+    // Validate final config
+    config.validate()?;
+
+    // Log effective configuration
+    tracing::info!("Configuration:");
+    tracing::info!("  Network ID: {}", config.network.network_id);
+    tracing::info!("  P2P Version: {}", config.network.p2p_version);
+    tracing::info!("  Node Type: {}", config.network.node_type);
+    tracing::info!("  Listen address: {}", config.p2p.listen_addr);
+    tracing::info!("  Frame codec: {}", config.p2p.frame_codec);
+    tracing::info!("  Max connections: {}", config.p2p.max_connections);
+    tracing::info!("  Max frame size: {} bytes", config.p2p.max_frame_size);
+    tracing::info!("  Rate limit: {} msg/sec", config.p2p.max_messages_per_sec);
+    tracing::info!("  Max pending: {} msgs", config.p2p.max_pending_messages);
+    tracing::info!("  Drop TRX when busy: {}", config.p2p.drop_trx_when_busy);
+    tracing::info!("  Seed nodes: {}", config.p2p.seed_nodes.len());
+    tracing::info!("  DNS discovery: {}", if config.p2p.dns_tree_urls.is_empty() { "disabled" } else { "enabled (experimental)" });
+    tracing::info!("  Sync batch size: {}", config.sync.sync_batch_size);
+    tracing::info!("  Fetch threshold: {}", config.sync.fetch_threshold);
     tracing::info!("");
 
     // Load or create node identity

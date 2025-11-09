@@ -1,7 +1,39 @@
 use serde::{Deserialize, Serialize};
 use std::net::SocketAddr;
 use std::path::PathBuf;
+use std::str::FromStr;
 use tron_types::NetworkId;
+
+/// Frame codec configuration
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum FrameCodecConfig {
+    Varint,
+    U32BE,
+    U32LE,
+}
+
+impl FromStr for FrameCodecConfig {
+    type Err = anyhow::Error;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "Varint" => Ok(FrameCodecConfig::Varint),
+            "U32BE" => Ok(FrameCodecConfig::U32BE),
+            "U32LE" => Ok(FrameCodecConfig::U32LE),
+            _ => Err(anyhow::anyhow!("Invalid frame codec: {}. Valid values: Varint, U32BE, U32LE", s)),
+        }
+    }
+}
+
+impl std::fmt::Display for FrameCodecConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            FrameCodecConfig::Varint => write!(f, "Varint"),
+            FrameCodecConfig::U32BE => write!(f, "U32BE"),
+            FrameCodecConfig::U32LE => write!(f, "U32LE"),
+        }
+    }
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Config {
@@ -91,6 +123,10 @@ pub struct P2pConfig {
     /// Maximum pending outbound messages per peer (backpressure)
     #[serde(default = "default_max_pending_messages")]
     pub max_pending_messages: usize,
+
+    /// Drop TRX messages when under backpressure (prioritize block sync)
+    #[serde(default = "default_drop_trx_when_busy")]
+    pub drop_trx_when_busy: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -203,6 +239,10 @@ fn default_max_pending_messages() -> usize {
     1000 // Max 1000 pending messages per peer
 }
 
+fn default_drop_trx_when_busy() -> bool {
+    true // By default, drop TRX to prioritize block sync under backpressure
+}
+
 fn default_max_blocks_per_fetch() -> usize {
     100
 }
@@ -264,6 +304,7 @@ impl Default for Config {
                 retry_backoff_base_secs: default_retry_backoff_base(),
                 max_messages_per_sec: default_max_messages_per_sec(),
                 max_pending_messages: default_max_pending_messages(),
+                drop_trx_when_busy: default_drop_trx_when_busy(),
             },
             sync: SyncConfig {
                 max_blocks_per_fetch: default_max_blocks_per_fetch(),
@@ -298,6 +339,147 @@ impl Config {
             .map_err(|e| ConfigError::IoError(e.to_string()))?;
         Ok(())
     }
+
+    /// Load configuration from file, falling back to defaults if file doesn't exist
+    pub fn load(path: Option<&str>) -> anyhow::Result<Self> {
+        let config_path = path.unwrap_or("./config.toml");
+
+        if std::path::Path::new(config_path).exists() {
+            let config = Self::from_file(config_path)
+                .map_err(|e| anyhow::anyhow!("Failed to load config from {}: {}", config_path, e))?;
+            config.validate()?;
+            Ok(config)
+        } else {
+            // Return defaults if file doesn't exist
+            let config = Self::default();
+            config.validate()?;
+            Ok(config)
+        }
+    }
+
+    /// Load configuration from file and merge environment variables
+    /// Env vars use prefix TRON_ with double-underscore section separators
+    /// Example: TRON_P2P__LISTEN_ADDR, TRON_P2P__FRAME_CODEC
+    pub fn load_with_env(path: Option<&str>) -> anyhow::Result<Self> {
+        let mut config = Self::load(path)?;
+
+        // Network section
+        if let Ok(val) = std::env::var("TRON_NETWORK__NETWORK_ID") {
+            config.network.network_id = val.parse()
+                .map_err(|_| anyhow::anyhow!("Invalid TRON_NETWORK__NETWORK_ID"))?;
+        }
+        if let Ok(val) = std::env::var("TRON_NETWORK__P2P_VERSION") {
+            config.network.p2p_version = val.parse()
+                .map_err(|_| anyhow::anyhow!("Invalid TRON_NETWORK__P2P_VERSION"))?;
+        }
+        if let Ok(val) = std::env::var("TRON_NETWORK__VERSION") {
+            config.network.version = val;
+        }
+        if let Ok(val) = std::env::var("TRON_NETWORK__NODE_TYPE") {
+            config.network.node_type = val;
+        }
+
+        // P2P section
+        if let Ok(val) = std::env::var("TRON_P2P__LISTEN_ADDR") {
+            config.p2p.listen_addr = val.parse()
+                .map_err(|_| anyhow::anyhow!("Invalid TRON_P2P__LISTEN_ADDR"))?;
+        }
+        if let Ok(val) = std::env::var("TRON_P2P__FRAME_CODEC") {
+            config.p2p.frame_codec = val;
+        }
+        if let Ok(val) = std::env::var("TRON_P2P__MAX_CONNECTIONS") {
+            config.p2p.max_connections = val.parse()
+                .map_err(|_| anyhow::anyhow!("Invalid TRON_P2P__MAX_CONNECTIONS"))?;
+        }
+        if let Ok(val) = std::env::var("TRON_P2P__MAX_FRAME_SIZE") {
+            config.p2p.max_frame_size = val.parse()
+                .map_err(|_| anyhow::anyhow!("Invalid TRON_P2P__MAX_FRAME_SIZE"))?;
+        }
+        if let Ok(val) = std::env::var("TRON_P2P__MAX_MESSAGES_PER_SEC") {
+            config.p2p.max_messages_per_sec = val.parse()
+                .map_err(|_| anyhow::anyhow!("Invalid TRON_P2P__MAX_MESSAGES_PER_SEC"))?;
+        }
+        if let Ok(val) = std::env::var("TRON_P2P__MAX_PENDING_MESSAGES") {
+            config.p2p.max_pending_messages = val.parse()
+                .map_err(|_| anyhow::anyhow!("Invalid TRON_P2P__MAX_PENDING_MESSAGES"))?;
+        }
+        if let Ok(val) = std::env::var("TRON_P2P__DROP_TRX_WHEN_BUSY") {
+            config.p2p.drop_trx_when_busy = val.parse()
+                .map_err(|_| anyhow::anyhow!("Invalid TRON_P2P__DROP_TRX_WHEN_BUSY"))?;
+        }
+
+        // Sync section
+        if let Ok(val) = std::env::var("TRON_SYNC__MAX_BLOCKS_PER_FETCH") {
+            config.sync.max_blocks_per_fetch = val.parse()
+                .map_err(|_| anyhow::anyhow!("Invalid TRON_SYNC__MAX_BLOCKS_PER_FETCH"))?;
+        }
+        if let Ok(val) = std::env::var("TRON_SYNC__SYNC_BATCH_SIZE") {
+            config.sync.sync_batch_size = val.parse()
+                .map_err(|_| anyhow::anyhow!("Invalid TRON_SYNC__SYNC_BATCH_SIZE"))?;
+        }
+        if let Ok(val) = std::env::var("TRON_SYNC__FETCH_THRESHOLD") {
+            config.sync.fetch_threshold = val.parse()
+                .map_err(|_| anyhow::anyhow!("Invalid TRON_SYNC__FETCH_THRESHOLD"))?;
+        }
+
+        config.validate()?;
+        Ok(config)
+    }
+
+    /// Validate configuration values
+    pub fn validate(&self) -> anyhow::Result<()> {
+        // Validate frame codec
+        FrameCodecConfig::from_str(&self.p2p.frame_codec)?;
+
+        // Validate numeric bounds
+        if self.p2p.max_connections == 0 {
+            anyhow::bail!("max_connections must be > 0");
+        }
+        if self.p2p.max_connections > 10000 {
+            eprintln!("Warning: max_connections {} is very high, consider lowering it", self.p2p.max_connections);
+        }
+
+        if self.p2p.max_frame_size == 0 {
+            anyhow::bail!("max_frame_size must be > 0");
+        }
+        if self.p2p.max_frame_size > 100 * 1024 * 1024 {
+            anyhow::bail!("max_frame_size cannot exceed 100MB");
+        }
+
+        if self.p2p.max_messages_per_sec == 0 {
+            anyhow::bail!("max_messages_per_sec must be > 0");
+        }
+        if self.p2p.max_messages_per_sec > 10000 {
+            eprintln!("Warning: max_messages_per_sec {} is very high", self.p2p.max_messages_per_sec);
+        }
+
+        if self.p2p.max_pending_messages == 0 {
+            anyhow::bail!("max_pending_messages must be > 0");
+        }
+        if self.p2p.max_pending_messages > 100000 {
+            eprintln!("Warning: max_pending_messages {} is very high", self.p2p.max_pending_messages);
+        }
+
+        if self.sync.sync_batch_size == 0 {
+            anyhow::bail!("sync_batch_size must be > 0");
+        }
+        if self.sync.sync_batch_size > 10000 {
+            eprintln!("Warning: sync_batch_size {} is very high", self.sync.sync_batch_size);
+        }
+
+        if self.sync.max_blocks_per_fetch == 0 {
+            anyhow::bail!("max_blocks_per_fetch must be > 0");
+        }
+        if self.sync.max_blocks_per_fetch > 1000 {
+            eprintln!("Warning: max_blocks_per_fetch {} is very high", self.sync.max_blocks_per_fetch);
+        }
+
+        if self.sync.fetch_threshold == 0 {
+            anyhow::bail!("fetch_threshold must be > 0");
+        }
+
+        Ok(())
+    }
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -319,6 +501,7 @@ mod tests {
         let config = Config::default();
         assert_eq!(config.network.network_id, NetworkId::MAINNET.as_u32());
         assert_eq!(config.p2p.max_connections, 30);
+        assert_eq!(config.p2p.drop_trx_when_busy, true);
     }
 
     #[test]
@@ -327,5 +510,71 @@ mod tests {
         let toml_str = toml::to_string(&config).unwrap();
         let deserialized: Config = toml::from_str(&toml_str).unwrap();
         assert_eq!(config.network.network_id, deserialized.network.network_id);
+    }
+
+    #[test]
+    fn test_frame_codec_parsing() {
+        assert_eq!(FrameCodecConfig::from_str("Varint").unwrap(), FrameCodecConfig::Varint);
+        assert_eq!(FrameCodecConfig::from_str("U32BE").unwrap(), FrameCodecConfig::U32BE);
+        assert_eq!(FrameCodecConfig::from_str("U32LE").unwrap(), FrameCodecConfig::U32LE);
+        assert!(FrameCodecConfig::from_str("Invalid").is_err());
+    }
+
+    #[test]
+    fn test_config_validation() {
+        let mut config = Config::default();
+        assert!(config.validate().is_ok());
+
+        // Test invalid max_connections
+        config.p2p.max_connections = 0;
+        assert!(config.validate().is_err());
+        config.p2p.max_connections = 30;
+
+        // Test invalid frame codec
+        config.p2p.frame_codec = "InvalidCodec".to_string();
+        assert!(config.validate().is_err());
+        config.p2p.frame_codec = "Varint".to_string();
+
+        // Test max_frame_size bounds
+        config.p2p.max_frame_size = 0;
+        assert!(config.validate().is_err());
+        config.p2p.max_frame_size = 200 * 1024 * 1024; // > 100MB
+        assert!(config.validate().is_err());
+        config.p2p.max_frame_size = 32 * 1024 * 1024;
+
+        assert!(config.validate().is_ok());
+    }
+
+    #[test]
+    fn test_load_nonexistent_file() {
+        // Should return defaults when file doesn't exist
+        let config = Config::load(Some("/nonexistent/config.toml")).unwrap();
+        assert_eq!(config.network.network_id, NetworkId::MAINNET.as_u32());
+    }
+
+    #[test]
+    fn test_env_override() {
+        // Set env vars
+        std::env::set_var("TRON_P2P__MAX_CONNECTIONS", "50");
+        std::env::set_var("TRON_P2P__FRAME_CODEC", "U32BE");
+        std::env::set_var("TRON_P2P__DROP_TRX_WHEN_BUSY", "false");
+
+        let config = Config::load_with_env(None).unwrap();
+        assert_eq!(config.p2p.max_connections, 50);
+        assert_eq!(config.p2p.frame_codec, "U32BE");
+        assert_eq!(config.p2p.drop_trx_when_busy, false);
+
+        // Cleanup
+        std::env::remove_var("TRON_P2P__MAX_CONNECTIONS");
+        std::env::remove_var("TRON_P2P__FRAME_CODEC");
+        std::env::remove_var("TRON_P2P__DROP_TRX_WHEN_BUSY");
+    }
+
+    #[test]
+    fn test_invalid_env_values() {
+        std::env::set_var("TRON_P2P__MAX_CONNECTIONS", "not_a_number");
+        let result = Config::load_with_env(None);
+        assert!(result.is_err());
+        std::env::remove_var("TRON_P2P__MAX_CONNECTIONS");
     }
 }

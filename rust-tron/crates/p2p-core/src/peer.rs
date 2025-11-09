@@ -1,8 +1,9 @@
 use parking_lot::RwLock;
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use tron_types::{BlockId, BlockNum, PeerId};
+use tron_proto::Block;
 
 /// Peer connection state matching java-tron TronState
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -83,6 +84,9 @@ pub struct SyncState {
     /// Blocks just received, waiting to be processed
     pub block_just_received: VecDeque<BlockId>,
 
+    /// Pending blocks buffered for ordered processing (out-of-order arrivals)
+    pub pending_blocks: HashMap<BlockId, Block>,
+
     /// Fetch flag (ready to fetch more blocks)
     pub fetch_flag: bool,
 
@@ -111,6 +115,7 @@ impl Default for SyncState {
             remain_num: 0,
             sync_block_requested: VecDeque::new(),
             block_just_received: VecDeque::new(),
+            pending_blocks: HashMap::new(),
             fetch_flag: false,
             last_sync_request_time: None,
             last_fetch_request_time: None,

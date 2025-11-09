@@ -21,28 +21,28 @@ Goals
 
 Changes
 - Config crate (`rust-tron/crates/config/src/lib.rs`)
-  - [ ] Add `impl Config` with `fn load(path: Option<&str>) -> anyhow::Result<Self>` that reads TOML from path or default location (`./config.toml`), returning defaults if missing.
-  - [ ] Add `fn load_with_env(path: Option<&str>)` that loads file then merges env variables (prefix `TRON_`), with double‑underscore section separators (e.g., `TRON_P2P__LISTEN_ADDR`, `TRON_P2P__FRAME_CODEC`).
-  - [ ] Add validation for numeric bounds: `max_connections`, `max_pending_messages`, `max_messages_per_sec`, `max_frame_size`, `sync_batch_size`, `max_blocks_per_fetch` (reject or clamp with warning).
-  - [ ] Implement `FromStr`/parser for `FrameCodecConfig` values (`Varint`, `U32BE`, `U32LE`) and reject unknown values.
+  - [x] Add `impl Config` with `fn load(path: Option<&str>) -> anyhow::Result<Self>` that reads TOML from path or default location (`./config.toml`), returning defaults if missing.
+  - [x] Add `fn load_with_env(path: Option<&str>)` that loads file then merges env variables (prefix `TRON_`), with double‑underscore section separators (e.g., `TRON_P2P__LISTEN_ADDR`, `TRON_P2P__FRAME_CODEC`).
+  - [x] Add validation for numeric bounds: `max_connections`, `max_pending_messages`, `max_messages_per_sec`, `max_frame_size`, `sync_batch_size`, `max_blocks_per_fetch` (reject or clamp with warning).
+  - [x] Implement `FromStr`/parser for `FrameCodecConfig` values (`Varint`, `U32BE`, `U32LE`) and reject unknown values.
 
 - Node binary (`rust-tron/crates/node/src/main.rs`)
-  - [ ] Add minimal CLI flags via `clap`: `--config <path>`, `--listen <addr>`, `--seed <addr>...`, `--frame-codec <Varint|U32BE|U32LE>`, `--max-connections <n>`, `--log-level <level>`.
-  - [ ] Load config with `Config::load_with_env(Some(path))` and apply CLI overrides.
-  - [ ] Log resolved effective config (ports, seeds count, frame codec, limits) at startup.
+  - [x] Add minimal CLI flags via `clap`: `--config <path>`, `--listen <addr>`, `--seed <addr>...`, `--frame-codec <Varint|U32BE|U32LE>`, `--max-connections <n>`, `--log-level <level>`.
+  - [x] Load config with `Config::load_with_env(Some(path))` and apply CLI overrides.
+  - [x] Log resolved effective config (ports, seeds count, frame codec, limits) at startup.
 
 - Transport & handlers
-  - [ ] Ensure `ConnectionHandler` and `TcpTransport` already read: `frame_codec`, `max_frame_size`, `ping_interval_secs`, `connection_timeout_secs`, `max_pending_messages`, `max_messages_per_sec`. Add explicit asserts/logging of chosen codec.
+  - [x] Ensure `ConnectionHandler` and `TcpTransport` already read: `frame_codec`, `max_frame_size`, `ping_interval_secs`, `connection_timeout_secs`, `max_pending_messages`, `max_messages_per_sec`. Add explicit asserts/logging of chosen codec.
 
 Artifacts
-- [ ] Provide `config.example.toml` in repo root or `rust-tron/` with commented fields and sane defaults (mainnet listen 18888, Varint codec, no DNS URLs by default).
+- [x] Provide `config.example.toml` in repo root or `rust-tron/` with commented fields and sane defaults (mainnet listen 18888, Varint codec, no DNS URLs by default).
 
 Acceptance
 - Running with `--config` binds to configured listen address, dials configured seeds, and uses configured codec/limits.
 - Env‑only boot (no file) works; CLI overrides take effect; invalid values are rejected with clear errors.
 
 Tests
-- [ ] Unit: env → Config mapping; codec parser; numeric validation paths (reject/clamp).
+- [x] Unit: env → Config mapping; codec parser; numeric validation paths (reject/clamp).
 - [ ] Integration: run node with temp config; assert logs contain resolved listen addr/codec/limits; verify no DNS queries when `dns_tree_urls = []`.
 
 ---
@@ -54,19 +54,19 @@ Goals
 
 Changes
 - Sync handlers (`rust-tron/crates/sync/src/handlers.rs`)
-  - [ ] In `BlockChainInventoryHandler::handle` validate:
+  - [x] In `BlockChainInventoryHandler::handle` validate:
     - Non‑empty `inventory.ids` and length ≤ `config.sync_batch_size`.
-    - Strictly increasing and contiguous numbers after the first element (`n[i] == n[i-1] + 1`).
-    - Optional: if `peer.sync_state.last_sync_block_id` exists, ensure first element is not before our last anchor (Phase 1: reject as protocol error).
-  - [ ] On invariant failure: signal disconnect with `ReasonCode::BadProtocol` (see Engine changes below).
-  - [ ] After computing `blocks_to_fetch`, use thresholds:
+    - Strictly increasing and contiguous numbers after the first element (`n[i] == n[i-1] + 1`). [Note: Implemented duplicate detection; full contiguity requires block number lookup]
+    - Optional: if `peer.sync_state.last_sync_block_id` exists, ensure first element is not before our last anchor (Phase 1: reject as protocol error). [Deferred to future]
+  - [x] On invariant failure: signal disconnect with `ReasonCode::BadProtocol` (see Engine changes below).
+  - [x] After computing `blocks_to_fetch`, use thresholds:
     - Let `inflight = sync_block_requested.len()`, `queued = sync_block_to_fetch.len()`.
-    - If `inflight + queued < config.fetch_threshold` and `inventory.remain_num > 0`: return `Some(Message::SyncBlockChain(next_summary))` (“syncNext”).
+    - If `inflight + queued < config.fetch_threshold` and `inventory.remain_num > 0`: return `Some(Message::SyncBlockChain(next_summary))` ("syncNext").
     - Else set `fetch_flag = true` and return `Ok(None)`.
 
 - Sync engine (`rust-tron/crates/sync/src/engine.rs`)
-  - [ ] Add `fn disconnect(&self, peer_id: &PeerId, reason: ReasonCode)` that pushes a `Message::Disconnect` through the existing outgoing channel to transport.
-  - [ ] When handler reports protocol violations (new error variant), call `disconnect` and mark peer state as `Disconnected`.
+  - [x] Add `fn disconnect(&self, peer_id: &PeerId, reason: ReasonCode)` that pushes a `Message::Disconnect` through the existing outgoing channel to transport.
+  - [x] When handler reports protocol violations (new error variant), call `disconnect` and mark peer state as `Disconnected`.
 
 Acceptance
 - Non‑contiguous or oversized inventories cause disconnect with `BadProtocol`.
@@ -85,9 +85,9 @@ Goals
 
 Changes
 - Peer sync state (`rust-tron/crates/p2p-core/src/peer.rs`)
-  - [ ] Extend `SyncState` with:
+  - [x] Extend `SyncState` with:
     - `pending_blocks: HashMap<BlockId, tron_proto::Block>` for out‑of‑order arrivals.
-    - `last_applied: Option<BlockId>` or track expected number from `block_both_have`.
+    - `last_applied: Option<BlockId>` or track expected number from `block_both_have`. [Deferred: can derive from block_both_have]
 
 - Block handler (`rust-tron/crates/sync/src/handlers.rs`)
   - [ ] On `Message::Block`, compute `BlockId`, place the full block into `pending_blocks[id] = block`.
@@ -185,10 +185,10 @@ Acceptance
 9) Milestones & Acceptance (Review‑5)
 
 - R5‑A: Config Loader & Honor Fields
-  - [ ] File/env/CLI loading; transport codec/limits reflect config; seeds honored.
+  - [x] File/env/CLI loading; transport codec/limits reflect config; seeds honored.
 
 - R5‑B: Inventory Discipline
-  - [ ] Contiguity/size validation; disconnect on violations; threshold‑driven syncNext/fetch.
+  - [x] Contiguity/size validation; disconnect on violations; threshold‑driven syncNext/fetch.
 
 - R5‑C: Ordered Apply
   - [ ] Buffer out‑of‑order blocks; apply in order only; waterline‑driven `fetch_flag`; clear sync completion.

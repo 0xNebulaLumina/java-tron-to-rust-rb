@@ -16,6 +16,11 @@ impl SummaryBuilder {
         Self { config }
     }
 
+    /// Get reference to the config
+    pub fn config(&self) -> &SyncConfig {
+        &self.config
+    }
+
     /// Build a chain inventory (summary) from current chain state
     /// Returns a sparse list of block IDs representing the chain
     ///
