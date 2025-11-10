@@ -29,14 +29,14 @@ impl SyncBlockChainHandler {
         peer: &Arc<Peer>,
         _sync_msg: ChainInventory,
     ) -> ChainResult<Option<Message>> {
-        info!("Handling SYNC_BLOCK_CHAIN from peer {}", peer.id);
+        info!("Handling SYNC_BLOCK_CHAIN from peer {}", peer.id());
 
         // Build our chain summary
         let our_summary = self.summary_builder.build_summary(chain).await?;
 
         debug!(
             "Sending BLOCK_CHAIN_INVENTORY to peer {}: {} blocks",
-            peer.id,
+            peer.id(),
             our_summary.ids.len()
         );
 
@@ -98,7 +98,7 @@ impl BlockChainInventoryHandler {
     ) -> ChainResult<Option<Message>> {
         info!(
             "Handling BLOCK_CHAIN_INVENTORY from peer {}: {} blocks, remain={}",
-            peer.id,
+            peer.id(),
             inventory.ids.len(),
             inventory.remain_num
         );
@@ -107,7 +107,7 @@ impl BlockChainInventoryHandler {
         // Get sync_batch_size from summary_builder's config
         let sync_batch_size = self.summary_builder.config().sync_batch_size;
         if let Err(e) = self.validate_inventory(&inventory, sync_batch_size) {
-            error!("Invalid inventory from peer {}: {}", peer.id, e);
+            error!("Invalid inventory from peer {}: {}", peer.id(), e);
             return Err(e);
         }
 
@@ -120,7 +120,7 @@ impl BlockChainInventoryHandler {
         if common_block.is_none() {
             warn!(
                 "No common block with peer {} - possible fork or incompatible chain",
-                peer.id
+                peer.id()
             );
             return Ok(None);
         }
@@ -136,7 +136,7 @@ impl BlockChainInventoryHandler {
         if blocks_to_fetch.is_empty() {
             info!(
                 "No blocks to fetch from peer {} - we are in sync",
-                peer.id
+                peer.id()
             );
             peer.set_state(PeerState::Synced);
             return Ok(None);
@@ -145,7 +145,7 @@ impl BlockChainInventoryHandler {
         info!(
             "Need to fetch {} blocks from peer {}",
             blocks_to_fetch.len(),
-            peer.id
+            peer.id()
         );
 
         // Update peer sync state and determine next action
@@ -167,14 +167,14 @@ impl BlockChainInventoryHandler {
 
             debug!(
                 "Peer {} sync state: inflight={}, queued={}, threshold={}, remain={}",
-                peer.id, window_inflight, window_queued, fetch_threshold, inventory.remain_num
+                peer.id(), window_inflight, window_queued, fetch_threshold, inventory.remain_num
             );
 
             // If window is not full and peer has more blocks, request more inventory
             if window_inflight + window_queued < fetch_threshold && inventory.remain_num > 0 {
                 info!(
                     "Requesting more inventory from peer {} (window: {}/{}, remain: {})",
-                    peer.id,
+                    peer.id(),
                     window_inflight + window_queued,
                     fetch_threshold,
                     inventory.remain_num
@@ -184,7 +184,7 @@ impl BlockChainInventoryHandler {
                 // Window is full or peer has no more blocks, enable fetching
                 info!(
                     "Enabling fetch for peer {} (window: {}/{}, remain: {})",
-                    peer.id,
+                    peer.id(),
                     window_inflight + window_queued,
                     fetch_threshold,
                     inventory.remain_num
@@ -225,7 +225,7 @@ impl FetchInvDataHandler {
     ) -> ChainResult<Vec<Message>> {
         debug!(
             "Handling FETCH_INV_DATA from peer {}: {} items",
-            peer.id,
+            peer.id(),
             fetch_request.ids.len()
         );
 
@@ -237,12 +237,12 @@ impl FetchInvDataHandler {
                 // Try to get the block
                 match chain.get_block_by_id(&block_id).await {
                     Ok(block) => {
-                        debug!("Serving block {} to peer {}", block_id, peer.id);
+                        debug!("Serving block {} to peer {}", block_id, peer.id());
                         responses.push(Message::Block(block));
                     }
                     Err(_) => {
                         // Block not found - send ITEM_NOT_FOUND
-                        debug!("Block {} not found for peer {}", block_id, peer.id);
+                        debug!("Block {} not found for peer {}", block_id, peer.id());
                         let not_found = Inventory {
                             r#type: fetch_request.r#type,
                             ids: vec![id_bytes.clone()],
@@ -256,7 +256,7 @@ impl FetchInvDataHandler {
         debug!(
             "Sending {} responses to FETCH_INV_DATA from peer {}",
             responses.len(),
-            peer.id
+            peer.id()
         );
 
         Ok(responses)
@@ -296,7 +296,7 @@ impl BlockHandler {
             .map(|r| r.number as u64)
             .unwrap_or(0);
 
-        debug!("Handling BLOCK #{} from peer {}", block_num, peer.id);
+        debug!("Handling BLOCK #{} from peer {}", block_num, peer.id());
 
         // Compute block ID
         let block_id = compute_block_id(&block)?;
@@ -315,7 +315,7 @@ impl BlockHandler {
                 // Store the block
                 sync_state.pending_blocks.insert(block_id.clone(), block.clone());
                 debug!("Stored block #{} in pending_blocks for peer {} (total pending: {})",
-                       block_num, peer.id, sync_state.pending_blocks.len());
+                       block_num, peer.id(), sync_state.pending_blocks.len());
 
                 // Remove from requested queue
                 if let Some(pos) = sync_state
@@ -331,7 +331,7 @@ impl BlockHandler {
             }
 
             // Don't process immediately - ordered apply loop will handle it
-            info!("Buffered block #{} from peer {} for ordered processing", block_num, peer.id);
+            info!("Buffered block #{} from peer {} for ordered processing", block_num, peer.id());
 
             if let Some(metrics) = &self.metrics {
                 metrics.record_block_processed(block_num, start_time.elapsed(), true);
@@ -351,13 +351,13 @@ impl BlockHandler {
 
         match result {
             Ok(_) => {
-                info!("Successfully processed block #{} from peer {}", block_num, peer.id);
+                info!("Successfully processed block #{} from peer {}", block_num, peer.id());
                 Ok(())
             }
             Err(e) => {
                 error!(
                     "Failed to process block #{} from peer {}: {}",
-                    block_num, peer.id, e
+                    block_num, peer.id(), e
                 );
                 Err(e)
             }

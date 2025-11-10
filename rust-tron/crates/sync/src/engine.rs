@@ -236,13 +236,13 @@ impl SyncEngine {
             };
 
             if need_sync {
-                info!("Triggering sync with peer {}", peer.id);
+                info!("Triggering sync with peer {}", peer.id());
 
                 // Build sync summary and send SYNC_BLOCK_CHAIN request
                 match build_sync_request(chain).await {
                     Ok(sync_msg) => {
-                        debug!("Sending SYNC_BLOCK_CHAIN to peer {}", peer.id);
-                        self.send_message(&peer.id, sync_msg);
+                        debug!("Sending SYNC_BLOCK_CHAIN to peer {}", peer.id());
+                        self.send_message(&peer.id(), sync_msg);
 
                         // Update sync state
                         let mut sync_state = peer.sync_state.write();
@@ -274,7 +274,7 @@ impl SyncEngine {
             };
 
             if timed_out {
-                warn!("Fetch timeout for peer {}", peer.id);
+                warn!("Fetch timeout for peer {}", peer.id());
                 self.metrics.record_fetch_timeout();
                 let mut sync_state = peer.sync_state.write();
                 sync_state.fetch_failure_count += 1;
@@ -283,7 +283,7 @@ impl SyncEngine {
                 if !self.retry_policy.should_retry(sync_state.fetch_failure_count) {
                     warn!(
                         "Max fetch retries exceeded for peer {}, disconnecting",
-                        peer.id
+                        peer.id()
                     );
                     peer.set_state(PeerState::Disconnected);
                     continue;
@@ -335,13 +335,13 @@ impl SyncEngine {
             if can_fetch {
                 if peer.sync_state.read().fetch_failure_count > 0 {
                     self.retry_policy
-                        .log_retry(&peer.id, peer.sync_state.read().fetch_failure_count, "block fetch");
+                        .log_retry(&peer.id(), peer.sync_state.read().fetch_failure_count, "block fetch");
                 }
 
                 info!(
                     "Fetching {} blocks from peer {}",
                     blocks_to_fetch.len(),
-                    peer.id
+                    peer.id()
                 );
 
                 // Record block fetch request
@@ -361,10 +361,10 @@ impl SyncEngine {
                 let fetch_msg = build_fetch_request(&blocks_to_fetch);
                 debug!(
                     "Sending FETCH_INV_DATA to peer {} for {} blocks",
-                    peer.id,
+                    peer.id(),
                     blocks_to_fetch.len()
                 );
-                self.send_message(&peer.id, fetch_msg);
+                self.send_message(&peer.id(), fetch_msg);
             }
         }
     }
@@ -444,12 +444,12 @@ impl SyncEngine {
                     .map(|r| r.number as u64)
                     .unwrap_or(0);
 
-                debug!("Applying block #{} in order for peer {}", block_num, peer.id);
+                debug!("Applying block #{} in order for peer {}", block_num, peer.id());
 
                 // Process the block
                 match chain.process_block(block.clone(), true).await {
                     Ok(_) => {
-                        info!("Successfully applied block #{} from peer {}", block_num, peer.id);
+                        info!("Successfully applied block #{} from peer {}", block_num, peer.id());
 
                         // Update sync state
                         {
@@ -468,10 +468,10 @@ impl SyncEngine {
                         self.metrics.record_block_processed(block_num, std::time::Duration::from_secs(0), true);
                     }
                     Err(e) => {
-                        error!("Failed to apply block #{} from peer {}: {}", block_num, peer.id, e);
+                        error!("Failed to apply block #{} from peer {}: {}", block_num, peer.id(), e);
 
                         // Disconnect peer on bad block
-                        self.disconnect(&peer.id, tron_proto::ReasonCode::BadBlock);
+                        self.disconnect(&peer.id(), tron_proto::ReasonCode::BadBlock);
                         self.metrics.record_block_processed(block_num, std::time::Duration::from_secs(0), false);
                         break;
                     }
@@ -488,13 +488,13 @@ impl SyncEngine {
 
                 debug!(
                     "Peer {} waterline check: inflight={}, queued={}, threshold={}, remain={}",
-                    peer.id, inflight, queued, fetch_threshold, remain_num
+                    peer.id(), inflight, queued, fetch_threshold, remain_num
                 );
 
                 // Re-enable fetching if below threshold and more blocks available
                 if inflight + queued < fetch_threshold && remain_num > 0 {
                     sync_state.fetch_flag = true;
-                    debug!("Re-enabled fetch_flag for peer {}", peer.id);
+                    debug!("Re-enabled fetch_flag for peer {}", peer.id());
                 }
 
                 // Check if sync is complete
@@ -503,7 +503,7 @@ impl SyncEngine {
                     && sync_state.sync_block_requested.is_empty()
                     && sync_state.pending_blocks.is_empty()
                 {
-                    info!("Sync complete with peer {}", peer.id);
+                    info!("Sync complete with peer {}", peer.id());
                     self.metrics.record_sync_completed(true);
                     peer.set_state(PeerState::Synced);
 
@@ -531,7 +531,7 @@ impl SyncEngine {
                 blocks_requested: sync_state.sync_block_requested.len(),
                 blocks_received: sync_state.block_just_received.len(),
             };
-            peer_statuses.insert(peer.id.clone(), status);
+            peer_statuses.insert(peer.id(), status);
         }
 
         SyncStatus {

@@ -234,6 +234,7 @@ mod tests {
             retry_backoff_base_secs: 2,
             max_messages_per_sec: 100,
             max_pending_messages: 1000,
+            drop_trx_when_busy: true,
         });
 
         let discovery = Discovery::new(config);
@@ -265,6 +266,7 @@ mod tests {
             retry_backoff_base_secs: 2,
             max_messages_per_sec: 100,
             max_pending_messages: 1000,
+            drop_trx_when_busy: true,
         });
 
         let discovery = Discovery::new(config);

@@ -78,6 +78,29 @@ impl MessageHandler {
             .get_peer(peer_id)
             .ok_or_else(|| P2pError::Protocol("Peer not found".to_string()))?;
 
+        // Adopt canonical peer id from HELLO.from.node_id
+        if let Some(from) = hello.from.as_ref() {
+            let node_id_bytes: Vec<u8> = from.node_id.clone().into();
+            if node_id_bytes.len() == 32 {
+                let canonical_id = PeerId::from_vec(node_id_bytes);
+                if &canonical_id != peer_id {
+                    // Alias connection/sender under canonical id and update peer's id
+                    let _ = self.connection_manager.alias_peer_id(peer_id, canonical_id.clone());
+                    peer.set_id(canonical_id.clone());
+                    // Note: we keep old key aliased to avoid breaking in-flight sends
+                    debug!("Updated peer id from temporary to canonical: {}", canonical_id);
+                }
+            } else {
+                // Invalid node id length => disconnect for unexpected identity
+                self.connection_manager.disconnect(peer_id, ReasonCode::UnexpectedIdentity);
+                return Err(P2pError::Protocol("Invalid node_id length in HELLO".to_string()));
+            }
+        } else {
+            // Missing 'from' endpoint => disconnect
+            self.connection_manager.disconnect(peer_id, ReasonCode::UnexpectedIdentity);
+            return Err(P2pError::Protocol("Missing 'from' endpoint in HELLO".to_string()));
+        }
+
         // Note: java-tron does NOT strictly validate the version field
         // The version field is the P2P protocol version (default: 0), not network ID
         // java-tron only validates genesis/solid/head block IDs in HelloMessage.valid()
@@ -109,7 +132,7 @@ impl MessageHandler {
             if &peer_genesis.hash[..] != our_genesis.as_bytes() {
                 info!(
                     "Genesis block ID mismatch from {}: expected {:?}, got {:?}",
-                    peer_id,
+                    peer.id(),
                     our_genesis.as_bytes(),
                     &peer_genesis.hash[..]
                 );
@@ -118,7 +141,7 @@ impl MessageHandler {
                     "Incompatible chain: genesis block ID mismatch".to_string()
                 ));
             }
-            debug!("Genesis block ID validated for {}", peer_id);
+            debug!("Genesis block ID validated for {}", peer.id());
         }
 
         // Validate solid and head block IDs (basic sanity checks)

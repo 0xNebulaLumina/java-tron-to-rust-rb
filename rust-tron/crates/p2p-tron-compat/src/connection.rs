@@ -104,7 +104,7 @@ impl ConnectionHandler {
         stream: TcpStream,
         tx_events: mpsc::UnboundedSender<ConnectionEvent>,
     ) -> Result<(), P2pError> {
-        let peer_id = self.connection.peer.id.clone();
+        let peer_id = self.connection.peer.id().clone();
         let addr = self.connection.addr;
 
         info!("Connection handler started for peer {} at {}", peer_id, addr);
@@ -145,10 +145,10 @@ impl ConnectionHandler {
                                 &mut self.rate_limit_count,
                                 &mut self.rate_limit_window
                             ) {
-                                warn!("Rate limit exceeded for peer {}, disconnecting", peer_id);
+                                warn!("Rate limit exceeded for peer {}, disconnecting with USER_REASON", peer_id);
                                 let _ = tx_events.send(ConnectionEvent::Disconnected {
                                     peer_id: peer_id.clone(),
-                                    reason: ReasonCode::TooManyPeers, // Using closest reason code
+                                    reason: ReasonCode::UserReason,
                                 });
                                 break;
                             }
@@ -187,7 +187,7 @@ impl ConnectionHandler {
 
                             // Send event to transport
                             let event = ConnectionEvent::MessageReceived {
-                                peer_id: peer_id.clone(),
+                                peer_id: self.connection.peer.id(),
                                 message: message.clone(),
                             };
 
@@ -406,5 +406,26 @@ impl ConnectionManager {
             let _ = sender.send(disconnect_msg);
         }
         self.remove(peer_id);
+    }
+
+    /// Alias an existing connection/sender under a new PeerId while keeping the old key.
+    /// Useful when a temporary id (e.g., from socket addr) is replaced by canonical id from HELLO.
+    pub fn alias_peer_id(&self, old_id: &PeerId, new_id: PeerId) -> Result<(), P2pError> {
+        let (conn_opt, sender_opt) = {
+            let conns = self.connections.read();
+            let sends = self.senders.read();
+            (conns.get(old_id).cloned(), sends.get(old_id).cloned())
+        };
+
+        if let (Some(conn), Some(sender)) = (conn_opt, sender_opt) {
+            self.connections.write().insert(new_id.clone(), conn);
+            self.senders.write().insert(new_id, sender);
+            Ok(())
+        } else {
+            Err(P2pError::Protocol(format!(
+                "Cannot alias peer id: old peer {} not found",
+                old_id
+            )))
+        }
     }
 }

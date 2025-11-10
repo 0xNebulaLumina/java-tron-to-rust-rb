@@ -21,7 +21,7 @@ pub enum PeerState {
 /// Per-peer connection and sync state
 /// Mirrors java-tron PeerConnection.java
 pub struct Peer {
-    pub id: PeerId,
+    id: Arc<RwLock<PeerId>>,
     pub state: Arc<RwLock<PeerState>>,
     pub stats: Arc<RwLock<PeerStats>>,
     pub sync_state: Arc<RwLock<SyncState>>,
@@ -128,11 +128,21 @@ impl Default for SyncState {
 impl Peer {
     pub fn new(id: PeerId) -> Self {
         Self {
-            id,
+            id: Arc::new(RwLock::new(id)),
             state: Arc::new(RwLock::new(PeerState::Idle)),
             stats: Arc::new(RwLock::new(PeerStats::default())),
             sync_state: Arc::new(RwLock::new(SyncState::default())),
         }
+    }
+
+    /// Get current peer id (clone)
+    pub fn id(&self) -> PeerId {
+        self.id.read().clone()
+    }
+
+    /// Update peer id (after HELLO handshake reveals canonical node_id)
+    pub fn set_id(&self, new_id: PeerId) {
+        *self.id.write() = new_id;
     }
 
     pub fn set_state(&self, state: PeerState) {
@@ -174,15 +184,11 @@ impl PeerManager {
     }
 
     pub fn remove_peer(&self, peer_id: &PeerId) {
-        self.peers.write().retain(|p| &p.id != peer_id);
+        self.peers.write().retain(|p| &p.id() != peer_id);
     }
 
     pub fn get_peer(&self, peer_id: &PeerId) -> Option<Arc<Peer>> {
-        self.peers
-            .read()
-            .iter()
-            .find(|p| &p.id == peer_id)
-            .cloned()
+        self.peers.read().iter().find(|p| &p.id() == peer_id).cloned()
     }
 
     pub fn get_all_peers(&self) -> Vec<Arc<Peer>> {

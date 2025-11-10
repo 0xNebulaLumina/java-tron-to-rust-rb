@@ -331,7 +331,7 @@ impl TcpTransport {
         });
 
         info!("Outbound connection initiated to {} (peer_id: {})", addr, peer_id);
-        peer.set_state(PeerState::Synced); // Should be updated after HELLO exchange
+        // State will transition after successful HELLO exchange
 
         Ok(peer_id)
     }

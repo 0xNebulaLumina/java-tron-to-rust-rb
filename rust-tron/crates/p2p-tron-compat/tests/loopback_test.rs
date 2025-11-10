@@ -71,6 +71,7 @@ async fn test_loopback_hello_ping_pong() -> Result<(), Box<dyn std::error::Error
         retry_backoff_base_secs: 2,
         max_messages_per_sec: 100,
         max_pending_messages: 1000,
+        drop_trx_when_busy: true,
     };
 
     // Create P2P config for dialer (node2)
