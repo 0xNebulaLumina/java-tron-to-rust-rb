@@ -96,6 +96,8 @@ This document tracks the implementation progress of the Rust-based Tron node wit
 - ✅ Round-trip encode/decode tests passing for all message types
 - ✅ Error to ReasonCode mapping implemented
 - ✅ Frame codec tests passing with partial frame handling
+- ✅ BlockInventory variant fixed to use proto `BlockInventory` (wire parity)
+- ✅ Added per-message round-trip tests for Hello, Inventory, ChainInventory, FetchInvData, Block, BlockInventory
 
 ---
 
@@ -232,6 +234,7 @@ rust-tron/
 - `tron-p2p-core::test_codec_roundtrip_u32be` - Frame codec
 - `tron-p2p-core::test_codec_partial_frame` - Partial frame handling
 - **NEW**: `tron-p2p-core::test_varint_*` - 11 varint golden tests (encode/decode, single/multi-byte, max size, partial frames, roundtrip)
+- **NEW**: `tron-p2p-core::test_roundtrip_*` - Per-message round-trip tests for Hello, Inventory, ChainInventory, FetchInvData, Block, BlockInventory
 - `tron-chain-adapter::test_memory_adapter_genesis` - Genesis block
 - `tron-chain-adapter::test_memory_adapter_process_block` - Block application
 - `tron-p2p-tron-compat::test_create_hello` - Hello message creation with nodeType and lowestBlockNum
@@ -278,7 +281,7 @@ $ cargo test --workspace
 - Listen Port: 18888
 - Max Connections: 30
 - Min Connections: 8
-- Frame Codec: U32BE (configurable)
+- Frame Codec: Varint32 (ProtobufVarint32) by default; configurable U32BE/U32LE for testing
 - Max Frame Size: 32MB
 
 ---

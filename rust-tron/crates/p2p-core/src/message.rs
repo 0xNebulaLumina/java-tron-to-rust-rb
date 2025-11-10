@@ -20,7 +20,7 @@ pub enum Message {
     Blocks(Bytes),                      // BLOCKS (0x04) - batch blocks
     BlockHeaders(Bytes),                // BLOCKHEADERS (0x05)
     Inventory(Inventory),
-    BlockInventory(Inventory),          // BLOCK_INVENTORY (0x12)
+    BlockInventory(BlockInventory),     // BLOCK_INVENTORY (0x12)
 
     // Transaction messages (parse but don't serve in phase 1)
     Trx(Transaction),
@@ -164,7 +164,7 @@ impl Message {
                 MessageType::BlockHeaders => Self::BlockHeaders(Bytes::copy_from_slice(payload)),
                 MessageType::Inventory => Self::Inventory(Inventory::decode(payload)?),
                 MessageType::BlockInventory => {
-                    Self::BlockInventory(Inventory::decode(payload)?)
+                    Self::BlockInventory(BlockInventory::decode(payload)?)
                 }
                 MessageType::Trx => Self::Trx(Transaction::decode(payload)?),
                 MessageType::Trxs => Self::Trxs(Bytes::copy_from_slice(payload)),
@@ -196,6 +196,7 @@ impl Message {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use tron_proto::{block_inventory, chain_inventory, inventory};
 
     #[test]
     fn test_message_encode_decode_ping() {
@@ -265,5 +266,102 @@ mod tests {
             let recovered = MessageType::from_u8(expected_code).unwrap();
             assert_eq!(recovered, msg_type);
         }
+    }
+
+    #[test]
+    fn test_roundtrip_hello_message() {
+        let hello = HelloMessage {
+            version: 1,
+            timestamp: 123,
+            ..Default::default()
+        };
+        let msg = Message::Hello(hello);
+        let encoded = msg.encode().unwrap();
+        assert_eq!(encoded[0], MessageType::P2pHello.as_u8());
+        let decoded = Message::decode(&encoded).unwrap();
+        assert!(matches!(decoded, Message::Hello(_)));
+        let reencoded = decoded.encode().unwrap();
+        assert_eq!(encoded, reencoded);
+    }
+
+    #[test]
+    fn test_roundtrip_inventory_block() {
+        let inv = Inventory {
+            r#type: inventory::InventoryType::Block as i32,
+            ids: vec![vec![0u8; 32].into()],
+        };
+        let msg = Message::Inventory(inv);
+        let encoded = msg.encode().unwrap();
+        assert_eq!(encoded[0], MessageType::Inventory.as_u8());
+        let decoded = Message::decode(&encoded).unwrap();
+        assert!(matches!(decoded, Message::Inventory(_)));
+        let reencoded = decoded.encode().unwrap();
+        assert_eq!(encoded, reencoded);
+    }
+
+    #[test]
+    fn test_roundtrip_chain_inventory() {
+        let cid = chain_inventory::BlockId {
+            hash: vec![1u8; 32].into(),
+            number: 42,
+        };
+        let ci = ChainInventory {
+            ids: vec![cid],
+            remain_num: 5,
+        };
+        // As SYNC_BLOCK_CHAIN request
+        let msg = Message::SyncBlockChain(ci);
+        let encoded = msg.encode().unwrap();
+        assert_eq!(encoded[0], MessageType::SyncBlockChain.as_u8());
+        let decoded = Message::decode(&encoded).unwrap();
+        assert!(matches!(decoded, Message::SyncBlockChain(_)));
+        let reencoded = decoded.encode().unwrap();
+        assert_eq!(encoded, reencoded);
+    }
+
+    #[test]
+    fn test_roundtrip_fetch_inv_data() {
+        let fetch = Inventory {
+            r#type: inventory::InventoryType::Block as i32,
+            ids: vec![vec![2u8; 32].into()],
+        };
+        let msg = Message::FetchInvData(fetch);
+        let encoded = msg.encode().unwrap();
+        assert_eq!(encoded[0], MessageType::FetchInvData.as_u8());
+        let decoded = Message::decode(&encoded).unwrap();
+        assert!(matches!(decoded, Message::FetchInvData(_)));
+        let reencoded = decoded.encode().unwrap();
+        assert_eq!(encoded, reencoded);
+    }
+
+    #[test]
+    fn test_roundtrip_block_message() {
+        let block = Block::default();
+        let msg = Message::Block(block);
+        let encoded = msg.encode().unwrap();
+        assert_eq!(encoded[0], MessageType::Block.as_u8());
+        let decoded = Message::decode(&encoded).unwrap();
+        assert!(matches!(decoded, Message::Block(_)));
+        let reencoded = decoded.encode().unwrap();
+        assert_eq!(encoded, reencoded);
+    }
+
+    #[test]
+    fn test_roundtrip_block_inventory_message() {
+        let bid = block_inventory::BlockId {
+            hash: vec![3u8; 32].into(),
+            number: 100,
+        };
+        let bi = BlockInventory {
+            ids: vec![bid],
+            r#type: block_inventory::Type::Sync as i32,
+        };
+        let msg = Message::BlockInventory(bi);
+        let encoded = msg.encode().unwrap();
+        assert_eq!(encoded[0], MessageType::BlockInventory.as_u8());
+        let decoded = Message::decode(&encoded).unwrap();
+        assert!(matches!(decoded, Message::BlockInventory(_)));
+        let reencoded = decoded.encode().unwrap();
+        assert_eq!(encoded, reencoded);
     }
 }
