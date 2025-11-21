@@ -80,15 +80,25 @@ impl MessageHandler {
 
         // Adopt canonical peer id from HELLO.from.node_id
         if let Some(from) = hello.from.as_ref() {
+            debug!(
+                "HELLO from endpoint: addr='{}' port={} node_id_len={} ipv6_len={}",
+                String::from_utf8_lossy(&from.address),
+                from.port,
+                from.node_id.len(),
+                from.address_ipv6.len()
+            );
             let node_id_bytes: Vec<u8> = from.node_id.clone().into();
-            if node_id_bytes.len() == 32 {
+            let len = node_id_bytes.len();
+            // java-tron uses 64-byte nodeId (uncompressed pubkey without 0x04),
+            // while our local identity is 32 bytes. Accept both 32 and 64 for interop.
+            if len == 32 || len == 64 {
                 let canonical_id = PeerId::from_vec(node_id_bytes);
                 if &canonical_id != peer_id {
                     // Alias connection/sender under canonical id and update peer's id
                     let _ = self.connection_manager.alias_peer_id(peer_id, canonical_id.clone());
                     peer.set_id(canonical_id.clone());
                     // Note: we keep old key aliased to avoid breaking in-flight sends
-                    debug!("Updated peer id from temporary to canonical: {}", canonical_id);
+                    debug!("Updated peer id from temporary to canonical (len={}): {}", len, canonical_id);
                 }
             } else {
                 // Invalid node id length => disconnect for unexpected identity
@@ -271,7 +281,10 @@ impl MessageHandler {
 
         let hello = HelloMessage {
             from: Some(from_endpoint),
-            version: self.network_config.p2p_version,  // P2P protocol version, not network_id
+            // java-tron peers expect Hello.version to match their NodeP2pVersion,
+            // which in practice equals the network id (e.g., 11111 for mainnet).
+            // Use network_id to maximize interop; can be overridden by config if needed.
+            version: self.network_config.network_id as i32,
             genesis_block_id: Some(hello_message::BlockId {
                 hash: genesis_id.to_vec().into(),
                 number: 0,
@@ -357,7 +370,7 @@ mod tests {
 
         match hello_msg {
             Message::Hello(hello) => {
-                assert_eq!(hello.version, 0);
+                assert_eq!(hello.version, 11111); // matches default network_id
                 assert_eq!(&hello.code_version[..], b"test/0.1.0");
                 // Verify node_id is populated
                 let node_id = &hello.from.as_ref().unwrap().node_id;
