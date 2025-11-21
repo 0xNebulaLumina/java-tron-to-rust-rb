@@ -109,14 +109,21 @@ impl ConnectionHandler {
 
         info!("Connection handler started for peer {} at {}", peer_id, addr);
 
-        // Set up framed codec
-        let codec = TronFrameCodec::new(
-            match self.config.frame_codec.as_str() {
-                "U32LE" => tron_p2p_core::FrameCodecConfig::U32LE,
-                "Varint" => tron_p2p_core::FrameCodecConfig::Varint,
-                _ => tron_p2p_core::FrameCodecConfig::U32BE,
+        // Set up framed codec (tolerant to case/format)
+        let codec_cfg = match self.config.frame_codec.to_ascii_uppercase().as_str() {
+            "U32LE" => tron_p2p_core::FrameCodecConfig::U32LE,
+            "VARINT" => tron_p2p_core::FrameCodecConfig::Varint,
+            "U32BE" => tron_p2p_core::FrameCodecConfig::U32BE,
+            other => {
+                tracing::warn!("Unknown frame codec '{}', defaulting to U32BE", other);
+                tron_p2p_core::FrameCodecConfig::U32BE
             }
-        ).with_max_frame_size(self.config.max_frame_size);
+        };
+
+        tracing::info!("Using frame codec: {:?}, max_frame_size={}B", codec_cfg, self.config.max_frame_size);
+
+        let codec = TronFrameCodec::new(codec_cfg)
+            .with_max_frame_size(self.config.max_frame_size);
 
         let framed = Framed::new(stream, codec);
         let (mut sink, mut stream) = framed.split();

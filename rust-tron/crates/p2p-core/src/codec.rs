@@ -143,9 +143,37 @@ impl Decoder for TronFrameCodec {
         // Extract frame data
         let frame_data = src.split_to(len);
 
-        // Decode message
-        let message = Message::decode(&frame_data)?;
-        Ok(Some(message))
+        // Decode message, adding helpful debug info on failure
+        match Message::decode(&frame_data) {
+            Ok(message) => Ok(Some(message)),
+            Err(e) => {
+                // Build a short hex preview to aid debugging on the wire
+                let preview_len = frame_data.len().min(32);
+                let mut hex = String::with_capacity(preview_len * 2);
+                for b in frame_data.iter().take(preview_len) {
+                    use std::fmt::Write as _;
+                    let _ = write!(hex, "{:02x}", b);
+                }
+
+                // Try to include the first byte (message type) if present
+                if !frame_data.is_empty() {
+                    let msg_type = frame_data[0];
+                    tracing::error!(
+                        "Decode failure: msg_type=0x{:02x}, frame_len={}, preview={}…",
+                        msg_type,
+                        frame_data.len(),
+                        hex
+                    );
+                } else {
+                    tracing::error!(
+                        "Decode failure: empty frame after length prefix: len={}",
+                        len
+                    );
+                }
+
+                Err(e)
+            }
+        }
     }
 }
 

@@ -76,7 +76,7 @@ impl Message {
         }
     }
 
-    /// Encode message to bytes (type byte + protobuf payload)
+    /// Encode message to bytes (type byte + payload)
     pub fn encode(&self) -> Result<Bytes, prost::EncodeError> {
         let mut buf = Vec::with_capacity(1024);
 
@@ -96,8 +96,11 @@ impl Message {
                 match self {
                     Self::Hello(msg) => msg.encode(&mut buf)?,
                     Self::Disconnect(msg) => msg.encode(&mut buf)?,
-                    Self::Ping(msg) => msg.encode(&mut buf)?,
-                    Self::Pong(msg) => msg.encode(&mut buf)?,
+                    // IMPORTANT: java-tron uses a fixed single-byte payload 0xC0 for TCP PING/PONG
+                    // (see java-tron/framework/.../keepalive/PingMessage.java & PongMessage.java)
+                    // Encode exactly that for wire compatibility.
+                    Self::Ping(_msg) => buf.push(0xC0),
+                    Self::Pong(_msg) => buf.push(0xC0),
                     Self::SyncBlockChain(msg) => msg.encode(&mut buf)?,
                     Self::BlockChainInventory(msg) => msg.encode(&mut buf)?,
                     Self::FetchInvData(msg) => msg.encode(&mut buf)?,
@@ -125,7 +128,7 @@ impl Message {
         Ok(Bytes::from(buf))
     }
 
-    /// Decode message from bytes (type byte + protobuf payload)
+    /// Decode message from bytes (type byte + payload)
     pub fn decode(data: &[u8]) -> Result<Self, crate::P2pError> {
         if data.is_empty() {
             return Err(crate::P2pError::Codec(
@@ -145,8 +148,21 @@ impl Message {
                 MessageType::P2pDisconnect => {
                     Self::Disconnect(DisconnectMessage::decode(payload)?)
                 }
-                MessageType::P2pPing => Self::Ping(PingMessage::decode(payload)?),
-                MessageType::P2pPong => Self::Pong(PongMessage::decode(payload)?),
+                // Accept java-tron's fixed one-byte payload 0xC0 for PING/PONG; fallback to protobuf if present
+                MessageType::P2pPing => {
+                    if payload == [0xC0] {
+                        Self::Ping(PingMessage::default())
+                    } else {
+                        Self::Ping(PingMessage::decode(payload)?)
+                    }
+                }
+                MessageType::P2pPong => {
+                    if payload == [0xC0] {
+                        Self::Pong(PongMessage::default())
+                    } else {
+                        Self::Pong(PongMessage::decode(payload)?)
+                    }
+                }
                 MessageType::SyncBlockChain => {
                     Self::SyncBlockChain(ChainInventory::decode(payload)?)
                 }
