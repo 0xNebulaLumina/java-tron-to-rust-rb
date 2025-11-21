@@ -1,0 +1,102 @@
+# Tron Rust Node - Example Configuration
+# Copy this file to config.toml and customize for your environment
+
+[network]
+# Network ID: 11111 for mainnet, 20180622 for testnet
+network_id = 11111
+
+# P2P protocol version (not network ID!)
+p2p_version = 0
+
+# Node version string
+version = "rust-tron/0.1.0"
+
+# Node type: "FullNode" or "LiteNode"
+node_type = "FullNode"
+
+[p2p]
+# Listen address for incoming P2P connections
+# Default: 0.0.0.0:18888 (mainnet standard port)
+listen_addr = "0.0.0.0:18888"
+
+# Seed nodes for bootstrap (add mainnet seeds here)
+# Example: ["54.236.37.243:18888", "52.53.189.99:18888"]
+seed_nodes = ["54.236.37.243:18888", "52.53.189.99:18888", "66.245.193.233:18888", "108.61.211.47:18888", "64.176.185.4:18888", "207.246.84.62:18888", "95.179.199.67:18888"]
+
+# DNS tree URLs for peer discovery (experimental, disabled by default)
+# Leave empty to disable DNS discovery
+dns_tree_urls = []
+
+# Maximum number of connected peers
+max_connections = 30
+
+# Minimum number of connected peers
+min_connections = 8
+
+# Minimum number of active connections
+min_active_connections = 3
+
+# Connection timeout in seconds
+connection_timeout_secs = 60
+
+# Ping interval in seconds
+ping_interval_secs = 30
+
+# Frame codec: "Varint" (default, java-tron compatible), "U32BE", or "U32LE"
+# IMPORTANT: Use "Varint" for mainnet/testnet interop
+# Other codecs are for testing only
+frame_codec = "Varint"
+
+# Maximum frame size in bytes (default: 32MB)
+max_frame_size = 33554432
+
+# Message response timeout in seconds
+message_timeout_secs = 30
+
+# Maximum retry attempts for failed connections
+max_retries = 3
+
+# Retry backoff base in seconds (exponential backoff: 2s, 4s, 8s, etc.)
+retry_backoff_base_secs = 2
+
+# Maximum messages per second per peer (rate limiting)
+max_messages_per_sec = 100
+
+# Maximum pending outbound messages per peer (backpressure)
+max_pending_messages = 1000
+
+# Drop TRX messages when under backpressure to prioritize block sync
+# Set to false to process all TRX messages (may impact sync performance)
+drop_trx_when_busy = true
+
+[sync]
+# Maximum blocks to fetch per peer per request
+max_blocks_per_fetch = 100
+
+# Maximum blocks in sync queue
+max_blocks_in_queue = 1000
+
+# Sync batch size for chain inventory
+# This is the maximum number of block IDs in a BLOCK_CHAIN_INVENTORY message
+sync_batch_size = 200
+
+# Fetch threshold to trigger next fetch
+# When (inflight + queued) < fetch_threshold, request more inventory
+fetch_threshold = 50
+
+# Sync operation timeout in seconds
+sync_timeout_secs = 120
+
+# Block fetch timeout in seconds
+block_fetch_timeout_secs = 60
+
+# Maximum sync retries before considering peer unresponsive
+max_sync_retries = 5
+
+[storage]
+# Data directory path
+data_dir = "./data"
+
+# Whether to use RocksDB or in-memory storage
+# Set to false for testing with in-memory storage
+use_rocksdb = true
