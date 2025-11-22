@@ -97,15 +97,27 @@ async fn main() -> anyhow::Result<()> {
     tracing::info!("");
 
     // Initialize chain adapter (in-memory for phase 1)
-    let genesis_block = create_genesis_block();
-    let chain_adapter = Arc::new(MemoryChainAdapter::with_genesis(genesis_block)?);
+    // If a genesis_block_id is configured, use it to match mainnet/testnet exactly.
+    let chain_adapter: Arc<MemoryChainAdapter> = if let Some(ref hex) = config.network.genesis_block_id {
+        let h = hex.trim_start_matches("0x");
+        let bytes = hex::decode(h)
+            .map_err(|_| anyhow::anyhow!("Invalid network.genesis_block_id hex"))?;
+        if bytes.len() != 32 { anyhow::bail!("genesis_block_id must be 32 bytes"); }
+        let mut arr = [0u8; 32];
+        arr.copy_from_slice(&bytes);
+        let id = tron_types::Hash::from(arr);
+        Arc::new(MemoryChainAdapter::with_genesis_id(id)?)
+    } else {
+        let genesis_block = create_genesis_block();
+        Arc::new(MemoryChainAdapter::with_genesis(genesis_block)?)
+    };
 
     let genesis_id = chain_adapter.get_genesis_block_id().await?;
     let solid_id = chain_adapter.get_solid_block_id().await?;
     let head_id = chain_adapter.get_head_block_id().await?;
 
     tracing::info!("Chain initialized:");
-    tracing::info!("  Genesis: {}", genesis_id);
+    tracing::info!("  Genesis: {} (num={})", genesis_id, genesis_id.tron_block_num());
     tracing::info!("  Solid:   {}", solid_id);
     tracing::info!("  Head:    {}", head_id);
     tracing::info!("");

@@ -1,6 +1,7 @@
 use bytes::Bytes;
 use sha2::{Digest, Sha256};
 use std::fmt;
+use std::convert::TryInto;
 
 /// 32-byte hash type (used for block IDs, transaction hashes, etc.)
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -35,6 +36,22 @@ impl Hash {
         let mut bytes = [0u8; 32];
         bytes.copy_from_slice(&result);
         Self(bytes)
+    }
+
+    /// Construct a TRON-style BlockId by combining a 32-byte hash with the block number.
+    /// In java-tron, the BlockId bytes are constructed by copying the 8-byte big-endian
+    /// block number into the first 8 bytes, and the remaining 24 bytes from the hash[8..].
+    /// Reference: java-tron/common/.../Sha256Hash.generateBlockId(long, byte[])
+    pub fn tron_block_id_from_hash_and_number(hash: &Hash, number: u64) -> Self {
+        let mut out = [0u8; 32];
+        out[..8].copy_from_slice(&number.to_be_bytes());
+        out[8..].copy_from_slice(&hash.0[8..]);
+        Self(out)
+    }
+
+    /// Extract block number from a TRON-style BlockId (first 8 bytes, big-endian)
+    pub fn tron_block_num(&self) -> u64 {
+        u64::from_be_bytes(self.0[..8].try_into().unwrap())
     }
 }
 

@@ -60,6 +60,11 @@ pub struct NetworkConfig {
     /// Node type
     #[serde(default)]
     pub node_type: String,
+
+    /// Expected TRON genesis BlockId (hex, 64 chars). If set, used for handshake validation
+    /// and to initialize the in-memory chain adapter to match mainnet/testnet.
+    #[serde(default)]
+    pub genesis_block_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -287,6 +292,7 @@ impl Default for Config {
                 p2p_version: default_p2p_version(),
                 version: default_version(),
                 node_type: "FullNode".to_string(),
+                genesis_block_id: None,
             },
             p2p: P2pConfig {
                 listen_addr: default_listen_addr(),
@@ -377,6 +383,9 @@ impl Config {
         }
         if let Ok(val) = std::env::var("TRON_NETWORK__NODE_TYPE") {
             config.network.node_type = val;
+        }
+        if let Ok(val) = std::env::var("TRON_NETWORK__GENESIS_BLOCK_ID") {
+            config.network.genesis_block_id = Some(val);
         }
 
         // P2P section
@@ -476,6 +485,14 @@ impl Config {
 
         if self.sync.fetch_threshold == 0 {
             anyhow::bail!("fetch_threshold must be > 0");
+        }
+
+        // Validate genesis_block_id if provided
+        if let Some(ref hex) = self.network.genesis_block_id {
+            let h = hex.trim_start_matches("0x");
+            if h.len() != 64 || !h.chars().all(|c| c.is_ascii_hexdigit()) {
+                anyhow::bail!("genesis_block_id must be 32-byte hex (64 chars)");
+            }
         }
 
         Ok(())

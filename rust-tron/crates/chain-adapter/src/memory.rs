@@ -47,9 +47,43 @@ impl MemoryChainAdapter {
         Ok(adapter)
     }
 
+    /// Initialize with a provided TRON BlockId for genesis (e.g., from network config).
+    /// Stores a minimal placeholder block at number 0 keyed by the given ID.
+    pub fn with_genesis_id(genesis_id: BlockId) -> ChainResult<Self> {
+        let adapter = Self::new();
+
+        // Minimal placeholder block header (num=0, timestamp=0). The stored block's
+        // computed id may not match, so we insert directly under the provided id.
+        let block = tron_proto::Block {
+            block_header: Some(tron_proto::BlockHeader {
+                raw_data: Some(tron_proto::block_header::Raw {
+                    timestamp: 0,
+                    tx_trie_root: Vec::<u8>::new().into(),
+                    parent_hash: vec![0u8; 32].into(),
+                    number: 0,
+                    witness_id: 0,
+                    witness_address: Vec::<u8>::new().into(),
+                    version: 0,
+                    account_state_root: Vec::<u8>::new().into(),
+                }),
+                witness_signature: Vec::<u8>::new().into(),
+            }),
+            transactions: vec![],
+        };
+
+        adapter.blocks_by_id.write().insert(genesis_id, block);
+        adapter.blocks_by_num.write().insert(0, genesis_id);
+        *adapter.head_block_id.write() = Some(genesis_id);
+        *adapter.solid_block_id.write() = Some(genesis_id);
+        *adapter.genesis_block_id.write() = Some(genesis_id);
+
+        Ok(adapter)
+    }
+
     fn compute_block_id(&self, block: &Block) -> ChainResult<BlockId> {
-        // Compute block ID from block header
-        // In java-tron, this is the SHA256 of the raw block header
+        // Compute TRON-style BlockId from block header
+        // 1) Hash is SHA256(raw block header)
+        // 2) BlockId bytes = [block_num_be(8)] + hash[8..]
         let header = block
             .block_header
             .as_ref()
@@ -60,14 +94,18 @@ impl MemoryChainAdapter {
             .as_ref()
             .ok_or_else(|| ChainError::InvalidBlock("Missing raw data".to_string()))?;
 
-        // Simplified: use SHA256 of the raw data bytes
+        // Get block number
+        let block_num = raw_data.number as u64;
+
+        // Encode raw_data and hash it
         use prost::Message;
         let mut buf = Vec::new();
         raw_data
             .encode(&mut buf)
             .map_err(|e| ChainError::InvalidBlock(format!("Encode error: {}", e)))?;
 
-        Ok(Hash::sha256(&buf))
+        let header_hash = Hash::sha256(&buf);
+        Ok(Hash::tron_block_id_from_hash_and_number(&header_hash, block_num))
     }
 
     fn get_block_num(&self, block: &Block) -> ChainResult<BlockNum> {

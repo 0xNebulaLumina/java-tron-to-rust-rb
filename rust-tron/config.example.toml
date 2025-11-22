@@ -14,6 +14,11 @@ version = "rust-tron/0.1.0"
 # Node type: "FullNode" or "LiteNode"
 node_type = "FullNode"
 
+# Expected TRON genesis BlockId (hex, 64 chars). For mainnet:
+# 00000000000000001ebf88508a03865c71d452e25f4d51194196a1d22b6653dc
+# For testnet, replace with testnet genesis id.
+genesis_block_id = "00000000000000001ebf88508a03865c71d452e25f4d51194196a1d22b6653dc"
+
 [p2p]
 # Listen address for incoming P2P connections
 # Default: 0.0.0.0:18888 (mainnet standard port)

@@ -140,11 +140,11 @@ impl MessageHandler {
                 .unwrap_or_else(|_| tron_types::BlockId::new([0u8; 32]));
 
             if &peer_genesis.hash[..] != our_genesis.as_bytes() {
+                let expected_hex = hex::encode(our_genesis.as_bytes());
+                let got_hex = hex::encode(&peer_genesis.hash);
                 info!(
-                    "Genesis block ID mismatch from {}: expected {:?}, got {:?}",
-                    peer.id(),
-                    our_genesis.as_bytes(),
-                    &peer_genesis.hash[..]
+                    "Genesis block ID mismatch from {}: expected 0x{}, got 0x{}",
+                    peer.id(), expected_hex, got_hex
                 );
                 self.connection_manager.disconnect(peer_id, ReasonCode::IncompatibleChain);
                 return Err(P2pError::Protocol(

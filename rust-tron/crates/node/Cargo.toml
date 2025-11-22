@@ -19,3 +19,4 @@ futures.workspace = true
 tracing.workspace = true
 anyhow.workspace = true
 clap = { version = "4.5", features = ["derive"] }
+hex = "0.4"
