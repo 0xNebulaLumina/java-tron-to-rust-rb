@@ -21,6 +21,7 @@ genesis_block_id = "00000000000000001ebf88508a03865c71d452e25f4d51194196a1d22b66
 # Listen address for incoming P2P connections
 # Default: 0.0.0.0:18888 (mainnet standard port)
 listen_addr = "0.0.0.0:18888"
+# listen_addr = "127.0.0.1:18888" # Bind to localhost only, to stop accepting incoming connections
 
 # Seed nodes for bootstrap (add mainnet seeds here)
 # Example: ["54.236.37.243:18888", "52.53.189.99:18888"]

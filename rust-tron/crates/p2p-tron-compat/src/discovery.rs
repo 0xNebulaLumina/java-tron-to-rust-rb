@@ -1,6 +1,7 @@
 use std::net::{SocketAddr, ToSocketAddrs};
 use std::sync::Arc;
 use tokio::time::{interval, Duration};
+use futures::stream::{self, StreamExt};
 use tracing::{debug, info, warn};
 use tron_config::P2pConfig;
 use tron_types::{BlockId, PeerId};
@@ -61,24 +62,49 @@ impl Discovery {
     ) -> Vec<PeerId> {
         info!("Bootstrapping from {} seed nodes", self.seeds.len());
 
-        let mut connected_peers = Vec::new();
-
+        // Pre-resolve seed addresses (sequential, small cost) so we can dial in parallel
+        let mut targets: Vec<(String, SocketAddr)> = Vec::new();
         for seed in &self.seeds {
-            match self.parse_and_dial(seed, transport, genesis_id, solid_id, head_id).await {
-                Ok(peer_id) => {
-                    info!("Successfully connected to seed: {} (peer_id: {})", seed, peer_id);
-                    connected_peers.push(peer_id);
-                }
-                Err(e) => {
-                    warn!("Failed to connect to seed {}: {}", seed, e);
-                }
+            match self.resolve_address(seed) {
+                Ok(addr) => targets.push((seed.clone(), addr)),
+                Err(e) => warn!("Failed to resolve seed {}: {}", seed, e),
             }
-
-            // Don't overwhelm the network, small delay between connections
-            tokio::time::sleep(Duration::from_millis(100)).await;
         }
 
-        info!("Bootstrap complete: {}/{} seeds connected", connected_peers.len(), self.seeds.len());
+        // Bounded parallelism to avoid hammering seeds
+        let max_parallel = usize::min(self.config.max_connections, 8);
+        let dialer = transport.create_dialer();
+
+        let results: Vec<Result<PeerId, String>> = stream::iter(targets.into_iter())
+            .map(|(seed, addr)| {
+                let dialer = dialer.clone();
+                let g = *genesis_id;
+                let s = *solid_id;
+                let h = *head_id;
+                async move {
+                    match dialer.dial_with_hello(addr, &g, &s, &h).await {
+                        Ok(peer_id) => {
+                            info!("Successfully connected to seed: {} (peer_id: {})", seed, peer_id);
+                            Ok(peer_id)
+                        }
+                        Err(e) => {
+                            warn!("Failed to connect to seed {}: {}", seed, e);
+                            Err(e.to_string())
+                        }
+                    }
+                }
+            })
+            .buffer_unordered(max_parallel)
+            .collect()
+            .await;
+
+        let connected_peers: Vec<PeerId> = results.into_iter().filter_map(Result::ok).collect();
+
+        info!(
+            "Bootstrap complete: {}/{} seeds connected",
+            connected_peers.len(),
+            self.seeds.len()
+        );
         connected_peers
     }
 

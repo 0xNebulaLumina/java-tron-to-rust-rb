@@ -353,6 +353,19 @@ impl TcpTransport {
             connection_manager: self.connection_manager.clone(),
         }
     }
+
+    /// Create a clonable dialer handle for parallel outbound dials
+    pub fn create_dialer(&self) -> TcpDialer {
+        TcpDialer {
+            config: self.config.clone(),
+            peer_manager: self.peer_manager.clone(),
+            connection_manager: self.connection_manager.clone(),
+            message_handler: self.message_handler.clone(),
+            chain_adapter: self.chain_adapter.clone(),
+            event_tx: self.event_tx.clone(),
+            listen_addr: self.listen_addr, // captured snapshot
+        }
+    }
 }
 
 /// A clonable sender interface for TcpTransport
@@ -365,6 +378,141 @@ pub struct TcpTransportSender {
 impl TcpTransportSender {
     pub fn send(&self, peer_id: &PeerId, message: Message) -> Result<(), P2pError> {
         self.connection_manager.send(peer_id, message)
+    }
+}
+
+/// A clonable dialer interface for TcpTransport that supports concurrent dialing
+#[derive(Clone)]
+pub struct TcpDialer {
+    config: Arc<P2pConfig>,
+    peer_manager: Arc<PeerManager>,
+    connection_manager: Arc<ConnectionManager>,
+    message_handler: Arc<MessageHandler>,
+    chain_adapter: Arc<dyn ChainAdapter>,
+    event_tx: mpsc::UnboundedSender<TransportEvent>,
+    listen_addr: Option<SocketAddr>,
+}
+
+impl TcpDialer {
+    /// Dial a peer and complete HELLO handshake using shared managers
+    pub async fn dial_with_hello(
+        &self,
+        addr: SocketAddr,
+        genesis_id: &BlockId,
+        solid_id: &BlockId,
+        head_id: &BlockId,
+    ) -> P2pResult<PeerId> {
+        // Connect TCP stream
+        let stream = TcpStream::connect(addr).await?;
+        let peer_addr = stream.peer_addr()?;
+
+        // Create peer ID (temporary, will be updated from HELLO)
+        let peer_id = PeerId::from_vec(peer_addr.to_string().into_bytes());
+
+        // Create peer and connection
+        let peer = Arc::new(Peer::new(peer_id.clone()));
+        peer.set_state(PeerState::Idle);
+        self.peer_manager.add_peer(peer.clone());
+
+        let connection = Arc::new(Connection::new(peer.clone(), peer_addr, true));
+
+        // Create connection handler
+        let (handler, tx_outgoing) = ConnectionHandler::new(connection.clone(), self.config.clone());
+
+        // Add to connection manager
+        self.connection_manager
+            .add(peer_id.clone(), connection, tx_outgoing.clone())?;
+
+        // Send HELLO message with real chain state
+        let listen_addr = self
+            .listen_addr
+            .unwrap_or_else(|| "0.0.0.0:18888".parse().unwrap());
+
+        // Get block numbers
+        let solid_num = if let Ok(block) = self.chain_adapter.get_block_by_id(solid_id).await {
+            block
+                .block_header
+                .and_then(|h| h.raw_data)
+                .map(|r| r.number)
+                .unwrap_or(0)
+        } else {
+            0
+        };
+        let head_num = self
+            .chain_adapter
+            .get_head_block_num()
+            .await
+            .unwrap_or(0);
+
+        let hello = self.message_handler.create_hello(
+            listen_addr,
+            genesis_id,
+            solid_id,
+            solid_num,
+            head_id,
+            head_num,
+        );
+
+        tx_outgoing.send(hello).map_err(|_| {
+            P2pError::Protocol("Failed to send HELLO: channel closed".to_string())
+        })?;
+
+        // Spawn connection handler
+        let (tx_events, mut rx_events) = mpsc::unbounded_channel();
+        let message_handler = self.message_handler.clone();
+        let connection_manager = self.connection_manager.clone();
+        let peer_manager = self.peer_manager.clone();
+        let event_tx = self.event_tx.clone();
+
+        tokio::spawn(async move {
+            if let Err(e) = handler.run(stream, tx_events).await {
+                error!("Connection handler error: {}", e);
+            }
+        });
+
+        // Emit NewConnection event once
+        let _ = self.event_tx.send(TransportEvent::NewConnection {
+            peer_id: peer_id.clone(),
+            addr,
+        });
+
+        // Spawn event forwarder that routes through protocol handler
+        tokio::spawn(async move {
+            while let Some(event) = rx_events.recv().await {
+                match event {
+                    ConnectionEvent::MessageReceived { peer_id, message } => {
+                        match message_handler.handle_message(&peer_id, message.clone()).await {
+                            Ok(Some(response)) => {
+                                if let Err(e) = connection_manager.send(&peer_id, response) {
+                                    tracing::warn!("Failed to send response to {}: {}", peer_id, e);
+                                }
+                            }
+                            Ok(None) => {
+                                if !matches!(message, Message::Ping(_) | Message::Pong(_) | Message::Hello(_)) {
+                                    let _ = event_tx.send(TransportEvent::Message { peer_id, message });
+                                }
+                            }
+                            Err(e) => {
+                                tracing::error!("Error handling message from {}: {}", peer_id, e);
+                            }
+                        }
+                    }
+                    ConnectionEvent::Disconnected { peer_id, reason } => {
+                        tracing::info!("Peer {} disconnected: {:?}", peer_id, reason);
+                        connection_manager.remove(&peer_id);
+                        peer_manager.remove_peer(&peer_id);
+                        let _ = event_tx.send(TransportEvent::Disconnected { peer_id });
+                    }
+                    ConnectionEvent::Error { peer_id, error } => {
+                        tracing::error!("Connection error from {}: {}", peer_id, error);
+                        connection_manager.disconnect(&peer_id, error.to_reason_code());
+                    }
+                }
+            }
+        });
+
+        info!("Outbound connection initiated to {} (peer_id: {})", addr, peer_id);
+        Ok(peer_id)
     }
 }
 
