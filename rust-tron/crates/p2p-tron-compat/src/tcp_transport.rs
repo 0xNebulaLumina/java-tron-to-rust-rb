@@ -54,7 +54,11 @@ impl TcpTransport {
     ) -> Self {
         let config = Arc::new(config);
         let network_config = Arc::new(network_config);
-        let connection_manager = Arc::new(ConnectionManager::new(config.max_connections));
+        let connection_manager = Arc::new(ConnectionManager::new(
+            config.max_connections,
+            // Reserve at least min_connections for outbound dials/maintenance
+            config.min_connections,
+        ));
 
         let message_handler = Arc::new(MessageHandler::new(
             network_config.clone(),

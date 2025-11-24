@@ -342,14 +342,17 @@ pub struct ConnectionManager {
     connections: Arc<RwLock<std::collections::HashMap<PeerId, Arc<Connection>>>>,
     senders: Arc<RwLock<std::collections::HashMap<PeerId, mpsc::UnboundedSender<Message>>>>,
     max_connections: usize,
+    // Reserve some slots for outbound connections so inbound floods don't starve dials
+    reserved_outbound_slots: usize,
 }
 
 impl ConnectionManager {
-    pub fn new(max_connections: usize) -> Self {
+    pub fn new(max_connections: usize, reserved_outbound_slots: usize) -> Self {
         Self {
             connections: Arc::new(RwLock::new(std::collections::HashMap::new())),
             senders: Arc::new(RwLock::new(std::collections::HashMap::new())),
             max_connections,
+            reserved_outbound_slots,
         }
     }
 
@@ -362,8 +365,29 @@ impl ConnectionManager {
     ) -> Result<(), P2pError> {
         let mut connections = self.connections.write();
 
-        if connections.len() >= self.max_connections {
+        // Count existing inbound/outbound connections
+        let mut inbound_count = 0usize;
+        let mut outbound_count = 0usize;
+        for conn in connections.values() {
+            if conn.outbound { outbound_count += 1; } else { inbound_count += 1; }
+        }
+
+        // Total cap always enforced
+        if inbound_count + outbound_count >= self.max_connections {
             return Err(P2pError::Protocol("Max connections reached".to_string()));
+        }
+
+        // Enforce reserved slots for outbound by limiting inbound count
+        if !connection.outbound {
+            let inbound_limit = self.max_connections.saturating_sub(self.reserved_outbound_slots);
+            if inbound_count >= inbound_limit {
+                return Err(P2pError::Protocol(
+                    format!(
+                        "Max inbound connections reached (reserved outbound slots: {})",
+                        self.reserved_outbound_slots
+                    )
+                ));
+            }
         }
 
         connections.insert(peer_id.clone(), connection);

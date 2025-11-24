@@ -224,6 +224,7 @@ impl MessageHandler {
 
         let response = self.create_hello(listen_addr, &genesis_id, &solid_id, solid_num, &head_id, head_num);
         debug!("Sending HELLO response to {}", peer_id);
+        info!("Responding HELLO to {} (head_num={})", peer_id, head_num);
 
         Ok(Some(response))
     }
@@ -331,7 +332,7 @@ mod tests {
         });
 
         let peer_manager = Arc::new(PeerManager::new());
-        let connection_manager = Arc::new(ConnectionManager::new(10));
+        let connection_manager = Arc::new(ConnectionManager::new(10, 0));
 
         // Create a simple genesis block for the chain adapter
         let genesis_block = tron_proto::Block {
