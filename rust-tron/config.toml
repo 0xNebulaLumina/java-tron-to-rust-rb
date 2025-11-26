@@ -6,7 +6,7 @@
 network_id = 11111
 
 # P2P protocol version (not network ID!)
-p2p_version = 0
+p2p_version = 11111
 
 # Node version string
 version = "rust-tron/0.1.0"
