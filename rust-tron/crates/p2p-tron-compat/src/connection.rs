@@ -71,6 +71,9 @@ pub struct ConnectionHandler {
     backpressure: BackpressureController,
     pending_outgoing: usize,
     last_activity: Instant,
+    // Handshake gating
+    handshake_received: bool,
+    unauth_message_count: usize,
 }
 
 impl ConnectionHandler {
@@ -93,6 +96,8 @@ impl ConnectionHandler {
                 config,
                 tx_outgoing,
                 rx_outgoing,
+                handshake_received: false,
+                unauth_message_count: 0,
             },
             tx_clone,
         )
@@ -146,6 +151,30 @@ impl ConnectionHandler {
                         Ok(message) => {
                             // Update last activity timestamp
                             self.last_activity = Instant::now();
+
+                            // Handshake gate: require HELLO within N seconds or M messages
+                            if !self.handshake_received {
+                                if matches!(message, Message::Hello(_)) {
+                                    self.handshake_received = true; // MessageHandler will validate
+                                } else {
+                                    self.unauth_message_count = self.unauth_message_count.saturating_add(1);
+                                    if self.unauth_message_count >= self.config.handshake_max_unauth_messages {
+                                        warn!(
+                                            "Disconnecting {}: exceeded unauth message limit before HELLO ({} >= {})",
+                                            peer_id,
+                                            self.unauth_message_count,
+                                            self.config.handshake_max_unauth_messages
+                                        );
+                                        // Best-effort send Disconnect to peer
+                                        let _ = self.tx_outgoing.send(Message::Disconnect(DisconnectMessage { reason: ReasonCode::BadProtocol as i32 }));
+                                        let _ = tx_events.send(ConnectionEvent::Disconnected {
+                                            peer_id: peer_id.clone(),
+                                            reason: ReasonCode::BadProtocol,
+                                        });
+                                        break;
+                                    }
+                                }
+                            }
 
                             // Check rate limit for incoming messages
                             if !self.rate_limiter.allow_message(
@@ -278,6 +307,24 @@ impl ConnectionHandler {
                             reason: ReasonCode::TimeOut,
                         });
                         break;
+                    }
+
+                    // Handshake timeout check (prior to ping/pong health)
+                    if !self.handshake_received {
+                        let hs_timeout = Duration::from_secs(self.config.handshake_timeout_secs);
+                        if self.connection.connected_at.elapsed() >= hs_timeout {
+                            warn!(
+                                "Disconnecting {}: handshake not received within {:?}",
+                                peer_id, hs_timeout
+                            );
+                            // Best-effort send Disconnect to peer
+                            let _ = self.tx_outgoing.send(Message::Disconnect(DisconnectMessage { reason: ReasonCode::TimeOut as i32 }));
+                            let _ = tx_events.send(ConnectionEvent::Disconnected {
+                                peer_id: peer_id.clone(),
+                                reason: ReasonCode::TimeOut,
+                            });
+                            break;
+                        }
                     }
 
                     // Also check ping/pong health for redundancy

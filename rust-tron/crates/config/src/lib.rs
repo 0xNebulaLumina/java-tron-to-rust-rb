@@ -132,6 +132,15 @@ pub struct P2pConfig {
     /// Drop TRX messages when under backpressure (prioritize block sync)
     #[serde(default = "default_drop_trx_when_busy")]
     pub drop_trx_when_busy: bool,
+
+    /// Handshake timeout in seconds (must receive HELLO within this time)
+    #[serde(default = "default_handshake_timeout_secs")]
+    pub handshake_timeout_secs: u64,
+
+    /// Maximum number of non-HELLO messages allowed before handshake completes
+    /// If exceeded before HELLO is received, disconnect the peer
+    #[serde(default = "default_handshake_max_unauth_messages")]
+    pub handshake_max_unauth_messages: usize,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -248,6 +257,14 @@ fn default_drop_trx_when_busy() -> bool {
     true // By default, drop TRX to prioritize block sync under backpressure
 }
 
+fn default_handshake_timeout_secs() -> u64 {
+    10 // 10s to receive HELLO
+}
+
+fn default_handshake_max_unauth_messages() -> usize {
+    5 // Allow up to 5 non-HELLO messages before disconnecting
+}
+
 fn default_max_blocks_per_fetch() -> usize {
     100
 }
@@ -311,6 +328,8 @@ impl Default for Config {
                 max_messages_per_sec: default_max_messages_per_sec(),
                 max_pending_messages: default_max_pending_messages(),
                 drop_trx_when_busy: default_drop_trx_when_busy(),
+                handshake_timeout_secs: default_handshake_timeout_secs(),
+                handshake_max_unauth_messages: default_handshake_max_unauth_messages(),
             },
             sync: SyncConfig {
                 max_blocks_per_fetch: default_max_blocks_per_fetch(),

@@ -73,6 +73,12 @@ max_pending_messages = 1000
 # Set to false to process all TRX messages (may impact sync performance)
 drop_trx_when_busy = true
 
+# Handshake gate: require HELLO within time/message limits
+# Disconnect if HELLO is not received within this timeout
+handshake_timeout_secs = 10
+# Disconnect if more than this many non-HELLO messages are received before HELLO
+handshake_max_unauth_messages = 5
+
 [sync]
 # Maximum blocks to fetch per peer per request
 max_blocks_per_fetch = 100
