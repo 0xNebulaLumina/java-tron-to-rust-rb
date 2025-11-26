@@ -140,18 +140,17 @@ impl TcpTransport {
         // Create peer ID from address (simplified - should be from node ID in HELLO)
         let peer_id = PeerId::from_vec(addr.to_string().into_bytes());
 
-        // Create peer and connection
+        // Create peer and connection (register peer after successful add to connection manager)
         let peer = Arc::new(Peer::new(peer_id.clone()));
         peer.set_state(PeerState::Idle);
-        self.peer_manager.add_peer(peer.clone());
-
         let connection = Arc::new(Connection::new(peer.clone(), addr, false));
 
         // Create connection handler
         let (handler, tx_outgoing) = ConnectionHandler::new(connection.clone(), self.config.clone());
 
-        // Add to connection manager
+        // Add to connection manager first, then register peer to manager to avoid stale peers on failure
         self.connection_manager.add(peer_id.clone(), connection, tx_outgoing)?;
+        self.peer_manager.add_peer(peer.clone());
 
         // Spawn connection handler
         let (tx_events, mut rx_events) = mpsc::unbounded_channel();
@@ -234,18 +233,17 @@ impl TcpTransport {
         // Create peer ID (temporary, will be updated from HELLO)
         let peer_id = PeerId::from_vec(peer_addr.to_string().into_bytes());
 
-        // Create peer and connection
+        // Create peer and connection (register peer after successful add to connection manager)
         let peer = Arc::new(Peer::new(peer_id.clone()));
         peer.set_state(PeerState::Idle);
-        self.peer_manager.add_peer(peer.clone());
-
         let connection = Arc::new(Connection::new(peer.clone(), peer_addr, true));
 
         // Create connection handler
         let (handler, tx_outgoing) = ConnectionHandler::new(connection.clone(), self.config.clone());
 
-        // Add to connection manager
+        // Add to connection manager first, then register peer to manager to avoid stale peers on failure
         self.connection_manager.add(peer_id.clone(), connection, tx_outgoing.clone())?;
+        self.peer_manager.add_peer(peer.clone());
 
         // Send HELLO message with real chain state
         let listen_addr = self.listen_addr.unwrap_or_else(|| "0.0.0.0:18888".parse().unwrap());
@@ -413,19 +411,18 @@ impl TcpDialer {
         // Create peer ID (temporary, will be updated from HELLO)
         let peer_id = PeerId::from_vec(peer_addr.to_string().into_bytes());
 
-        // Create peer and connection
+        // Create peer and connection (register peer after successful add to connection manager)
         let peer = Arc::new(Peer::new(peer_id.clone()));
         peer.set_state(PeerState::Idle);
-        self.peer_manager.add_peer(peer.clone());
-
         let connection = Arc::new(Connection::new(peer.clone(), peer_addr, true));
 
         // Create connection handler
         let (handler, tx_outgoing) = ConnectionHandler::new(connection.clone(), self.config.clone());
 
-        // Add to connection manager
+        // Add to connection manager first, then register peer to manager to avoid stale peers on failure
         self.connection_manager
             .add(peer_id.clone(), connection, tx_outgoing.clone())?;
+        self.peer_manager.add_peer(peer.clone());
 
         // Send HELLO message with real chain state
         let listen_addr = self
@@ -548,7 +545,6 @@ impl Transport for TcpTransport {
                         // (In production, this would be refactored to avoid clone)
                         let peer_id = PeerId::from_vec(addr.to_string().into_bytes());
                         let peer = Arc::new(Peer::new(peer_id.clone()));
-                        peer_manager.add_peer(peer.clone());
 
                         let connection = Arc::new(Connection::new(peer.clone(), addr, false));
                         let (handler, tx_outgoing) = ConnectionHandler::new(
@@ -557,9 +553,18 @@ impl Transport for TcpTransport {
                         );
 
                         if let Err(e) = connection_manager.add(peer_id.clone(), connection, tx_outgoing) {
-                            error!("Failed to add connection: {}", e);
+                            let msg = e.to_string();
+                            if msg.contains("Max inbound connections reached") || msg.contains("Max connections reached") {
+                                warn!("Failed to add connection: {}", msg);
+                            } else {
+                                error!("Failed to add connection: {}", msg);
+                            }
+                            // Do not register peer on failure
                             continue;
                         }
+
+                        // Register peer only after connection was accepted
+                        peer_manager.add_peer(peer.clone());
 
                         // Spawn connection handler
                         let (tx_events, mut rx_events) = mpsc::unbounded_channel();

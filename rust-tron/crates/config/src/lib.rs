@@ -487,6 +487,22 @@ impl Config {
             anyhow::bail!("fetch_threshold must be > 0");
         }
 
+        // Validate connection count relationships (mirror java-tron clamping logic as constraints)
+        if self.p2p.min_connections > self.p2p.max_connections {
+            anyhow::bail!(
+                "min_connections ({}) must be <= max_connections ({})",
+                self.p2p.min_connections,
+                self.p2p.max_connections
+            );
+        }
+        if self.p2p.min_active_connections > self.p2p.min_connections {
+            anyhow::bail!(
+                "min_active_connections ({}) must be <= min_connections ({})",
+                self.p2p.min_active_connections,
+                self.p2p.min_connections
+            );
+        }
+
         // Validate genesis_block_id if provided
         if let Some(ref hex) = self.network.genesis_block_id {
             let h = hex.trim_start_matches("0x");
