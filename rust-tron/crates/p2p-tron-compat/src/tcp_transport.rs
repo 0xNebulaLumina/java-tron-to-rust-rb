@@ -539,7 +539,7 @@ impl Transport for TcpTransport {
             loop {
                 match listener.accept().await {
                     Ok((stream, addr)) => {
-                        info!("Accepted connection from {}", addr);
+                        debug!("Accepted connection from {}", addr);
 
                         // Create temporary transport to handle connection
                         // (In production, this would be refactored to avoid clone)
@@ -555,13 +555,15 @@ impl Transport for TcpTransport {
                         if let Err(e) = connection_manager.add(peer_id.clone(), connection, tx_outgoing) {
                             let msg = e.to_string();
                             if msg.contains("Max inbound connections reached") || msg.contains("Max connections reached") {
-                                warn!("Failed to add connection: {}", msg);
+                                debug!("Failed to add connection: {}", msg);
                             } else {
                                 error!("Failed to add connection: {}", msg);
                             }
                             // Do not register peer on failure
                             continue;
                         }
+
+                        info!("Successfully add peer {}, address {}", peer_id.clone(), addr);
 
                         // Register peer only after connection was accepted
                         peer_manager.add_peer(peer.clone());
