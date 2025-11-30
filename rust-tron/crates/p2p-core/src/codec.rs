@@ -143,16 +143,37 @@ impl Decoder for TronFrameCodec {
         // Extract frame data
         let frame_data = src.split_to(len);
 
-        // Decode message, adding helpful debug info on failure
+        // First try: direct ([type][payload])
         match Message::decode(&frame_data) {
             Ok(message) => Ok(Some(message)),
-            Err(e) => {
+            Err(first_err) => {
                 // Build a short hex preview to aid debugging on the wire
                 let preview_len = frame_data.len().min(32);
                 let mut hex = String::with_capacity(preview_len * 2);
                 for b in frame_data.iter().take(preview_len) {
                     use std::fmt::Write as _;
                     let _ = write!(hex, "{:02x}", b);
+                }
+
+                // Envelope fallback: some peers wrap [type+payload] into protobuf field #2 (bytes)
+                if let Some(inner) = extract_field2_length_delimited(&frame_data) {
+                    match Message::decode(&inner) {
+                        Ok(message) => {
+                            tracing::debug!(
+                                "Decoded via envelope fallback: outer_len={}, inner_len={}",
+                                frame_data.len(),
+                                inner.len()
+                            );
+                            return Ok(Some(message));
+                        }
+                        Err(e) => {
+                            tracing::error!(
+                                "Envelope fallback decode failed: {} (outer preview={}…)",
+                                e,
+                                hex
+                            );
+                        }
+                    }
                 }
 
                 // Try to include the first byte (message type) if present
@@ -171,10 +192,67 @@ impl Decoder for TronFrameCodec {
                     );
                 }
 
-                Err(e)
+                Err(first_err)
             }
         }
     }
+}
+
+// --- Helpers for envelope fallback decoding ---
+
+// Minimal protobuf varint reader, returns (value, next_index)
+fn read_varint(input: &[u8], mut i: usize) -> Option<(u64, usize)> {
+    let mut shift = 0u32;
+    let mut value: u64 = 0;
+    while i < input.len() {
+        let byte = input[i];
+        i += 1;
+        value |= ((byte & 0x7F) as u64) << shift;
+        if (byte & 0x80) == 0 { return Some((value, i)); }
+        shift += 7;
+        if shift > 63 { return None; }
+    }
+    None
+}
+
+// Skip a protobuf value of given wire type, return next index
+fn skip_value(input: &[u8], i: usize, wire_type: u8) -> Option<usize> {
+    let mut idx = i;
+    match wire_type {
+        0 => read_varint(input, idx).map(|(_, ni)| ni), // varint
+        1 => { if idx + 8 <= input.len() { Some(idx + 8) } else { None } } // 64-bit
+        2 => { // length-delimited
+            let (len, ni) = read_varint(input, idx)?;
+            let len = len as usize;
+            if ni + len <= input.len() { Some(ni + len) } else { None }
+        }
+        5 => { if idx + 4 <= input.len() { Some(idx + 4) } else { None } } // 32-bit
+        _ => None,
+    }
+}
+
+// Extract field #2 (wire type = length-delimited) as bytes vector
+fn extract_field2_length_delimited(input: &[u8]) -> Option<Vec<u8>> {
+    let mut i = 0usize;
+    while i < input.len() {
+        let (key, ni) = read_varint(input, i)?;
+        i = ni;
+        let field_number = (key >> 3) as u32;
+        let wire_type = (key & 0x07) as u8;
+        if wire_type == 2 { // length-delimited
+            let (len, after_len) = read_varint(input, i)?;
+            let len = len as usize;
+            if after_len + len > input.len() { return None; }
+            if field_number == 2 {
+                let bytes = &input[after_len..after_len + len];
+                return Some(bytes.to_vec());
+            }
+            i = after_len + len;
+        } else {
+            i = skip_value(input, i, wire_type)?;
+        }
+    }
+    None
 }
 
 impl Encoder<Message> for TronFrameCodec {
@@ -387,5 +465,35 @@ mod tests {
         let result = codec.decode(&mut buf).unwrap();
         assert!(result.is_none()); // Should return None, not error
         assert_eq!(buf.len(), 1); // Should not consume partial varint
+    }
+
+    #[test]
+    fn test_decode_envelope_field2_bytes() {
+        // Build inner Tron message: [type][payload]
+        let inner = Message::Ping(PingMessage::default()).encode().unwrap();
+
+        // Build protobuf envelope: field #2 (wire=2) with the inner bytes
+        // key for field 2, wire type 2 => (2<<3 | 2) = 0x12
+        let mut envelope = Vec::new();
+        envelope.push(0x12u8);
+        // varint length of inner
+        let mut len_val = inner.len();
+        while len_val >= 0x80 {
+            envelope.push(((len_val & 0x7F) as u8) | 0x80);
+            len_val >>= 7;
+        }
+        envelope.push(len_val as u8);
+        envelope.extend_from_slice(&inner);
+
+        // Now frame it with varint length prefix
+        let mut buf = BytesMut::new();
+        let mut codec = TronFrameCodec::new(FrameCodecConfig::Varint);
+        codec.write_length(&mut buf, envelope.len());
+        buf.extend_from_slice(&envelope);
+
+        // Decode should succeed via envelope fallback
+        let decoded = codec.decode(&mut buf).unwrap().unwrap();
+        assert!(matches!(decoded, Message::Ping(_)));
+        assert!(buf.is_empty());
     }
 }
