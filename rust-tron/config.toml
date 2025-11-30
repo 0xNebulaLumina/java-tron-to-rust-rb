@@ -87,8 +87,9 @@ max_blocks_per_fetch = 100
 max_blocks_in_queue = 1000
 
 # Sync batch size for chain inventory
-# This is the maximum number of block IDs in a BLOCK_CHAIN_INVENTORY message
-sync_batch_size = 200
+# This should match java-tron NetConstants.SYNC_FETCH_BATCH_NUM (2000)
+# A peer may send up to (sync_batch_size + 1) in a batch
+sync_batch_size = 2000
 
 # Fetch threshold to trigger next fetch
 # When (inflight + queued) < fetch_threshold, request more inventory

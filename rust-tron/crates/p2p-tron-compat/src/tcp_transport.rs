@@ -149,8 +149,49 @@ impl TcpTransport {
         let (handler, tx_outgoing) = ConnectionHandler::new(connection.clone(), self.config.clone());
 
         // Add to connection manager first, then register peer to manager to avoid stale peers on failure
-        self.connection_manager.add(peer_id.clone(), connection, tx_outgoing)?;
+        self.connection_manager.add(peer_id.clone(), connection, tx_outgoing.clone())?;
         self.peer_manager.add_peer(peer.clone());
+
+        // Proactively send HELLO for inbound connections as well.
+        // Some java-tron peers expect the listener to initiate HELLO.
+        let listen_addr = self.listen_addr.unwrap_or_else(|| "0.0.0.0:18888".parse().unwrap());
+        // Fetch chain state for HELLO
+        let genesis_id = self
+            .chain_adapter
+            .get_genesis_block_id()
+            .await
+            .unwrap_or_else(|_| tron_types::BlockId::new([0u8; 32]));
+        let solid_id = self
+            .chain_adapter
+            .get_solid_block_id()
+            .await
+            .unwrap_or_else(|_| tron_types::BlockId::new([0u8; 32]));
+        let head_id = self
+            .chain_adapter
+            .get_head_block_id()
+            .await
+            .unwrap_or_else(|_| tron_types::BlockId::new([0u8; 32]));
+        // Get numbers
+        let solid_num = if let Ok(block) = self.chain_adapter.get_block_by_id(&solid_id).await {
+            block
+                .block_header
+                .and_then(|h| h.raw_data)
+                .map(|r| r.number)
+                .unwrap_or(0)
+        } else {
+            0
+        };
+        let head_num = self
+            .chain_adapter
+            .get_head_block_num()
+            .await
+            .unwrap_or(0);
+        let hello = self
+            .message_handler
+            .create_hello(listen_addr, &genesis_id, &solid_id, solid_num, &head_id, head_num);
+        if let Err(_) = tx_outgoing.send(hello) {
+            warn!("Failed to enqueue HELLO on inbound connection to {}", addr);
+        }
 
         // Spawn connection handler
         let (tx_events, mut rx_events) = mpsc::unbounded_channel();

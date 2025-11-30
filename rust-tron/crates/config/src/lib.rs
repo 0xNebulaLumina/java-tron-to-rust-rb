@@ -274,7 +274,8 @@ fn default_max_blocks_in_queue() -> usize {
 }
 
 fn default_sync_batch_size() -> usize {
-    200
+    // Match java-tron NetConstants.SYNC_FETCH_BATCH_NUM (2000)
+    2000
 }
 
 fn default_fetch_threshold() -> usize {

@@ -65,12 +65,24 @@ impl BlockChainInventoryHandler {
             return Err(ChainError::InvalidBlock("Empty inventory".to_string()));
         }
 
-        // 2. Length must not exceed sync_batch_size
-        if inventory.ids.len() > sync_batch_size {
+        // 2. Length must not exceed sync_batch_size + 1 (java-tron allows +1)
+        //    Reference: ChainInventoryMsgHandler.java (checks > SYNC_FETCH_BATCH_NUM + 1)
+        if inventory.ids.len() > sync_batch_size + 1 {
             return Err(ChainError::InvalidBlock(format!(
                 "Inventory size {} exceeds batch limit {}",
                 inventory.ids.len(),
                 sync_batch_size
+            )));
+        }
+
+        // 2b. If there are more to come (remain_num != 0), the current batch
+        //     must be at least sync_batch_size (mirror java-tron rule)
+        if inventory.remain_num != 0 && inventory.ids.len() < sync_batch_size {
+            return Err(ChainError::InvalidBlock(format!(
+                "Remaining {} but batch smaller than {} (got {})",
+                inventory.remain_num,
+                sync_batch_size,
+                inventory.ids.len()
             )));
         }
 
