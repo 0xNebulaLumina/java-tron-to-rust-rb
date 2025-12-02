@@ -27,7 +27,7 @@ cd "$PROJECT_DIR"
 
 # Start
 echo "Starting tron-node..."
-nohup "$RUST_TRON_DIR/target/debug/tron-node" --config "$RUST_TRON_DIR/config.toml" --log-level debug > "$LOG_FILE" 2>&1 &
+nohup "$RUST_TRON_DIR/target/debug/tron-node" --config "$RUST_TRON_DIR/config.toml" --log-level info > "$LOG_FILE" 2>&1 &
 echo $! > "$PID_FILE"
 
 echo "tron-node started (PID: $(cat "$PID_FILE"))"

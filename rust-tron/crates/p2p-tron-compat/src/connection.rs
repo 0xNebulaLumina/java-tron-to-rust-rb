@@ -112,7 +112,7 @@ impl ConnectionHandler {
         let peer_id = self.connection.peer.id().clone();
         let addr = self.connection.addr;
 
-        info!("Connection handler started for peer {} at {}", peer_id, addr);
+        debug!("Connection handler started for peer {} at {}", peer_id, addr);
 
         // Set up framed codec (tolerant to case/format)
         let codec_cfg = match self.config.frame_codec.to_ascii_uppercase().as_str() {
@@ -340,7 +340,7 @@ impl ConnectionHandler {
             }
         }
 
-        info!("Connection handler stopped for peer {}", peer_id);
+        debug!("Connection handler stopped for peer {}", peer_id);
         self.connection.peer.set_state(PeerState::Disconnected);
         Ok(())
     }
