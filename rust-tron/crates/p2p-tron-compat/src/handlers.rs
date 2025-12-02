@@ -111,15 +111,14 @@ impl MessageHandler {
             return Err(P2pError::Protocol("Missing 'from' endpoint in HELLO".to_string()));
         }
 
-        // Note: java-tron does NOT strictly validate the version field
-        // The version field is the P2P protocol version (default: 0), not network ID
-        // java-tron only validates genesis/solid/head block IDs in HelloMessage.valid()
-        // We log the version for informational purposes but don't disconnect on mismatch
+        // Enforce P2P version match like java-tron HandshakeService
         if hello.version != self.network_config.p2p_version {
-            debug!(
-                "P2P version difference: peer {} has {}, we have {} (continuing anyway)",
+            info!(
+                "Peer {} different p2p version, peer->{}, me->{}",
                 peer_id, hello.version, self.network_config.p2p_version
             );
+            self.connection_manager.disconnect(peer_id, ReasonCode::IncompatibleVersion);
+            return Err(P2pError::Protocol("Incompatible p2p version".to_string()));
         }
 
         // Validate genesis block ID if present

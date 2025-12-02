@@ -196,6 +196,32 @@ impl Decoder for TronFrameCodec {
             }
         }
     }
+
+    fn decode_eof(&mut self, src: &mut BytesMut) -> Result<Option<Self::Item>, Self::Error> {
+        // Try to decode one last message
+        match self.decode(src)? {
+            Some(item) => Ok(Some(item)),
+            None => {
+                // At EOF: if any leftover bytes remain that don't form a full frame,
+                // drop them gracefully to avoid "bytes remaining on stream" errors.
+                if !src.is_empty() {
+                    let preview_len = src.len().min(32);
+                    let mut hex = String::with_capacity(preview_len * 2);
+                    for b in src.iter().take(preview_len) {
+                        use std::fmt::Write as _;
+                        let _ = write!(hex, "{:02x}", b);
+                    }
+                    tracing::debug!(
+                        "EOF with {} leftover bytes (preview={}…), dropping",
+                        src.len(),
+                        hex
+                    );
+                    src.clear();
+                }
+                Ok(None)
+            }
+        }
+    }
 }
 
 // --- Helpers for envelope fallback decoding ---
