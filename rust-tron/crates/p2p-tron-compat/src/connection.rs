@@ -125,7 +125,7 @@ impl ConnectionHandler {
             }
         };
 
-        tracing::info!("Using frame codec: {:?}, max_frame_size={}B", codec_cfg, self.config.max_frame_size);
+        tracing::debug!("Using frame codec: {:?}, max_frame_size={}B", codec_cfg, self.config.max_frame_size);
 
         let codec = TronFrameCodec::new(codec_cfg)
             .with_max_frame_size(self.config.max_frame_size);
