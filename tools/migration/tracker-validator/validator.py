@@ -562,6 +562,24 @@ def materialize_index(root, destination, tree=None, source_git_dir=None, source_
     destination.chmod(0o500)
 
 
+def validate_replay_cardinality(envelope, card, item):
+    execution_keys = ("expected", "executed", "passed", "failed", "skipped")
+    if isinstance(envelope, dict) and set(envelope) == {"result", "cardinality"} and envelope["result"] == "passed":
+        observed_cardinality = envelope["cardinality"]
+        expected_cardinality = card
+    elif isinstance(envelope, dict) and envelope.get("self_check") == "passed" and type(envelope.get("jvm_executions")) is int:
+        count = envelope["jvm_executions"]
+        observed_cardinality = {"expected": count, "executed": count, "passed": count, "failed": 0, "skipped": 0}
+        expected_cardinality = {key: card[key] for key in execution_keys}
+    elif isinstance(envelope, dict) and envelope.get("self_test") == "passed" and isinstance(envelope.get("cardinality"), dict):
+        observed_cardinality = {key: envelope["cardinality"].get(key) for key in execution_keys}
+        expected_cardinality = {key: card[key] for key in execution_keys}
+    else:
+        raise Error(f"{item}: staged command result envelope is unsupported")
+    if observed_cardinality != expected_cardinality:
+        raise Error(f"{item}: staged command cardinality/result mismatch")
+
+
 def replay_standard(root, manifest, item):
     command = manifest["command"]
     implementation = command["argv"][0].removeprefix("./")
@@ -597,18 +615,7 @@ def replay_standard(root, manifest, item):
             envelope = json.loads(result.stdout, object_pairs_hook=lambda pairs: unique_object(pairs, "acceptance result"))
         except (UnicodeDecodeError, json.JSONDecodeError) as error:
             raise Error(f"{item}: staged command did not emit exact JSON result") from error
-        card = manifest["cardinality"]
-        if isinstance(envelope, dict) and set(envelope) == {"result", "cardinality"} and envelope["result"] == "passed":
-            observed_cardinality = envelope["cardinality"]
-        elif isinstance(envelope, dict) and envelope.get("self_check") == "passed" and type(envelope.get("jvm_executions")) is int:
-            count = envelope["jvm_executions"]
-            observed_cardinality = {"expected": count, "executed": count, "passed": count, "failed": 0, "skipped": 0}
-        elif isinstance(envelope, dict) and envelope.get("self_test") == "passed" and isinstance(envelope.get("cardinality"), dict):
-            observed_cardinality = {key: envelope["cardinality"].get(key) for key in ("expected", "executed", "passed", "failed", "skipped")}
-        else:
-            raise Error(f"{item}: staged command result envelope is unsupported")
-        if observed_cardinality != {key: card[key] for key in ("expected", "executed", "passed", "failed", "skipped")}:
-            raise Error(f"{item}: staged command cardinality/result mismatch")
+        validate_replay_cardinality(envelope, manifest["cardinality"], item)
         staged_by_path = {binding["path"]: binding for binding in manifest["bindings"]}
         for relative in outputs:
             produced = checkout / relative
@@ -616,7 +623,27 @@ def replay_standard(root, manifest, item):
                 raise Error(f"{item}: staged command output mismatch: {relative}")
 
 
-def validate_standard(root, manifest, item, *, migrated=False):
+def standard_replay_required(manifest):
+    command = manifest.get("command")
+    bindings = manifest.get("bindings")
+    if (
+        not isinstance(command, dict)
+        or not isinstance(command.get("argv"), list)
+        or not command["argv"]
+        or not isinstance(command["argv"][0], str)
+        or not isinstance(bindings, list)
+    ):
+        return True
+    implementation = command["argv"][0].removeprefix("./")
+    return implementation != "tools/migration/validate-tracker" or not any(
+        isinstance(binding, dict)
+        and binding.get("path") == implementation
+        and binding.get("role") == "implementation"
+        for binding in bindings
+    )
+
+
+def validate_standard(root, manifest, item, *, migrated=False, replay=True):
     validate_against_standard_schema(root, manifest)
     required = {"schema", "item_id", "command", "bindings", "acceptance_mapping", "cardinality", "decisions", "package", "result", "manifest_digest"}
     if migrated:
@@ -683,7 +710,10 @@ def validate_standard(root, manifest, item, *, migrated=False):
     unsigned = dict(manifest); unsigned.pop("manifest_digest")
     if md != {"algorithm": "sha256", "canonicalization": CANON, "value": digest(unsigned)}:
         raise Error(f"{item}: standard digest mismatch")
-    replay_standard(root, manifest, item)
+    if replay:
+        replay_standard(root, manifest, item)
+    elif standard_replay_required(manifest):
+        raise Error(f"{item}: replay may only be skipped for the bound tracker validator")
 
 
 def validate_migration_record(record, item, bootstrap, standard):
@@ -720,12 +750,12 @@ def check_manifests(root, records):
                 raise Error(f"{item}: bootstrap is unmigrated")
             run_policy(root, item, path)
             standard = load(standard_path)
-            validate_standard(root, standard, item, migrated=True)
+            validate_standard(root, standard, item, migrated=True, replay=standard_replay_required(standard))
             if standard["bootstrap_migration"]["bootstrap_digest"] != manifest["manifest_digest"]["value"]:
                 raise Error(f"{item}: standard migration digest link mismatch")
             validate_migration_record(load(record_path), item, manifest, standard)
         else:
-            validate_standard(root, manifest, item)
+            validate_standard(root, manifest, item, replay=standard_replay_required(manifest))
     evidence = root / "planning/evidence"
     for path in evidence.glob("*/manifest.json"):
         manifest = load(path)

@@ -34,10 +34,10 @@ git -C "$TMP" add planning/MIGRATION_CHECKLIST.md
 
 PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -I -E - "$STAGED" "$TMP" <<'PY'
 import copy
+import inspect
 import types
 import pathlib
 import sys
-
 staged = pathlib.Path(sys.argv[1])
 temporary = pathlib.Path(sys.argv[2])
 path = staged / 'tools/migration/tracker-validator/validator.py'
@@ -105,6 +105,67 @@ require_equal(records['A-001']['defer'], 'none', 'A-001 defer mapping')
 require_equal(records['A-002']['paths'], ['b|c/**', 'planning/MIGRATION_CHECKLIST.md'], 'escaped pipe in owned paths')
 require_equal(records['A-002']['blocker'], 'none', 'A-002 blocker mapping')
 require_equal(records['A-002']['defer'], 'none', 'A-002 defer mapping')
+
+tracker_manifest = {
+    'item_id': 'ORCL-004',
+    'command': {'argv': ['./tools/migration/validate-tracker']},
+    'bindings': [{'path': 'tools/migration/validate-tracker', 'role': 'implementation'}],
+}
+require(not validator.standard_replay_required(tracker_manifest), 'bound tracker-validator replay was not suppressed')
+arbitrary_manifest = copy.deepcopy(tracker_manifest)
+arbitrary_manifest['command']['argv'][0] = './tools/migration/arbitrary'
+arbitrary_manifest['bindings'][0]['path'] = 'tools/migration/arbitrary'
+require(validator.standard_replay_required(arbitrary_manifest), 'arbitrary bound command suppressed replay')
+spoofed_id = copy.deepcopy(arbitrary_manifest)
+spoofed_id['item_id'] = 'ORCL-004'
+require(validator.standard_replay_required(spoofed_id), 'ORCL-004 item ID spoof suppressed replay')
+unbound_tracker = copy.deepcopy(tracker_manifest)
+unbound_tracker['bindings'] = []
+require(validator.standard_replay_required(unbound_tracker), 'unbound tracker-validator command suppressed replay')
+
+replay_parameter = inspect.signature(validator.validate_standard).parameters['replay']
+require(replay_parameter.default is True, 'outer standard validation does not replay by default')
+
+standard_cardinality = {
+    'expected': 3,
+    'executed': 3,
+    'passed': 3,
+    'failed': 0,
+    'skipped': 0,
+    'acceptance_clauses': 2,
+    'oracle_cases': 3,
+}
+validator.validate_replay_cardinality(
+    {'result': 'passed', 'cardinality': copy.deepcopy(standard_cardinality)},
+    standard_cardinality,
+    'ORCL-004',
+)
+for mismatched_key in ('acceptance_clauses', 'oracle_cases'):
+    mismatched_envelope = {'result': 'passed', 'cardinality': copy.deepcopy(standard_cardinality)}
+    mismatched_envelope['cardinality'][mismatched_key] += 1
+    try:
+        validator.validate_replay_cardinality(mismatched_envelope, standard_cardinality, 'ORCL-004')
+    except validator.Error as error:
+        require('cardinality/result mismatch' in str(error), f'{mismatched_key} mismatch diagnostic was unexpected: {error}')
+    else:
+        raise SystemExit(f'full standard replay ignored {mismatched_key} mismatch')
+
+validator.validate_replay_cardinality(
+    {'self_check': 'passed', 'jvm_executions': 3},
+    standard_cardinality,
+    'ORCL-001',
+)
+validator.validate_replay_cardinality(
+    {'self_test': 'passed', 'cardinality': {
+        'expected': 3,
+        'executed': 3,
+        'passed': 3,
+        'failed': 0,
+        'skipped': 0,
+    }},
+    standard_cardinality,
+    'ORCL-002',
+)
 
 strict_tracker = temporary / 'planning/MIGRATION_CHECKLIST.md'
 strict_original = strict_tracker.read_text(encoding='utf-8')
