@@ -108,20 +108,41 @@ require_equal(records['A-002']['defer'], 'none', 'A-002 defer mapping')
 
 tracker_manifest = {
     'item_id': 'ORCL-004',
-    'command': {'argv': ['./tools/migration/validate-tracker']},
-    'bindings': [{'path': 'tools/migration/validate-tracker', 'role': 'implementation'}],
+    'command': {'argv': copy.deepcopy(validator.TRACKER_REPLAY_EXEMPT_ARGV)},
+    'bindings': [
+        {'path': path, 'role': role}
+        for path, role in sorted(validator.TRACKER_REPLAY_EXEMPT_BINDINGS)
+    ],
 }
-require(not validator.standard_replay_required(tracker_manifest), 'bound tracker-validator replay was not suppressed')
+require(not validator.standard_replay_required(tracker_manifest), 'canonical ORCL-004 tracker replay was not suppressed')
+
+for item_id in ('ORCL-003', 'BASE-001', 'FRESH-001'):
+    later_item = copy.deepcopy(tracker_manifest)
+    later_item['item_id'] = item_id
+    require(validator.standard_replay_required(later_item), f'{item_id} exploited tracker replay exemption')
+
+for argv_mutation, diagnostic in (
+    (lambda argv: argv[:-1], 'missing argv'),
+    (lambda argv: argv + ['--check-status'], 'extra argv'),
+    (lambda argv: ['./tools/migration/validate-tracker', *argv[2:]], 'spoofed argv'),
+):
+    mutated = copy.deepcopy(tracker_manifest)
+    mutated['command']['argv'] = argv_mutation(mutated['command']['argv'])
+    require(validator.standard_replay_required(mutated), f'{diagnostic} suppressed replay')
+
 arbitrary_manifest = copy.deepcopy(tracker_manifest)
 arbitrary_manifest['command']['argv'][0] = './tools/migration/arbitrary'
-arbitrary_manifest['bindings'][0]['path'] = 'tools/migration/arbitrary'
+arbitrary_manifest['bindings'][-1]['path'] = 'tools/migration/arbitrary'
 require(validator.standard_replay_required(arbitrary_manifest), 'arbitrary bound command suppressed replay')
-spoofed_id = copy.deepcopy(arbitrary_manifest)
-spoofed_id['item_id'] = 'ORCL-004'
-require(validator.standard_replay_required(spoofed_id), 'ORCL-004 item ID spoof suppressed replay')
-unbound_tracker = copy.deepcopy(tracker_manifest)
-unbound_tracker['bindings'] = []
-require(validator.standard_replay_required(unbound_tracker), 'unbound tracker-validator command suppressed replay')
+
+for binding_mutation, diagnostic in (
+    (lambda bindings: bindings[:-1], 'missing binding'),
+    (lambda bindings: bindings + [{'path': 'planning/extra.json', 'role': 'input'}], 'extra binding'),
+    (lambda bindings: [{**binding, 'role': 'input'} if binding['role'] == 'implementation' else binding for binding in bindings], 'spoofed implementation binding'),
+):
+    mutated = copy.deepcopy(tracker_manifest)
+    mutated['bindings'] = binding_mutation(mutated['bindings'])
+    require(validator.standard_replay_required(mutated), f'{diagnostic} suppressed replay')
 
 replay_parameter = inspect.signature(validator.validate_standard).parameters['replay']
 require(replay_parameter.default is True, 'outer standard validation does not replay by default')

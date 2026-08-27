@@ -623,24 +623,49 @@ def replay_standard(root, manifest, item):
                 raise Error(f"{item}: staged command output mismatch: {relative}")
 
 
+TRACKER_REPLAY_EXEMPT_ARGV = [
+    "./tools/migration/validate-tracker",
+    "--check-status",
+    "--check-deps",
+    "--check-paths",
+    "--check-pins",
+    "--check-manifests",
+    "--check-decisions",
+    "--check-package-inputs",
+    "--check-package-closure",
+    "FRESH-001",
+    "--package-scope",
+    "planning/package-scope.json",
+]
+TRACKER_REPLAY_EXEMPT_BINDINGS = {
+    ("planning/evidence/ORCL-001/manifest.json", "input"),
+    ("planning/evidence/ORCL-002/manifest.json", "input"),
+    ("planning/evidence/ORCL-004/bootstrap-migrations/ORCL-001.json", "output"),
+    ("planning/evidence/ORCL-004/bootstrap-migrations/ORCL-002.json", "output"),
+    ("planning/evidence/ORCL-004/migrated/ORCL-001.json", "output"),
+    ("planning/evidence/ORCL-004/migrated/ORCL-002.json", "output"),
+    ("planning/package-scope.json", "input"),
+    ("tools/migration/evidence-schema/evidence-v1.schema.json", "input"),
+    ("tools/migration/package-input-inventory/scanner.py", "input"),
+    ("tools/migration/tracker-validator/bootstrap_policy.py", "input"),
+    ("tools/migration/tracker-validator/validator.py", "input"),
+    ("tools/migration/validate-tracker", "implementation"),
+}
+
+
 def standard_replay_required(manifest):
     command = manifest.get("command")
     bindings = manifest.get("bindings")
-    if (
-        not isinstance(command, dict)
-        or not isinstance(command.get("argv"), list)
-        or not command["argv"]
-        or not isinstance(command["argv"][0], str)
-        or not isinstance(bindings, list)
-    ):
+    if manifest.get("item_id") != "ORCL-004" or not isinstance(command, dict) or not isinstance(bindings, list):
         return True
-    implementation = command["argv"][0].removeprefix("./")
-    return implementation != "tools/migration/validate-tracker" or not any(
-        isinstance(binding, dict)
-        and binding.get("path") == implementation
-        and binding.get("role") == "implementation"
-        for binding in bindings
-    )
+    if command.get("argv") != TRACKER_REPLAY_EXEMPT_ARGV:
+        return True
+    binding_keys = []
+    for binding in bindings:
+        if not isinstance(binding, dict):
+            return True
+        binding_keys.append((binding.get("path"), binding.get("role")))
+    return len(binding_keys) != len(TRACKER_REPLAY_EXEMPT_BINDINGS) or set(binding_keys) != TRACKER_REPLAY_EXEMPT_BINDINGS
 
 
 def validate_standard(root, manifest, item, *, migrated=False, replay=True):
