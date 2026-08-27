@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import os
 from pathlib import Path, PurePosixPath
 import stat
@@ -35,9 +36,27 @@ BOOTSTRAP_ITEMS = {
     "ORCL-002": {
         "command": "./tools/diff/self-test",
         "implementation": "tools/diff/self-test",
-        "input_paths": None,
+        "input_paths": frozenset({
+            "tools/diff/self-test",
+            "tools/diff/closed_schema.py",
+            "fixtures/schema/differential-fixture-v1.schema.json",
+            "fixtures/schema/differential-mismatch-v1.schema.json",
+            "fixtures/schema/differential-self-test-v1.json",
+        }),
+        "output_paths": frozenset({
+            "fixtures/schema/differential-fixture-v1.schema.json",
+            "fixtures/schema/differential-mismatch-v1.schema.json",
+            "fixtures/schema/differential-self-test-v1.json",
+        }),
         "owned_prefixes": ("tools/diff/", "fixtures/schema/"),
-        "executable": False,
+        "input_modes": {
+            "tools/diff/self-test": "100755",
+            "tools/diff/closed_schema.py": "100644",
+            "fixtures/schema/differential-fixture-v1.schema.json": "100644",
+            "fixtures/schema/differential-mismatch-v1.schema.json": "100644",
+            "fixtures/schema/differential-self-test-v1.json": "100644",
+        },
+        "executable": True,
     },
     "ORCL-004": {
         "command": "./tools/migration/validate-tracker --check-status --check-deps --check-paths --check-pins --check-manifests --check-decisions --check-package-inputs --check-package-closure FRESH-001 --package-scope planning/package-scope.json",
@@ -388,7 +407,10 @@ def validate_bootstrap_evidence(root: Path, root_fd: int, tools: dict[str, dict[
         raise OracleError("bootstrap evidence inputs must be uniquely path-sorted")
     required_paths = policy["input_paths"]
     if required_paths is not None and seen != required_paths:
-        raise OracleError("bootstrap evidence is missing or adds ORCL-001 owned inputs")
+        raise OracleError(f"bootstrap evidence is missing or adds {item_id} owned inputs")
+    required_modes = policy.get("input_modes")
+    if required_modes is not None and {entry["path"]: entry["git_mode"] for entry in inputs} != required_modes:
+        raise OracleError(f"{item_id} bootstrap evidence has invalid staged modes")
     if validator["implementation"] not in seen:
         raise OracleError("validator implementation is not bound as an input")
 
@@ -412,6 +434,9 @@ def validate_bootstrap_evidence(root: Path, root_fd: int, tools: dict[str, dict[
         raise OracleError("bootstrap evidence outputs must be uniquely path-sorted")
     if item_id == "ORCL-001" and output_paths != {GOLDEN}:
         raise OracleError("ORCL-001 output must be the immutable oracle golden")
+    required_outputs = policy.get("output_paths")
+    if required_outputs is not None and output_paths != required_outputs:
+        raise OracleError(f"{item_id} bootstrap evidence has invalid output paths")
 
     digest = exact_object(document["manifest_digest"], {"algorithm", "canonicalization", "value"}, "manifest digest")
     canonicalization = "RFC8785-compatible UTF-8 JSON: sorted keys, no insignificant whitespace; omit manifest_digest"
@@ -422,37 +447,129 @@ def validate_bootstrap_evidence(root: Path, root_fd: int, tools: dict[str, dict[
 
     if not policy["executable"]:
         raise OracleError(f"{item_id} bootstrap evidence cannot be validated until an explicit executable policy is allowlisted")
-    implementation = index_binding(tools, root, validator["implementation"], "validator implementation")[2]
-    with tempfile.TemporaryDirectory(prefix="bootstrap-evidence-") as name:
-        sealed = Path(name)
-        controller = sealed / "oracle_manifest.py"
-        controller.write_bytes(implementation)
-        os.chmod(controller, 0o500)
-        environment = {
-            "PATH": "/usr/bin:/bin",
-            "LANG": "C",
-            "LC_ALL": "C",
-            "PYTHONDONTWRITEBYTECODE": "1",
-            "HOME": str(sealed),
-            "TMPDIR": str(sealed),
-        }
-        execution = run(
-            [tools["python"]["path"], "-I", "-E", str(controller), "--repo-root", str(root), "--self-check"],
-            cwd=root,
-            env=environment,
-            allow_failure=True,
-        )
-    try:
-        observed = json.loads(execution.stdout)
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        raise OracleError("bound bootstrap validator emitted invalid JSON") from error
-    if execution.returncode != validator["exit_status"]:
-        raise OracleError("bound bootstrap validator exit status does not match evidence")
-    if not isinstance(observed, dict) or observed.get("self_check") != "passed" or observed.get("jvm_executions") != cardinality["executed"]:
-        raise OracleError("bound bootstrap validator cardinalities do not match evidence")
-    if output_paths != {GOLDEN} or observed.get("manifest_sha256") != outputs[0]["sha256"]:
-        raise OracleError("bound bootstrap validator output digest does not match evidence")
-    print(json.dumps({"bootstrap_evidence": "passed", "item_id": item_id, "manifest_digest": calculated, "executed_validator_output_sha256": sha_bytes(execution.stdout)}, sort_keys=True))
+    if item_id == "ORCL-001":
+        implementation = index_binding(tools, root, validator["implementation"], "validator implementation")[2]
+        with tempfile.TemporaryDirectory(prefix="bootstrap-evidence-") as name:
+            sealed = Path(name)
+            controller = sealed / "oracle_manifest.py"
+            controller.write_bytes(implementation)
+            os.chmod(controller, 0o500)
+            environment = {
+                "PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C", "PYTHONDONTWRITEBYTECODE": "1",
+                "HOME": str(sealed), "TMPDIR": str(sealed),
+            }
+            execution = run(
+                [tools["python"]["path"], "-I", "-E", str(controller), "--repo-root", str(root), "--self-check"],
+                cwd=root, env=environment, allow_failure=True,
+            )
+        try:
+            observed = json.loads(execution.stdout)
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise OracleError("bound bootstrap validator emitted invalid JSON") from error
+        if execution.returncode != validator["exit_status"]:
+            raise OracleError("bound bootstrap validator exit status does not match evidence")
+        if not isinstance(observed, dict) or observed.get("self_check") != "passed" or observed.get("jvm_executions") != cardinality["executed"]:
+            raise OracleError("bound bootstrap validator cardinalities do not match evidence")
+        if output_paths != {GOLDEN} or observed.get("manifest_sha256") != outputs[0]["sha256"]:
+            raise OracleError("bound bootstrap validator output digest does not match evidence")
+        execution_digest = sha_bytes(execution.stdout)
+    elif item_id == "ORCL-002":
+        executions: list[subprocess.CompletedProcess[bytes]] = []
+        with tempfile.TemporaryDirectory(prefix="bootstrap-diff-") as name:
+            sealed = Path(name)
+            for relative in sorted(seen):
+                destination = sealed / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes(index_binding(tools, root, relative, "ORCL-002 staged input")[2])
+                os.chmod(destination, 0o500 if relative == validator["implementation"] else 0o400)
+            for run_number in range(2):
+                private = sealed / f"run-{run_number}"
+                private.mkdir(mode=0o700)
+                environment = {
+                    "PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C", "PYTHONDONTWRITEBYTECODE": "1",
+                    "HOME": str(private), "TMPDIR": str(private),
+                }
+                executions.append(run([tools["python"]["path"], "-I", "-E", str(sealed / validator["implementation"])], cwd=sealed, env=environment, allow_failure=True))
+        if any(execution.returncode != validator["exit_status"] for execution in executions):
+            raise OracleError("bound ORCL-002 self-test exit status does not match evidence")
+        if executions[0].stdout != executions[1].stdout:
+            raise OracleError("bound ORCL-002 self-test output is not deterministic across isolated runs")
+        try:
+            observed = json.loads(executions[0].stdout)
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise OracleError("bound ORCL-002 self-test emitted invalid JSON") from error
+        if not isinstance(observed, dict) or set(observed) != {"schema", "self_test", "fixture_sha256", "schema_sha256", "cardinality", "output_sha256", "isolated_runs", "isolated_output_sha256", "records"} or observed.get("schema") != "differential-self-test-result/v1" or observed.get("self_test") != "passed":
+            raise OracleError("bound ORCL-002 self-test result envelope is invalid")
+        records = observed["records"]
+        if not isinstance(records, list) or len(records) != 7:
+            raise OracleError("bound ORCL-002 mismatch record cardinality is invalid")
+        field_number = r"(?:[1-9][0-9]{0,3}|1[0-8][0-9]{3}|[2-9][0-9]{4}|[1-9][0-9]{5,7}|[1-4][0-9]{8}|5[0-2][0-9]{7}|53[0-5][0-9]{6}|536[0-7][0-9]{5}|5368[0-6][0-9]{4}|536870[0-8][0-9]{2}|5368709(?:0[0-9]|1[01]))"
+        expected_kinds = {"bytes/v1": ("byte", r"/(?:0|[1-9][0-9]*)"), "protobuf-fields/v1": ("field", None), "disconnect-reason/v1": ("disconnect_reason", r"/(?:disconnect|reason)"), "ordered-list/v1": ("ordered_item", r"/(?:0|[1-9][0-9]*)(?:/(?:[^~/]|~[01])*)*"), "state-root/v1": ("state_root", r"")}
+        coverage = {comparator: 0 for comparator in expected_kinds}
+
+        def valid_field_number(value: object) -> bool:
+            return isinstance(value, str) and re.fullmatch(field_number, value) is not None
+
+        def valid_typed_field_path(record: dict[str, object], minimized: dict[str, object]) -> bool:
+            segments = minimized.get("segments")
+            if not isinstance(segments, list) or not segments:
+                return False
+            pointer = ""
+            candidates = [record.get("expected"), record.get("actual")]
+            for position, segment in enumerate(segments):
+                if not isinstance(segment, dict) or set(segment) != {"kind", "value"}:
+                    return False
+                kind, value = segment["kind"], segment["value"]
+                if kind == "field":
+                    if not valid_field_number(value) or not any(isinstance(candidate, dict) for candidate in candidates):
+                        return False
+                    pointer += "/" + value
+                    candidates = [candidate[value] for candidate in candidates if isinstance(candidate, dict) and value in candidate]
+                elif kind == "index":
+                    if position == 0 or type(value) is not int or value < 0 or not any(isinstance(candidate, list) for candidate in candidates):
+                        return False
+                    pointer += f"/{value}"
+                    candidates = [candidate[value] for candidate in candidates if isinstance(candidate, list) and value < len(candidate)]
+                else:
+                    return False
+            return minimized.get("path") == pointer
+        case_ids: set[str] = set()
+        for record in records:
+            if not isinstance(record, dict) or set(record) != {"schema", "case_id", "input_sha256", "comparator", "expected", "actual", "minimized"} or record.get("schema") != "differential-mismatch/v1" or not valid_digest(record.get("input_sha256")):
+                raise OracleError("bound ORCL-002 mismatch record is not closed or versioned")
+            comparator = record.get("comparator")
+            minimized = record.get("minimized")
+            expected_kind, path_pattern = expected_kinds.get(comparator, (None, None))
+            required_minimized = {"kind", "path", "expected", "actual"} | ({"segments"} if comparator == "protobuf-fields/v1" else set())
+            valid_path = valid_typed_field_path(record, minimized) if comparator == "protobuf-fields/v1" and isinstance(minimized, dict) else isinstance(minimized, dict) and isinstance(minimized.get("path"), str) and path_pattern is not None and re.fullmatch(path_pattern, minimized["path"]) is not None
+            if comparator not in expected_kinds or not isinstance(minimized, dict) or set(minimized) != required_minimized or minimized.get("kind") != expected_kind or not valid_path:
+                raise OracleError("bound ORCL-002 minimized mismatch is invalid")
+            for operand in (minimized["expected"], minimized["actual"]):
+                if not isinstance(operand, dict) or set(operand) not in ({"present"}, {"present", "value"}) or type(operand.get("present")) is not bool or (operand["present"] != ("value" in operand)):
+                    raise OracleError("bound ORCL-002 minimized operand representation is invalid")
+            if not isinstance(record.get("case_id"), str) or record["case_id"] in case_ids:
+                raise OracleError("bound ORCL-002 case IDs are invalid or duplicated")
+            case_ids.add(record["case_id"])
+            coverage[comparator] += 1
+        if coverage != {"bytes/v1": 1, "protobuf-fields/v1": 2, "disconnect-reason/v1": 2, "ordered-list/v1": 1, "state-root/v1": 1}:
+            raise OracleError("bound ORCL-002 comparator coverage is incomplete")
+        derived_output = b"".join(json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8") + b"\n" for record in records)
+        if observed.get("output_sha256") != sha_bytes(derived_output):
+            raise OracleError("bound ORCL-002 output digest was not derived from canonical records")
+        observed_cardinality = observed["cardinality"]
+        declared = {name: cardinality[name] for name in ("expected", "executed", "passed", "failed", "skipped")}
+        if observed_cardinality != {**declared, "mismatches": len(records)}:
+            raise OracleError("bound ORCL-002 self-test cardinalities do not match evidence")
+        if observed.get("isolated_runs") != 2 or observed.get("isolated_output_sha256") != [sha_bytes(derived_output)] * 2:
+            raise OracleError("bound ORCL-002 self-test did not prove identical isolated output")
+        observed_schema_digests = observed.get("schema_sha256")
+        output_bindings = {entry["path"]: entry["sha256"] for entry in outputs}
+        if not isinstance(observed_schema_digests, dict) or observed_schema_digests != {path: output_bindings[path] for path in sorted(output_paths) if path.endswith(".schema.json")} or observed.get("fixture_sha256") != output_bindings["fixtures/schema/differential-self-test-v1.json"]:
+            raise OracleError("bound ORCL-002 self-test output digests do not match staged bindings")
+        execution_digest = sha_bytes(executions[0].stdout)
+    else:
+        raise OracleError(f"{item_id} has no executable bootstrap policy")
+    print(json.dumps({"bootstrap_evidence": "passed", "item_id": item_id, "manifest_digest": calculated, "executed_validator_output_sha256": execution_digest}, sort_keys=True))
     return 0
 
 

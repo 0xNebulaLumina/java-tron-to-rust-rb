@@ -40,8 +40,8 @@
     {
       "path": "tools/oracle/oracle_manifest.py",
       "git_mode": "100755",
-      "git_blob": "1b0fcd6f3047024a144ddd726b81ac677ef8f3d0",
-      "sha256": "89c408fd67ef20b9a3d8d9e3b2175e0d388406daea43534191f05427d3becde6"
+      "git_blob": "955966fec041ceae27d58596c94920f17895fa37",
+      "sha256": "d66a6e6eca0434c42ac5a093a5e7e509f5e19e4dfd23ecf6ecbeb5f2e8d83259"
     },
     {
       "path": "tools/oracle/run-java",
@@ -63,6 +63,6 @@
   "manifest_digest": {
     "algorithm": "sha256",
     "canonicalization": "RFC8785-compatible UTF-8 JSON: sorted keys, no insignificant whitespace; omit manifest_digest",
-    "value": "315e3cf16736e6ac360db1a61e21a0cc6c9c5886b79e98690a15f5d8b6e181e5"
+    "value": "22adcd4ec9bdd92065d28ea9756024d19855e5bbc2967fca5aedabfca66baf3f"
   }
 }

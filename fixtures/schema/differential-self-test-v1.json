@@ -1,0 +1,18 @@
+{
+  "schema": "differential-fixture/v1",
+  "seed": "8be81b517b0bf218cecce818ef87fcb54a79995f3ca0a180f7f684166605bd1e",
+  "cases": [
+    {"id":"bytes-pass","comparator":"bytes/v1","expect_mismatch":false,"expected":"00ff10","actual":"00ff10"},
+    {"id":"bytes-mismatch","comparator":"bytes/v1","expect_mismatch":true,"expected":"00ff10","actual":"00fe10"},
+    {"id":"fields-pass","comparator":"protobuf-fields/v1","expect_mismatch":false,"expected":{"1":"alpha","2":7},"actual":{"1":"alpha","2":7}},
+    {"id":"fields-mismatch","comparator":"protobuf-fields/v1","expect_mismatch":true,"expected":{"1":"alpha","2":7,"9":{"1":true}},"actual":{"1":"alpha","2":8,"9":{"1":true}}},
+    {"id":"fields-repeated-mismatch","comparator":"protobuf-fields/v1","expect_mismatch":true,"expected":{"1":[1]},"actual":{"1":[2]}},
+    {"id":"reason-pass","comparator":"disconnect-reason/v1","expect_mismatch":false,"expected":{"disconnect":true,"reason":"BAD_PROTOCOL"},"actual":{"disconnect":true,"reason":"BAD_PROTOCOL"}},
+    {"id":"disconnect-mismatch","comparator":"disconnect-reason/v1","expect_mismatch":true,"expected":{"disconnect":true,"reason":"BAD_PROTOCOL"},"actual":{"disconnect":false,"reason":"BAD_PROTOCOL"}},
+    {"id":"reason-mismatch","comparator":"disconnect-reason/v1","expect_mismatch":true,"expected":{"disconnect":true,"reason":"BAD_PROTOCOL"},"actual":{"disconnect":true,"reason":"BAD_BLOCK"}},
+    {"id":"ordered-list-pass","comparator":"ordered-list/v1","expect_mismatch":false,"expected":["a","b","c"],"actual":["a","b","c"]},
+    {"id":"ordered-list-mismatch","comparator":"ordered-list/v1","expect_mismatch":true,"expected":["a","b","c"],"actual":["a","c","b"]},
+    {"id":"state-root-pass","comparator":"state-root/v1","expect_mismatch":false,"expected":"4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a","actual":"4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"},
+    {"id":"state-root-mismatch","comparator":"state-root/v1","expect_mismatch":true,"expected":"4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a","actual":"ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"}
+  ]
+}

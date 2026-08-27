@@ -1,0 +1,366 @@
+#!/usr/bin/env -S python3 -B
+"""Deterministic differential-oracle contract self-test."""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import sys
+import tempfile
+from typing import Any
+
+os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+sys.dont_write_bytecode = True
+
+_VALIDATOR_PATH = Path(__file__).resolve().with_name("closed_schema.py")
+_VALIDATOR_NAMESPACE: dict[str, Any] = {
+    "__builtins__": __builtins__,
+    "__file__": str(_VALIDATOR_PATH),
+    "__name__": "orcl002_closed_schema",
+}
+exec(compile(_VALIDATOR_PATH.read_bytes(), str(_VALIDATOR_PATH), "exec"), _VALIDATOR_NAMESPACE)
+ClosedSchemaValidator = _VALIDATOR_NAMESPACE["ClosedSchemaValidator"]
+SchemaContractError = _VALIDATOR_NAMESPACE["SchemaContractError"]
+
+FIXTURE = Path("fixtures/schema/differential-self-test-v1.json")
+FIXTURE_SCHEMA = Path("fixtures/schema/differential-fixture-v1.schema.json")
+RECORD_SCHEMA = Path("fixtures/schema/differential-mismatch-v1.schema.json")
+FIXTURE_VERSION = "differential-fixture/v1"
+RECORD_VERSION = "differential-mismatch/v1"
+COMPARATORS = frozenset({"bytes/v1", "protobuf-fields/v1", "disconnect-reason/v1", "ordered-list/v1", "state-root/v1"})
+EXPECTED_CASES = 12
+EXPECTED_MISMATCHES = 7
+
+
+class SelfTestError(Exception):
+    pass
+
+
+def canonical(value: Any) -> bytes:
+    if not finite_json(value):
+        raise SelfTestError("cannot canonicalize a non-JSON or non-finite value")
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+
+def finite_json(value: Any) -> bool:
+    if value is None or type(value) in {bool, int, str}:
+        return True
+    if type(value) is float:
+        return math.isfinite(value)
+    if isinstance(value, list):
+        return all(finite_json(child) for child in value)
+    if isinstance(value, dict):
+        return all(isinstance(key, str) and finite_json(child) for key, child in value.items())
+    return False
+
+
+def digest(value: Any) -> str:
+    return hashlib.sha256(canonical(value)).hexdigest()
+
+
+def load_closed_json(path: Path) -> Any:
+    def no_duplicates(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in result:
+                raise SelfTestError(f"duplicate JSON key in {path}: {key}")
+            result[key] = value
+        return result
+
+    try:
+        return json.loads(path.read_bytes(), object_pairs_hook=no_duplicates, parse_constant=lambda value: (_ for _ in ()).throw(SelfTestError(f"non-finite JSON number in {path}: {value}")))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise SelfTestError(f"cannot read canonical input {path}") from error
+
+
+def strict_equal(expected: Any, actual: Any) -> bool:
+    if type(expected) is not type(actual):
+        return False
+    if isinstance(expected, dict):
+        return set(expected) == set(actual) and all(strict_equal(expected[key], actual[key]) for key in expected)
+    if isinstance(expected, list):
+        return len(expected) == len(actual) and all(strict_equal(left, right) for left, right in zip(expected, actual))
+    return expected == actual
+
+
+def pointer_segment(value: str) -> str:
+    return value.replace("~", "~0").replace("/", "~1")
+
+
+def first_difference(expected: Any, actual: Any, path: str = "") -> tuple[str, bool, Any, bool, Any]:
+    if type(expected) is not type(actual):
+        return path, True, expected, True, actual
+    if isinstance(expected, dict):
+        for key in sorted(set(expected) | set(actual)):
+            child = f"{path}/{pointer_segment(key)}"
+            if key not in expected:
+                return child, False, None, True, actual[key]
+            if key not in actual:
+                return child, True, expected[key], False, None
+            if not strict_equal(expected[key], actual[key]):
+                return first_difference(expected[key], actual[key], child)
+    elif isinstance(expected, list):
+        for index in range(max(len(expected), len(actual))):
+            child = f"{path}/{index}"
+            if index >= len(expected):
+                return child, False, None, True, actual[index]
+            if index >= len(actual):
+                return child, True, expected[index], False, None
+            if not strict_equal(expected[index], actual[index]):
+                return first_difference(expected[index], actual[index], child)
+    return path, True, expected, True, actual
+
+def protobuf_first_difference(expected: Any, actual: Any, path: str = "", segments: list[dict[str, Any]] | None = None) -> tuple[str, list[dict[str, Any]], bool, Any, bool, Any]:
+    typed = [] if segments is None else segments
+    if type(expected) is not type(actual):
+        return path, typed, True, expected, True, actual
+    if isinstance(expected, dict):
+        for key in sorted(set(expected) | set(actual)):
+            child = f"{path}/{pointer_segment(key)}"
+            child_segments = [*typed, {"kind": "field", "value": key}]
+            if key not in expected:
+                return child, child_segments, False, None, True, actual[key]
+            if key not in actual:
+                return child, child_segments, True, expected[key], False, None
+            if not strict_equal(expected[key], actual[key]):
+                return protobuf_first_difference(expected[key], actual[key], child, child_segments)
+    elif isinstance(expected, list):
+        for index in range(max(len(expected), len(actual))):
+            child = f"{path}/{index}"
+            child_segments = [*typed, {"kind": "index", "value": index}]
+            if index >= len(expected):
+                return child, child_segments, False, None, True, actual[index]
+            if index >= len(actual):
+                return child, child_segments, True, expected[index], False, None
+            if not strict_equal(expected[index], actual[index]):
+                return protobuf_first_difference(expected[index], actual[index], child, child_segments)
+    return path, typed, True, expected, True, actual
+
+
+def valid_field_number(key: str) -> bool:
+    if not key.isascii() or not key.isdigit() or key.startswith("0"):
+        return False
+    number = int(key)
+    return 1 <= number <= 536_870_911 and not 19_000 <= number <= 19_999
+
+
+def canonical_field_tree(value: Any) -> bool:
+    if isinstance(value, dict):
+        return all(valid_field_number(key) and canonical_field_tree(child) for key, child in value.items())
+    if isinstance(value, list):
+        return all(canonical_field_tree(child) for child in value)
+    return finite_json(value)
+
+
+def represented(present: bool, value: Any = None) -> dict[str, Any]:
+    return {"present": True, "value": value} if present else {"present": False}
+
+
+def validate_values(case: dict[str, Any]) -> None:
+    expected, actual, comparator = case["expected"], case["actual"], case["comparator"]
+    if comparator == "bytes/v1":
+        if not all(isinstance(value, str) and len(value) % 2 == 0 and all(c in "0123456789abcdef" for c in value) for value in (expected, actual)):
+            raise SelfTestError(f"{case['id']}: byte inputs must be canonical lowercase hexadecimal")
+    elif comparator == "protobuf-fields/v1":
+        if not isinstance(expected, dict) or not isinstance(actual, dict) or not canonical_field_tree(expected) or not canonical_field_tree(actual):
+            raise SelfTestError(f"{case['id']}: protobuf fields must be JSON values under canonical numeric keys")
+    elif comparator == "disconnect-reason/v1":
+        if not isinstance(expected, dict) or not isinstance(actual, dict) or set(expected) != {"disconnect", "reason"} or set(actual) != {"disconnect", "reason"}:
+            raise SelfTestError(f"{case['id']}: invalid disconnect result")
+        if type(expected["disconnect"]) is not bool or type(actual["disconnect"]) is not bool or not isinstance(expected["reason"], str) or not isinstance(actual["reason"], str):
+            raise SelfTestError(f"{case['id']}: invalid disconnect field types")
+    elif comparator == "ordered-list/v1":
+        if not isinstance(expected, list) or not isinstance(actual, list):
+            raise SelfTestError(f"{case['id']}: ordered-list inputs must be arrays")
+    elif comparator == "state-root/v1":
+        if not all(isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value) for value in (expected, actual)):
+            raise SelfTestError(f"{case['id']}: state roots must be lowercase SHA-256 values")
+    if not finite_json(expected) or not finite_json(actual):
+        raise SelfTestError(f"{case['id']}: inputs contain non-JSON or non-finite values")
+
+
+def compare(case: dict[str, Any]) -> dict[str, Any] | None:
+    validate_values(case)
+    expected, actual, comparator = case["expected"], case["actual"], case["comparator"]
+    if strict_equal(expected, actual):
+        return None
+    if comparator == "bytes/v1":
+        left, right = bytes.fromhex(expected), bytes.fromhex(actual)
+        index = next(i for i in range(max(len(left), len(right))) if i >= len(left) or i >= len(right) or left[i] != right[i])
+        minimized = {"kind": "byte", "path": f"/{index}", "expected": represented(index < len(left), left[index] if index < len(left) else None), "actual": represented(index < len(right), right[index] if index < len(right) else None)}
+    elif comparator == "protobuf-fields/v1":
+        path, segments, left_present, left, right_present, right = protobuf_first_difference(expected, actual)
+        minimized = {"kind": "field", "path": path, "segments": segments, "expected": represented(left_present, left), "actual": represented(right_present, right)}
+    elif comparator == "disconnect-reason/v1":
+        field = "disconnect" if expected["disconnect"] != actual["disconnect"] else "reason"
+        minimized = {"kind": "disconnect_reason", "path": f"/{field}", "expected": represented(True, expected[field]), "actual": represented(True, actual[field])}
+    elif comparator == "ordered-list/v1":
+        path, left_present, left, right_present, right = first_difference(expected, actual)
+        minimized = {"kind": "ordered_item", "path": path, "expected": represented(left_present, left), "actual": represented(right_present, right)}
+    else:
+        minimized = {"kind": "state_root", "path": "", "expected": represented(True, expected), "actual": represented(True, actual)}
+    return {"schema": RECORD_VERSION, "case_id": case["id"], "input_sha256": digest(case), "comparator": comparator, "expected": expected, "actual": actual, "minimized": minimized}
+
+
+def validate_fixture(document: Any) -> list[dict[str, Any]]:
+    if not isinstance(document, dict) or set(document) != {"schema", "seed", "cases"} or document["schema"] != FIXTURE_VERSION:
+        raise SelfTestError("fixture envelope is not closed differential-fixture/v1")
+    if not isinstance(document["seed"], str) or len(document["seed"]) != 64 or any(c not in "0123456789abcdef" for c in document["seed"]):
+        raise SelfTestError("fixture seed is not a lowercase SHA-256 value")
+    cases = document["cases"]
+    if not isinstance(cases, list) or len(cases) != EXPECTED_CASES or document["seed"] != digest(cases):
+        raise SelfTestError("fixture case cardinality or canonical seed changed")
+    ids: set[str] = set()
+    for case in cases:
+        if not isinstance(case, dict) or set(case) != {"id", "comparator", "expect_mismatch", "expected", "actual"}:
+            raise SelfTestError("fixture case is not closed")
+        if not isinstance(case["id"], str) or not case["id"] or case["id"] in ids or case["comparator"] not in COMPARATORS or type(case["expect_mismatch"]) is not bool:
+            raise SelfTestError("fixture case identity, comparator, or expectation is invalid")
+        validate_values(case)
+        ids.add(case["id"])
+    return cases
+
+
+def valid_protobuf_path(record: dict[str, Any]) -> bool:
+    minimized = record["minimized"]
+    segments = minimized.get("segments")
+    if not isinstance(segments, list) or not segments or not isinstance(segments[0], dict) or segments[0].get("kind") != "field":
+        return False
+    pointer = ""
+    candidates: list[Any] = [record["expected"], record["actual"]]
+    for segment in segments:
+        if not isinstance(segment, dict) or set(segment) != {"kind", "value"}:
+            return False
+        kind, value = segment["kind"], segment["value"]
+        if kind == "field":
+            if not isinstance(value, str) or not valid_field_number(value) or not any(isinstance(candidate, dict) for candidate in candidates):
+                return False
+            pointer += "/" + pointer_segment(value)
+            candidates = [candidate[value] for candidate in candidates if isinstance(candidate, dict) and value in candidate]
+        elif kind == "index":
+            if type(value) is not int or value < 0 or not any(isinstance(candidate, list) for candidate in candidates):
+                return False
+            pointer += f"/{value}"
+            candidates = [candidate[value] for candidate in candidates if isinstance(candidate, list) and value < len(candidate)]
+        else:
+            return False
+    return pointer == minimized["path"]
+
+def validate_record(record: Any) -> bool:
+    if not isinstance(record, dict) or set(record) != {"schema", "case_id", "input_sha256", "comparator", "expected", "actual", "minimized"}:
+        return False
+    if record["schema"] != RECORD_VERSION or record["comparator"] not in COMPARATORS or not finite_json(record):
+        return False
+    if not isinstance(record["case_id"], str) or not record["case_id"] or not isinstance(record["input_sha256"], str) or len(record["input_sha256"]) != 64 or any(character not in "0123456789abcdef" for character in record["input_sha256"]):
+        return False
+    minimized = record["minimized"]
+    required = {"kind", "path", "expected", "actual"}
+    if not isinstance(minimized, dict) or set(minimized) != (required | ({"segments"} if record["comparator"] == "protobuf-fields/v1" else set())):
+        return False
+    for operand in (minimized["expected"], minimized["actual"]):
+        if not isinstance(operand, dict) or set(operand) not in ({"present"}, {"present", "value"}) or type(operand.get("present")) is not bool or (operand["present"] != ("value" in operand)):
+            return False
+    comparator = record["comparator"]
+    kind = {"bytes/v1": "byte", "protobuf-fields/v1": "field", "disconnect-reason/v1": "disconnect_reason", "ordered-list/v1": "ordered_item", "state-root/v1": "state_root"}[comparator]
+    if minimized["kind"] != kind:
+        return False
+    if comparator == "protobuf-fields/v1" and not valid_protobuf_path(record):
+        return False
+    case = {"id": record["case_id"], "comparator": comparator, "expect_mismatch": True, "expected": record["expected"], "actual": record["actual"]}
+    try:
+        return digest(case) == record["input_sha256"] and compare(case) == record
+    except SelfTestError:
+        return False
+
+
+def assert_schema_contract(records: list[dict[str, Any]]) -> None:
+    schema = load_closed_json(RECORD_SCHEMA)
+    validator = ClosedSchemaValidator(schema)
+    if not all(validate_record(record) and validator.is_valid(record) for record in records):
+        raise SelfTestError("emitted mismatch violates the actual comparator-specific JSON Schema")
+    repeated = next((record for record in records if record["case_id"] == "fields-repeated-mismatch"), None)
+    if repeated is None or repeated["minimized"]["path"] != "/1/0" or repeated["minimized"]["segments"] != [{"kind": "field", "value": "1"}, {"kind": "index", "value": 0}] or not validator.is_valid(repeated):
+        raise SelfTestError("repeated protobuf mismatch was not accepted by the actual schema")
+    contradictory = dict(records[0])
+    contradictory["minimized"] = dict(contradictory["minimized"], kind="state_root")
+    malformed_presence = dict(records[0])
+    malformed_presence["minimized"] = dict(malformed_presence["minimized"], expected={"present": False, "value": 0})
+    wrong_operands = dict(records[0], expected={}, actual={})
+    wrong_operands["input_sha256"] = digest({"id": wrong_operands["case_id"], "comparator": wrong_operands["comparator"], "expect_mismatch": True, "expected": wrong_operands["expected"], "actual": wrong_operands["actual"]})
+    ambiguous_path = dict(repeated)
+    ambiguous_path["minimized"] = dict(ambiguous_path["minimized"], path="$.1.0")
+    mistyped_path = dict(repeated)
+    mistyped_path["minimized"] = dict(mistyped_path["minimized"], segments=[{"kind": "index", "value": 1}, {"kind": "field", "value": "0"}])
+    invalid_field_case = {"id": "invalid-field", "comparator": "protobuf-fields/v1", "expect_mismatch": True, "expected": {"19000": 1}, "actual": {"19000": 2}}
+    invalid_field = {"schema": RECORD_VERSION, "case_id": invalid_field_case["id"], "input_sha256": digest(invalid_field_case), "comparator": invalid_field_case["comparator"], "expected": invalid_field_case["expected"], "actual": invalid_field_case["actual"], "minimized": {"kind": "field", "path": "/19000", "segments": [{"kind": "field", "value": "19000"}], "expected": represented(True, 1), "actual": represented(True, 2)}}
+    integer_field_segment = dict(repeated)
+    integer_field_segment["minimized"] = dict(repeated["minimized"], segments=[{"kind": "field", "value": 1}, {"kind": "index", "value": 0}])
+    if any(validator.is_valid(record) for record in (contradictory, malformed_presence, wrong_operands, ambiguous_path, mistyped_path, invalid_field, integer_field_segment)):
+        raise SelfTestError("closed-schema validator accepted a rejection control")
+    for non_finite in (float("nan"), float("inf"), float("-inf")):
+        try:
+            canonical([non_finite])
+        except SelfTestError:
+            continue
+        raise SelfTestError("non-finite value was accepted for canonicalization")
+
+
+def isolated_run(cases: list[dict[str, Any]], directory: Path) -> tuple[bytes, int]:
+    records: list[dict[str, Any]] = []
+    for case in cases:
+        mismatch = compare(case)
+        if (mismatch is not None) != case["expect_mismatch"]:
+            raise SelfTestError(f"{case['id']}: comparator disagrees with seeded expectation")
+        if mismatch is not None:
+            records.append(mismatch)
+    if len(records) != EXPECTED_MISMATCHES:
+        raise SelfTestError("seeded mismatch cardinality changed")
+    assert_schema_contract(records)
+    payload = b"".join(canonical(record) + b"\n" for record in records)
+    output = directory / "mismatches.ndjson"
+    output.write_bytes(payload)
+    if output.read_bytes() != payload:
+        raise SelfTestError("isolated mismatch output was not stable")
+    return payload, len(records)
+
+
+def main() -> int:
+    try:
+        schemas = {path: load_closed_json(path) for path in (FIXTURE_SCHEMA, RECORD_SCHEMA)}
+        for schema_path, schema in schemas.items():
+            if not isinstance(schema, dict) or schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema" or schema.get("additionalProperties") is not False:
+                raise SelfTestError(f"schema is not closed draft 2020-12: {schema_path}")
+        fixture = load_closed_json(FIXTURE)
+        if not ClosedSchemaValidator(schemas[FIXTURE_SCHEMA]).is_valid(fixture):
+            raise SelfTestError("seeded fixture violates the published fixture schema")
+        cases = validate_fixture(fixture)
+        with tempfile.TemporaryDirectory(prefix="diff-self-test-a-") as first, tempfile.TemporaryDirectory(prefix="diff-self-test-b-") as second:
+            output_a, mismatch_count_a = isolated_run(cases, Path(first))
+            output_b, mismatch_count_b = isolated_run(cases, Path(second))
+        if output_a != output_b or mismatch_count_a != mismatch_count_b:
+            raise SelfTestError("isolated executions produced different output")
+        summary = {
+            "schema": "differential-self-test-result/v1",
+            "self_test": "passed",
+            "fixture_sha256": hashlib.sha256(FIXTURE.read_bytes()).hexdigest(),
+            "schema_sha256": {
+                str(FIXTURE_SCHEMA): hashlib.sha256(FIXTURE_SCHEMA.read_bytes()).hexdigest(),
+                str(RECORD_SCHEMA): hashlib.sha256(RECORD_SCHEMA.read_bytes()).hexdigest(),
+            },
+            "cardinality": {"expected": EXPECTED_CASES, "executed": EXPECTED_CASES, "passed": EXPECTED_CASES, "failed": 0, "skipped": 0, "mismatches": mismatch_count_a},
+            "output_sha256": hashlib.sha256(output_a).hexdigest(),
+            "isolated_runs": 2,
+            "isolated_output_sha256": [hashlib.sha256(output_a).hexdigest(), hashlib.sha256(output_b).hexdigest()],
+            "records": [json.loads(line) for line in output_a.splitlines()],
+        }
+        os.write(1, canonical(summary) + b"\n")
+        return 0
+    except (SelfTestError, SchemaContractError, OSError) as error:
+        os.write(2, f"self-test: error: {error}\n".encode("utf-8", "replace"))
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,76 @@
+{
+  "schema": "migration-bootstrap-evidence/v1",
+  "item_id": "ORCL-002",
+  "bootstrap_scope": [
+    "ORCL-001",
+    "ORCL-002",
+    "ORCL-004"
+  ],
+  "validator": {
+    "command": "./tools/diff/self-test",
+    "implementation": "tools/diff/self-test",
+    "exit_status": 0
+  },
+  "cardinality": {
+    "expected": 12,
+    "executed": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "inputs": [
+    {
+      "path": "fixtures/schema/differential-fixture-v1.schema.json",
+      "git_mode": "100644",
+      "git_blob": "fadf9564d6d125b8bf02b292f104707c79ea2de0",
+      "sha256": "ad761f8037c0448c351aff2a83e159f952b071f08b845731a608ba4a815df8e0"
+    },
+    {
+      "path": "fixtures/schema/differential-mismatch-v1.schema.json",
+      "git_mode": "100644",
+      "git_blob": "c7bc8243792b9e80d16a8e71de5f3c3280f1b344",
+      "sha256": "67604837f2b4dd1781e4fe5bb7c969c97f61dbe035a3db7d429efc1239e30279"
+    },
+    {
+      "path": "fixtures/schema/differential-self-test-v1.json",
+      "git_mode": "100644",
+      "git_blob": "b57d9457c7555c19e2cee31132cd371a92b5b0b7",
+      "sha256": "1d6147878adb84918f1cd9a18fb60754ad7ed564defad7b37a703a5e91bd11ec"
+    },
+    {
+      "path": "tools/diff/closed_schema.py",
+      "git_mode": "100644",
+      "git_blob": "6a105eda41d3e974f8576f9bc87a2c154a58f7b4",
+      "sha256": "d1fc8aa1b1fb56156779f9b5e1af437c3a2dd8f5a7b6d85d9f8bc9383a331879"
+    },
+    {
+      "path": "tools/diff/self-test",
+      "git_mode": "100755",
+      "git_blob": "c962909c210bd3943fb466535fd21778466ba5f3",
+      "sha256": "afa91b714057d82ff676077038cc661e674e06a8747833935f397a6877a24504"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "fixtures/schema/differential-fixture-v1.schema.json",
+      "sha256": "ad761f8037c0448c351aff2a83e159f952b071f08b845731a608ba4a815df8e0"
+    },
+    {
+      "path": "fixtures/schema/differential-mismatch-v1.schema.json",
+      "sha256": "67604837f2b4dd1781e4fe5bb7c969c97f61dbe035a3db7d429efc1239e30279"
+    },
+    {
+      "path": "fixtures/schema/differential-self-test-v1.json",
+      "sha256": "1d6147878adb84918f1cd9a18fb60754ad7ed564defad7b37a703a5e91bd11ec"
+    }
+  ],
+  "result": "passed",
+  "source": {
+    "java_gitlink_commit": "72e31d9156408ed452a82ce602d816b8df6afc60"
+  },
+  "manifest_digest": {
+    "algorithm": "sha256",
+    "canonicalization": "RFC8785-compatible UTF-8 JSON: sorted keys, no insignificant whitespace; omit manifest_digest",
+    "value": "88f5e762a176092cc9e3c2cd9cf0a3e8e90a7ed8e778c599cfece1cda494f817"
+  }
+}
