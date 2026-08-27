@@ -1,0 +1,188 @@
+{
+  "acceptance_mapping": [
+    {
+      "case_ids": [
+        "ORCL-004-STATUS"
+      ],
+      "clause_id": "ORCL-004-01-STATUS"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-DEPS-FRONTIER"
+      ],
+      "clause_id": "ORCL-004-02-DEPS-FRONTIER"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-PATHS-TRANSITION-OWNERSHIP"
+      ],
+      "clause_id": "ORCL-004-03-PATHS-TRANSITION-OWNERSHIP"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-PINS"
+      ],
+      "clause_id": "ORCL-004-04-PINS"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-MANIFESTS-BOOTSTRAP-MIGRATION"
+      ],
+      "clause_id": "ORCL-004-05-MANIFESTS-BOOTSTRAP-MIGRATION"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-DECISIONS-MAPPING"
+      ],
+      "clause_id": "ORCL-004-06-DECISIONS-MAPPING"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-PACKAGE-INPUTS"
+      ],
+      "clause_id": "ORCL-004-07-PACKAGE-INPUTS"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-PACKAGE-CLOSURE"
+      ],
+      "clause_id": "ORCL-004-08-PACKAGE-CLOSURE"
+    }
+  ],
+  "bindings": [
+    {
+      "git_blob": "c6449ff4982b300ffee97c3304800bae3595bd27",
+      "git_mode": "100644",
+      "path": "planning/evidence/ORCL-001/manifest.json",
+      "role": "input",
+      "sha256": "7eb1a86a26dd4ba494d8ec4e12062c45b4681d62aed8da57bcfd91559a6ad9e4"
+    },
+    {
+      "git_blob": "0ca2d0c3a140a7472a03f244d7626ca7aff841a4",
+      "git_mode": "100644",
+      "path": "planning/evidence/ORCL-002/manifest.json",
+      "role": "input",
+      "sha256": "3b3de790c63831700f47d4e31eee4d033f2924c8f2fade8f712330db9b12f2db"
+    },
+    {
+      "git_blob": "d8ae1d361e6bf95482d25830e33a300fe2366515",
+      "git_mode": "100644",
+      "path": "planning/evidence/ORCL-004/bootstrap-migrations/ORCL-001.json",
+      "role": "output",
+      "sha256": "6658a888d16cdac0a699ed6189e764bc475ec50d6d5464d8fbfab74754613fc1"
+    },
+    {
+      "git_blob": "c00b7fc5bb96de766611da049d65564064a7af58",
+      "git_mode": "100644",
+      "path": "planning/evidence/ORCL-004/bootstrap-migrations/ORCL-002.json",
+      "role": "output",
+      "sha256": "2c43c336761c0962c6fba9be43c9cf0b16b3f879b6b044df3f569dc2d3083608"
+    },
+    {
+      "git_blob": "79ef62270301cbd2d796c26125ce7c11622c8942",
+      "git_mode": "100644",
+      "path": "planning/evidence/ORCL-004/migrated/ORCL-001.json",
+      "role": "output",
+      "sha256": "525d557c58c76b15eb015e104419703658d0e1dd257ab303fcb3974078335859"
+    },
+    {
+      "git_blob": "78cd484a2e1e76abcf165f0a0dadc29bf5df1f87",
+      "git_mode": "100644",
+      "path": "planning/evidence/ORCL-004/migrated/ORCL-002.json",
+      "role": "output",
+      "sha256": "379fdc999325e5c6b1f6e48f2befbfc482e48e945ab6a4afdf21443d019aadf6"
+    },
+    {
+      "git_blob": "89c56bb55df5335880f4f5da01231e94d16ce1b3",
+      "git_mode": "100644",
+      "path": "planning/package-scope.json",
+      "role": "input",
+      "sha256": "35e4b7e6bb392311bfec8db9dc5659038aa795a8e0a889dee788d3fcaaa0d942"
+    },
+    {
+      "git_blob": "3981a3aa20b5468b49e2efea9a006b8cf951728b",
+      "git_mode": "100644",
+      "path": "tools/migration/evidence-schema/evidence-v1.schema.json",
+      "role": "input",
+      "sha256": "f0bf2043742958b2851274d78741d3bda76129ecd7094b12266eb794df878dd3"
+    },
+    {
+      "git_blob": "2d9e2a4d8947dc9ce24d745f64fdc8e23f998792",
+      "git_mode": "100755",
+      "path": "tools/migration/package-input-inventory/scanner.py",
+      "role": "input",
+      "sha256": "758f5026f78a38e91219ae06e22474fa547a9b7bafeabf5834b3a6040fd7bf16"
+    },
+    {
+      "git_blob": "378d4ae38611c868e0fced05e1957bc5734237bc",
+      "git_mode": "100755",
+      "path": "tools/migration/tracker-validator/bootstrap_policy.py",
+      "role": "input",
+      "sha256": "4b174a0ba7395dabfeb9e724631fbf4c39fdeb97788fba09e91a3616303880ba"
+    },
+    {
+      "git_blob": "7af3e7190a74cc330ccace0dcfc0d3015b7284df",
+      "git_mode": "100755",
+      "path": "tools/migration/tracker-validator/validator.py",
+      "role": "input",
+      "sha256": "7e0fd8c4fa5ad78949f61e4c8c6a2a89cf6f64674b94503ea8a64c762e509484"
+    },
+    {
+      "git_blob": "a7d3198dad3f2ad6f4a54b0b89f900d3ffd15ad2",
+      "git_mode": "100755",
+      "path": "tools/migration/validate-tracker",
+      "role": "implementation",
+      "sha256": "1fa8967eb79f8de96767c9c4bdb52557e362ea7740d4217e772522f9ee3f03b7"
+    }
+  ],
+  "cardinality": {
+    "acceptance_clauses": 8,
+    "executed": 8,
+    "expected": 8,
+    "failed": 0,
+    "oracle_cases": 8,
+    "passed": 8,
+    "skipped": 0
+  },
+  "command": {
+    "argv": [
+      "./tools/migration/validate-tracker",
+      "--check-status",
+      "--check-deps",
+      "--check-paths",
+      "--check-pins",
+      "--check-manifests",
+      "--check-decisions",
+      "--check-package-inputs",
+      "--check-package-closure",
+      "FRESH-001",
+      "--package-scope",
+      "planning/package-scope.json"
+    ],
+    "environment": {
+      "HOME": ".migration-home",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": ".migration-tmp"
+    },
+    "exit_status": 0,
+    "stderr_sha256": "73a8887eb96bca5ad8b9f69145ea0acb21472cbc05ee6ce38709eac137e986a1",
+    "stdout_sha256": "10d846c87b42b1918068baa9f79d83a711bd29c43ebf112d8fa1d4e583866922"
+  },
+  "decisions": [],
+  "item_id": "ORCL-004",
+  "manifest_digest": {
+    "algorithm": "sha256",
+    "canonicalization": "UTF-8 JSON, sorted keys, separators comma/colon, manifest_digest omitted",
+    "value": "0b1e2daa1bf2552ef29352db8fbf5ad5e2b697b72e6a283654bd832f9c133fe8"
+  },
+  "package": {
+    "ambient_dependencies": [],
+    "classification": "non-packaged",
+    "inventory_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result": "passed",
+  "schema": "migration-evidence/v1"
+}

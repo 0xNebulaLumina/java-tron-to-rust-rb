@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd -P)
+cd "$ROOT"
+PYTHONDONTWRITEBYTECODE=1 exec /usr/bin/python3 -B -I -E "$ROOT/tools/migration/evidence-schema/accept.py" "$@"

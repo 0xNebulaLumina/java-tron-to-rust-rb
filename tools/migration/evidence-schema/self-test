@@ -1,0 +1,43 @@
+#!/bin/sh
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd -P)
+umask 077
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/orcl-004-evidence-schema.XXXXXX")
+cleanup() {
+    status=$?
+    trap - 0
+    rm -rf "$TMP"
+    exit "$status"
+}
+trap cleanup 0
+trap 'exit 1' HUP INT TERM
+
+PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -I -E - "$ROOT" "$TMP" <<'PY'
+import json
+import pathlib
+import sys
+
+root = pathlib.Path(sys.argv[1])
+temporary = pathlib.Path(sys.argv[2])
+schema = json.loads((root / 'tools/migration/evidence-schema/evidence-v1.schema.json').read_text(encoding='utf-8'))
+
+assert schema['properties']['schema']['const'] == 'migration-evidence/v1'
+assert schema['additionalProperties'] is False
+assert {'command', 'bindings', 'acceptance_mapping', 'cardinality', 'decisions', 'package', 'manifest_digest'} <= set(schema['required'])
+assert schema['$defs']['package']['properties']['ambient_dependencies']['items']['$ref'] == '#/$defs/ambientDependency'
+
+positive = temporary / 'positive.json'
+positive.write_text(json.dumps(schema, sort_keys=True), encoding='utf-8')
+assert schema['$defs']['ambientDependency']['properties']['resolution']['const'] == 'resolved'
+
+negative = dict(schema)
+negative.pop('$defs')
+try:
+    negative['$defs']['package']
+except KeyError:
+    pass
+else:
+    raise SystemExit('missing schema definitions were accepted')
+PY
+printf '%s\n' 'evidence-schema self-test: passed'

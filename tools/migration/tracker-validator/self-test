@@ -1,0 +1,286 @@
+#!/bin/sh
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd -P)
+umask 077
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/orcl-004-tracker-validator.XXXXXX")
+cleanup() {
+    status=$?
+    trap - 0
+    rm -rf "$TMP"
+    exit "$status"
+}
+trap cleanup 0
+trap 'exit 1' HUP INT TERM
+
+STAGED="$TMP/staged"
+mkdir -p "$STAGED/planning" "$STAGED/tools/migration/tracker-validator"
+cp "$ROOT/planning/MIGRATION_CHECKLIST.md" "$STAGED/planning/MIGRATION_CHECKLIST.md"
+git -C "$ROOT" show :tools/migration/tracker-validator/validator.py >"$STAGED/tools/migration/tracker-validator/validator.py"
+
+mkdir -p "$TMP/planning"
+cat >"$TMP/planning/MIGRATION_CHECKLIST.md" <<'EOF'
+| ID | Status | Deps | Group | Owner | Owned paths | Acceptance command/evidence | Blocker | Defer |
+|---|---|---|---|---|---|---|---|---|
+| A-001 | [x] DONE | — | G | unassigned | `a/**` | `printf 'left|right'` matches `^(left\|right)$` | none | none |
+| A-002 | [ ] IN-PROGRESS | A-001 | G | worker | `b\|c/**`; `planning/MIGRATION_CHECKLIST.md` | command | none | none |
+
+| Finding | Resolution |
+|---|---|
+| REVIEW-001 | A review table is not a tracker item table. |
+EOF
+git -C "$TMP" init -q
+git -C "$TMP" add planning/MIGRATION_CHECKLIST.md
+
+PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -I -E - "$STAGED" "$TMP" <<'PY'
+import copy
+import types
+import pathlib
+import sys
+
+staged = pathlib.Path(sys.argv[1])
+temporary = pathlib.Path(sys.argv[2])
+path = staged / 'tools/migration/tracker-validator/validator.py'
+validator = types.ModuleType('tracker_validator')
+validator.__file__ = str(path)
+exec(compile(path.read_bytes(), str(path), 'exec'), validator.__dict__)
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def require_equal(actual, expected, condition):
+    if actual != expected:
+        raise SystemExit(f'{condition}: expected {expected!r}, got {actual!r}')
+
+
+expected_header = [
+    'ID',
+    'Status',
+    'Deps',
+    'Group',
+    'Owner',
+    'Owned paths',
+    'Acceptance command/evidence',
+    'Blocker',
+    'Defer',
+]
+staged_tracker = staged / 'planning/MIGRATION_CHECKLIST.md'
+staged_lines = staged_tracker.read_text(encoding='utf-8').splitlines()
+staged_header = next((line for line in staged_lines if line.startswith('| ID |')), None)
+require(staged_header is not None, f'{staged_tracker}: tracker header was not found')
+require_equal(
+    validator.split_markdown_row(staged_header),
+    expected_header,
+    f'{staged_tracker}: tracker header does not match the canonical 9-column schema',
+)
+vm005_line = next(line for line in staged_lines if line.startswith('| VM-005 |'))
+vm005_cells = validator.split_markdown_row(vm005_line)
+require_equal(vm005_cells, [
+    'VM-005',
+    '[ ] TODO',
+    'VM-003,CRYP-002,MAN-VM-001',
+    'G-E',
+    'unassigned',
+    '`rust-tron/crates/tvm/src/precompiles/standard/**`',
+    'Fixed vectors prove standard precompiles `ECRecover`, `SHA256`, `RIPEMD`, `Identity`, `ModExp`, `BN128`, and `Blake2F` addresses, costs and failure conventions.',
+    'DEC-CRYPTO-001/MAN-VM-001',
+    'none',
+], 'VM-005 exact canonical row')
+staged_records = validator.rows(staged)
+require_equal(len(staged_records), 165, 'canonical tracker row count')
+require_equal(staged_records['VM-005']['acceptance'], vm005_cells[6], 'VM-005 parsed acceptance mapping')
+require_equal(validator.required_decisions(staged_records['VM-005']), ['DEC-CRYPTO-001'], 'VM-005 derived decisions')
+require_equal(staged_records['VM-005']['blocker'], 'DEC-CRYPTO-001/MAN-VM-001', 'VM-005 parsed blocker mapping')
+require_equal(staged_records['VM-005']['defer'], 'none', 'VM-005 parsed defer mapping')
+records = validator.rows(temporary)
+require_equal(len(records), 2, 'review tables are parsed separately from tracker item tables')
+validator.check_status(records)
+validator.check_deps(records)
+validator.check_paths(temporary, records)
+require_equal(records['A-001']['acceptance'], "`printf 'left|right'` matches `^(left|right)$`", 'escaped and code-span pipes in acceptance')
+require_equal(records['A-001']['blocker'], 'none', 'A-001 blocker mapping')
+require_equal(records['A-001']['defer'], 'none', 'A-001 defer mapping')
+require_equal(records['A-002']['paths'], ['b|c/**', 'planning/MIGRATION_CHECKLIST.md'], 'escaped pipe in owned paths')
+require_equal(records['A-002']['blocker'], 'none', 'A-002 blocker mapping')
+require_equal(records['A-002']['defer'], 'none', 'A-002 defer mapping')
+
+strict_tracker = temporary / 'planning/MIGRATION_CHECKLIST.md'
+strict_original = strict_tracker.read_text(encoding='utf-8')
+strict_tracker.write_text(strict_original.replace(
+    '| A-001 | [x] DONE | — | G | unassigned | `a/**` | `printf \'left|right\'` matches `^(left\\|right)$` | none | none |',
+    '| A-001 | [x] DONE | — | G | unassigned | `a/**` | `printf \'left|right\'` matches `^(left\\|right)$` | none | none | none |',
+), encoding='utf-8')
+try:
+    validator.rows(temporary, source_label='staged tracker')
+except validator.Error as error:
+    require('source=staged tracker' in str(error) and 'has 10 cells' in str(error), f'staged overflow diagnostic was unexpected: {error}')
+else:
+    raise SystemExit('staged duplicate-none overflow was normalized')
+strict_tracker.write_text(strict_original, encoding='utf-8')
+
+ready_but_todo = copy.deepcopy(records)
+ready_but_todo['A-002']['status'] = 'TODO'
+ready_but_todo['A-002']['owner'] = 'unassigned'
+try:
+    validator.check_deps(ready_but_todo)
+except validator.Error as error:
+    require('mark it READY' in str(error), f'dependency-complete TODO diagnostic was unexpected: {error}')
+else:
+    raise SystemExit('dependency-complete TODO row was accepted')
+
+cyclic = copy.deepcopy(records)
+cyclic['A-001']['deps'] = ['A-002']
+cyclic['A-002']['status'] = 'DONE'
+try:
+    validator.check_deps(cyclic)
+except validator.Error as error:
+    require(str(error).startswith('dependency cycle: '), f'dependency-cycle diagnostic was unexpected: {error}')
+else:
+    raise SystemExit('dependency cycle was accepted')
+PY
+
+LAUNCHER_REPO="$TMP/launcher-repo"
+mkdir -p "$LAUNCHER_REPO/planning" "$LAUNCHER_REPO/tools/migration/tracker-validator"
+cp "$ROOT/planning/MIGRATION_CHECKLIST.md" "$LAUNCHER_REPO/planning/MIGRATION_CHECKLIST.md"
+cp "$ROOT/tools/migration/validate-tracker" "$LAUNCHER_REPO/tools/migration/validate-tracker"
+cp "$ROOT/tools/migration/tracker-validator/validator.py" "$LAUNCHER_REPO/tools/migration/tracker-validator/validator.py"
+git -C "$LAUNCHER_REPO" init -q
+/usr/bin/python3 -B -I -E - "$LAUNCHER_REPO/planning/MIGRATION_CHECKLIST.md" <<'PY'
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+lines = path.read_text(encoding='utf-8').splitlines()
+for index, line in enumerate(lines):
+    if line.startswith('| VM-005 |'):
+        lines[index] = line[:-1] + '| none |'
+        break
+else:
+    raise SystemExit('VM-005 fixture row was not found')
+path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+PY
+git -C "$LAUNCHER_REPO" add planning/MIGRATION_CHECKLIST.md tools/migration/validate-tracker tools/migration/tracker-validator/validator.py
+git -C "$LAUNCHER_REPO" -c user.name=self-test -c user.email=self-test.invalid commit -qm legacy-duplicate-none-head-fixture
+cp "$ROOT/planning/MIGRATION_CHECKLIST.md" "$LAUNCHER_REPO/planning/MIGRATION_CHECKLIST.md"
+git -C "$LAUNCHER_REPO" add planning/MIGRATION_CHECKLIST.md
+
+DIRECT=$(/usr/bin/python3 -B -I -E - "$LAUNCHER_REPO" <<'PY'
+import pathlib
+import subprocess
+import sys
+import types
+
+root = pathlib.Path(sys.argv[1])
+source = subprocess.run(
+    ['git', 'show', ':tools/migration/tracker-validator/validator.py'],
+    cwd=root,
+    check=True,
+    stdout=subprocess.PIPE,
+).stdout
+tracker = subprocess.run(
+    ['git', 'show', ':planning/MIGRATION_CHECKLIST.md'],
+    cwd=root,
+    check=True,
+    stdout=subprocess.PIPE,
+).stdout
+module = types.ModuleType('staged_tracker_validator')
+module.__file__ = ':tools/migration/tracker-validator/validator.py'
+exec(compile(source, module.__file__, 'exec'), module.__dict__)
+line = next(value for value in tracker.decode('utf-8').splitlines() if value.startswith('| VM-005 |'))
+cells = module.split_markdown_row(line)
+if len(cells) != 9:
+    raise SystemExit(f'direct staged VM-005 row column count: expected 9, got {len(cells)}; cells={cells!r}')
+direct_root = root / '.direct-staged-input'
+(direct_root / 'planning').mkdir(parents=True)
+(direct_root / 'planning/MIGRATION_CHECKLIST.md').write_bytes(tracker)
+count = len(module.rows(direct_root))
+if count != 165:
+    raise SystemExit(f'direct staged tracker row count: expected 165, got {count}')
+print(count)
+PY
+)
+HEAD_CELLS=$(/usr/bin/python3 -B -I -E - "$LAUNCHER_REPO" <<'PY'
+import pathlib
+import subprocess
+import sys
+import types
+
+root = pathlib.Path(sys.argv[1])
+source = subprocess.run(['git', 'show', ':tools/migration/tracker-validator/validator.py'], cwd=root, check=True, stdout=subprocess.PIPE).stdout
+tracker = subprocess.run(['git', 'show', 'HEAD:planning/MIGRATION_CHECKLIST.md'], cwd=root, check=True, stdout=subprocess.PIPE).stdout
+module = types.ModuleType('staged_tracker_validator')
+exec(compile(source, ':tools/migration/tracker-validator/validator.py', 'exec'), module.__dict__)
+line = next(value for value in tracker.decode('utf-8').splitlines() if value.startswith('| VM-005 |'))
+print(len(module.split_markdown_row(line)))
+PY
+)
+test "$HEAD_CELLS" = 10
+LEGACY_ROWS=$(/usr/bin/python3 -B -I -E - "$LAUNCHER_REPO" 2>"$TMP/legacy-normalization.err" <<'PY'
+import pathlib
+import subprocess
+import sys
+import types
+
+root = pathlib.Path(sys.argv[1])
+source = subprocess.run(['git', 'show', ':tools/migration/tracker-validator/validator.py'], cwd=root, check=True, stdout=subprocess.PIPE).stdout
+blob = subprocess.run(['git', 'rev-parse', 'HEAD:planning/MIGRATION_CHECKLIST.md'], cwd=root, check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+module = types.ModuleType('staged_tracker_validator')
+exec(compile(source, ':tools/migration/tracker-validator/validator.py', 'exec'), module.__dict__)
+print(len(module.rows(root, 'HEAD', input_source_blob=blob, source_git_dir=root / '.git', source_label='prior revision HEAD')))
+PY
+)
+test "$LEGACY_ROWS" = "$DIRECT"
+grep -F 'normalized legacy duplicate-none cell' "$TMP/legacy-normalization.err" >/dev/null
+grep -F 'source=prior revision HEAD blob=' "$TMP/legacy-normalization.err" >/dev/null
+
+
+OVERFLOW_REPO="$TMP/overflow-repo"
+mkdir -p "$OVERFLOW_REPO/planning" "$OVERFLOW_REPO/tools/migration/tracker-validator"
+cp "$ROOT/planning/MIGRATION_CHECKLIST.md" "$OVERFLOW_REPO/planning/MIGRATION_CHECKLIST.md"
+cp "$ROOT/tools/migration/validate-tracker" "$OVERFLOW_REPO/tools/migration/validate-tracker"
+cp "$ROOT/tools/migration/tracker-validator/validator.py" "$OVERFLOW_REPO/tools/migration/tracker-validator/validator.py"
+git -C "$OVERFLOW_REPO" init -q
+/usr/bin/python3 -B -I -E - "$OVERFLOW_REPO/planning/MIGRATION_CHECKLIST.md" <<'PY'
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+lines = path.read_text(encoding='utf-8').splitlines()
+for index, line in enumerate(lines):
+    if line.startswith('| VM-005 |'):
+        lines[index] = line[:-1] + '| HEAD-only-extra-cell |'
+        break
+else:
+    raise SystemExit('VM-005 fixture row was not found')
+path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+PY
+git -C "$OVERFLOW_REPO" add planning/MIGRATION_CHECKLIST.md tools/migration/validate-tracker tools/migration/tracker-validator/validator.py
+git -C "$OVERFLOW_REPO" -c user.name=self-test -c user.email=self-test.invalid commit -qm other-overflow-head-fixture
+cp "$ROOT/planning/MIGRATION_CHECKLIST.md" "$OVERFLOW_REPO/planning/MIGRATION_CHECKLIST.md"
+git -C "$OVERFLOW_REPO" add planning/MIGRATION_CHECKLIST.md
+if "$OVERFLOW_REPO/tools/migration/validate-tracker" --check-paths >"$TMP/overflow.out" 2>"$TMP/overflow.err"; then
+    echo 'validator normalized non-duplicate-none legacy overflow' >&2
+    exit 1
+fi
+grep -F 'source=prior revision HEAD' "$TMP/overflow.err" >/dev/null
+grep -F 'has 10 cells' "$TMP/overflow.err" >/dev/null
+grep -F 'HEAD-only-extra-cell' "$TMP/overflow.err" >/dev/null
+
+if /usr/bin/python3 -B -I -E "$LAUNCHER_REPO/tools/migration/tracker-validator/validator.py" >"$TMP/missing-identities.out" 2>"$TMP/missing-identities.err"; then
+    echo 'validator accepted missing snapshot identities' >&2
+    exit 1
+fi
+grep -F 'identities are all required' "$TMP/missing-identities.err" >/dev/null
+if grep -F 'unknown' "$TMP/missing-identities.err" >/dev/null; then
+    echo 'missing-identity diagnostic reported unknown source identity' >&2
+    exit 1
+fi
+
+printf '%s\n' 'this is not Python' >"$LAUNCHER_REPO/tools/migration/tracker-validator/validator.py"
+printf '%s\n' '| broken | worktree | tracker | has | nine | cells | but | must | not | load |' >"$LAUNCHER_REPO/planning/MIGRATION_CHECKLIST.md"
+LAUNCHED=$(GIT_DIR=/does/not/exist GIT_WORK_TREE=/does/not/exist GIT_INDEX_FILE=/does/not/exist GIT_OBJECT_DIRECTORY=/does/not/exist GIT_ALTERNATE_OBJECT_DIRECTORIES=/does/not/exist "$LAUNCHER_REPO/tools/migration/validate-tracker")
+test "$LAUNCHED" = '{"cardinality":{"acceptance_clauses":0,"executed":0,"expected":0,"failed":0,"oracle_cases":0,"passed":0,"skipped":0},"result":"passed"}'
+
+printf '%s\n' 'tracker-validator self-test: passed'

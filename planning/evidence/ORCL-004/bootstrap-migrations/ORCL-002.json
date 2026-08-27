@@ -1,0 +1,14 @@
+{
+  "bootstrap_digest": "88f5e762a176092cc9e3c2cd9cf0a3e8e90a7ed8e778c599cfece1cda494f817",
+  "bootstrap_manifest": "planning/evidence/ORCL-002/manifest.json",
+  "item_id": "ORCL-002",
+  "policy_command": [
+    "./tools/migration/tracker-validator/bootstrap_policy.py",
+    "planning/evidence/ORCL-002/manifest.json"
+  ],
+  "policy_exit_status": 0,
+  "schema": "bootstrap-migration-record/v1",
+  "source_schema": "migration-bootstrap-evidence/v1",
+  "standard_digest": "06d09f22660a980ae7d6d434ef1c0b18dde1d28af69ea4274cac133288dde454",
+  "standard_manifest": "planning/evidence/ORCL-004/migrated/ORCL-002.json"
+}

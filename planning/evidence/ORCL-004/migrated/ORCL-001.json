@@ -1,0 +1,95 @@
+{
+  "acceptance_mapping": [
+    {
+      "case_ids": [
+        "ORCL-001-RUN-1",
+        "ORCL-001-RUN-2"
+      ],
+      "clause_id": "ORCL-001-C01"
+    }
+  ],
+  "bindings": [
+    {
+      "git_blob": "0affe01825de0e4eb5e44101c110ab7664022d3d",
+      "git_mode": "100644",
+      "path": "fixtures/manifest/java-oracle-config-v1.json",
+      "role": "input",
+      "sha256": "e851d2fe0e053f0dc3750c39776b8f573c4b7cacfd7094526f2d98253e9a30bc"
+    },
+    {
+      "git_blob": "360d67b490032210e06fe8157f247c48427d398f",
+      "git_mode": "100644",
+      "path": "fixtures/manifest/java-oracle-provenance-v1.json",
+      "role": "output",
+      "sha256": "35d697e8a03f3f17cafbca71e64773d46bc6ae2a3af9a1e2584cfb6c56d32a0e"
+    },
+    {
+      "git_blob": "979d03e991535c3cc8189c86ba42ffac0f48aee6",
+      "git_mode": "100644",
+      "path": "tools/oracle/JavaOracleHarness.java",
+      "role": "input",
+      "sha256": "62bd949eba07e5ca8d41fb0802f775001bbfca3880679d45c0a9be310dd630b2"
+    },
+    {
+      "git_blob": "955966fec041ceae27d58596c94920f17895fa37",
+      "git_mode": "100755",
+      "path": "tools/oracle/oracle_manifest.py",
+      "role": "input",
+      "sha256": "d66a6e6eca0434c42ac5a093a5e7e509f5e19e4dfd23ecf6ecbeb5f2e8d83259"
+    },
+    {
+      "git_blob": "956cc8e3ca33b16f8a5a3c667f9c361c6f0583f1",
+      "git_mode": "100755",
+      "path": "tools/oracle/run-java",
+      "role": "implementation",
+      "sha256": "b808e8e53784449da237b86c216ff5329032c2ae87fa121e9a5791d4a33c1a86"
+    }
+  ],
+  "bootstrap_migration": {
+    "bootstrap_digest": "22adcd4ec9bdd92065d28ea9756024d19855e5bbc2967fca5aedabfca66baf3f",
+    "policy_command": [
+      "./tools/migration/tracker-validator/bootstrap_policy.py",
+      "planning/evidence/ORCL-001/manifest.json"
+    ],
+    "policy_exit_status": 0,
+    "source_schema": "migration-bootstrap-evidence/v1"
+  },
+  "cardinality": {
+    "acceptance_clauses": 1,
+    "executed": 2,
+    "expected": 2,
+    "failed": 0,
+    "oracle_cases": 2,
+    "passed": 2,
+    "skipped": 0
+  },
+  "command": {
+    "argv": [
+      "./tools/oracle/run-java",
+      "--self-check"
+    ],
+    "environment": {
+      "HOME": "/dev/null",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin"
+    },
+    "exit_status": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e050da009d6cdf0915b0f9e59481f16f7fd6d403a16b14206c9b874b6ec74aca"
+  },
+  "decisions": [],
+  "item_id": "ORCL-001",
+  "manifest_digest": {
+    "algorithm": "sha256",
+    "canonicalization": "UTF-8 JSON, sorted keys, separators comma/colon, manifest_digest omitted",
+    "value": "a7b88ef13cc2ee34410670ff41ddbc0ee31b072f581b7dc26727d86d229b57e9"
+  },
+  "package": {
+    "ambient_dependencies": [],
+    "classification": "non-packaged",
+    "inventory_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result": "passed",
+  "schema": "migration-evidence/v1"
+}

@@ -1,0 +1,565 @@
+{
+  "entries": [
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/api/api.proto",
+      "reason": "",
+      "sha256": "e86247a90c44302569902a489e42f120ce868e9f9dde302dfe9bddcc68c890e4"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/api/zksnark.proto",
+      "reason": "",
+      "sha256": "f3be595eb40aff190b3c1d1b79e9ee07cb1fbbc668fca8b69cb566d0a75e819e"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/Discover.proto",
+      "reason": "",
+      "sha256": "0f323b8c8791aaa2c3b807bc09f554107572265d37d988bc4a47489889984aaf"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/Tron.proto",
+      "reason": "",
+      "sha256": "f592b8a26dc4674e2aec35e55cf454639854ec7ee5de458eeaea919267c16a9c"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/TronInventoryItems.proto",
+      "reason": "",
+      "sha256": "d85f2e2fd8de49216343be44bbf49722958f54ef11737ec236ba325ea02de9d4"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/contract/account_contract.proto",
+      "reason": "",
+      "sha256": "8b185d719f250052768a341c00bb15c6ba280bbac73b99d9af5c218b960eecfe"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/contract/asset_issue_contract.proto",
+      "reason": "",
+      "sha256": "4eca6bb7557887c76d1d44dff35b98e550e662994a7f58e32bf682c8fd124e72"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/contract/balance_contract.proto",
+      "reason": "",
+      "sha256": "e2275249dbe115d8e90d48a4b11c54ba2027cb635e9bedbf7aadfaa328db4cc4"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/contract/common.proto",
+      "reason": "",
+      "sha256": "cc3dfa352f15761129f52a082ef49f3635b5f19fac62c114f4f5cfbb29a86d88"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/contract/exchange_contract.proto",
+      "reason": "",
+      "sha256": "d0ce0e6e5d97cfe8ef19c1b47e32e79413feb8a5408bda0258e592947035e032"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/contract/market_contract.proto",
+      "reason": "",
+      "sha256": "bac327d448dff9681f52446b93ff95dad66a6f2b35aecfc8e4565cc432244cc4"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/contract/proposal_contract.proto",
+      "reason": "",
+      "sha256": "ccdbebd95b9874ba9a14f6554649723d92e7d71e337312bae90c80f57372e0c4"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/contract/shield_contract.proto",
+      "reason": "",
+      "sha256": "cdd6be885d2b2781735bb60117ecefc912ce2cc7bbc693a482452bee36ce2443"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/contract/smart_contract.proto",
+      "reason": "",
+      "sha256": "a838490e394db56e4945f1c327201aebdccd1762b5ec8f5a9cac7eb3d4e84f8b"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/contract/storage_contract.proto",
+      "reason": "",
+      "sha256": "5e27e9094e314115d1d0001ccadef3c357ac012b5b399eda9f619cd9e4e5b9ff"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/contract/vote_asset_contract.proto",
+      "reason": "",
+      "sha256": "98da89b3b1f21ce71e640a964414522b190667d05cf609be6bb455fae96a35fc"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/contract/witness_contract.proto",
+      "reason": "",
+      "sha256": "44171f6055460f3a86aabbcce554b1aa13d2db7e9b7d049d707408e9f7e30467"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/tron/account.proto",
+      "reason": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/tron/block.proto",
+      "reason": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/tron/delegated_resource.proto",
+      "reason": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/tron/p2p.proto",
+      "reason": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/tron/proposal.proto",
+      "reason": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/tron/transaction.proto",
+      "reason": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/tron/vote.proto",
+      "reason": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "java-tron/protocol/src/main/protos/core/tron/witness.proto",
+      "reason": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "ARCH-001",
+      "path": "rust-tron/Cargo.lock",
+      "reason": "",
+      "sha256": "b269e107fd01722f3fb9f60933636fbac6edd0f0104424ef67204dcfb7253ea4"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "ARCH-001",
+      "path": "rust-tron/Cargo.toml",
+      "reason": "",
+      "sha256": "bad83ebe4edd89c8c07498ac1a37f0bd3f8a7b87ca65b41bbd34e0a57d417a33"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "BASE-005",
+      "path": "rust-tron/IMPLEMENTATION_STATUS.md",
+      "reason": "",
+      "sha256": "ca9493d96e94fab96dfb05cc20a6effe755dd1621c72e9fc9d067afb2ee54eee"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "BASE-005",
+      "path": "rust-tron/README.md",
+      "reason": "",
+      "sha256": "339a706df98cb0704d4b83d4c1111f3593bc381042c4f8a5e7507361205b48a8"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "CONF-002",
+      "path": "rust-tron/config.example.toml",
+      "reason": "",
+      "sha256": "160a7380049e77a16b951cfe0c9f549d53a527ebaf7aeac4fbd92773ed4de87c"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "CONF-002",
+      "path": "rust-tron/config.toml",
+      "reason": "",
+      "sha256": "ee7c5280f815e53ef536092598e9ac3d0c7186302d6b6cd20f54d795fa444af0"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "ARCH-001",
+      "path": "rust-tron/crates/chain-adapter/Cargo.toml",
+      "reason": "",
+      "sha256": "8a22af97e1a306dca4c472fab3cfeff8c9e76a0cba483a6481c06acd7c8e82d4"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "CHAIN-INT-001",
+      "path": "rust-tron/crates/chain-adapter/src/error.rs",
+      "reason": "",
+      "sha256": "6df90ffdc2ea0413ba0191bfe19f6da4ae772ab744aa40aa94732ced3ba22672"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "CHAIN-INT-001",
+      "path": "rust-tron/crates/chain-adapter/src/lib.rs",
+      "reason": "",
+      "sha256": "8690896af296ad1c04b4e1951e005de241d72bcb76f3b86db42590d9d22b2c0d"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "CHAIN-INT-001",
+      "path": "rust-tron/crates/chain-adapter/src/memory.rs",
+      "reason": "",
+      "sha256": "964add32abb513a6486b2331758795160496cbe9f469e871577be419db0801dd"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "CHAIN-INT-001",
+      "path": "rust-tron/crates/chain-adapter/src/trait_def.rs",
+      "reason": "",
+      "sha256": "1298f03ad4cd3421c6e09697f6c9675a160774fce584fcd3a7b9d450c22ab106"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "ARCH-001",
+      "path": "rust-tron/crates/config/Cargo.toml",
+      "reason": "",
+      "sha256": "16f3350b06505e4ae700d46b97da6c4d5f150b7bb2194338e70f9354956fea16"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "CONF-001",
+      "path": "rust-tron/crates/config/src/lib.rs",
+      "reason": "",
+      "sha256": "f0b57b363eb0c038f1b9c874da70d356e3e1aaeb0a4d15ab8342718d9c8249e5"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "ARCH-001",
+      "path": "rust-tron/crates/metrics/Cargo.toml",
+      "reason": "",
+      "sha256": "73949731696c5a057a16c1491a90b16d1d652abb172da625340f2f1ca7d27b2b"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "MET-001",
+      "path": "rust-tron/crates/metrics/src/lib.rs",
+      "reason": "",
+      "sha256": "cd8b41406f6690fe19a288cc1750dd9d6ecd1e923510bbcd5f1a180186ba8ee6"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "ARCH-001",
+      "path": "rust-tron/crates/node/Cargo.toml",
+      "reason": "",
+      "sha256": "0b67dee5e232829a3f1651a8744cf148fb588942a742c80cf244eb669fece9ec"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "OPS-002",
+      "path": "rust-tron/crates/node/src/main.rs",
+      "reason": "",
+      "sha256": "2b6ea53519c5f273e3142b8887b90f8be3c0ebb03f17350b768c1b88f406da40"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "ARCH-001",
+      "path": "rust-tron/crates/p2p-core/Cargo.toml",
+      "reason": "",
+      "sha256": "56bd23beb3d757f4f80ee001c18e28954b5cd1677172e5121f47d11054bbefde"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "WIRE-003",
+      "path": "rust-tron/crates/p2p-core/src/codec.rs",
+      "reason": "",
+      "sha256": "2efa3d16ed86aa6468844c74c0f7fd4b272c3fb0a13d3431b7243425cce49682"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "WIRE-004",
+      "path": "rust-tron/crates/p2p-core/src/error.rs",
+      "reason": "",
+      "sha256": "66bf98c0122dc09a13ac1d9881fd5d0c06a28926abb205994684891039837045"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "NET-001",
+      "path": "rust-tron/crates/p2p-core/src/lib.rs",
+      "reason": "",
+      "sha256": "6ffe23cbf2e425225e481e0f5c833e3a348d657d86682dc92178c0ce8ffeefd5"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "WIRE-002",
+      "path": "rust-tron/crates/p2p-core/src/message.rs",
+      "reason": "",
+      "sha256": "9a735afa110571ade2ecdb3b1a453b8c2eef217a8a986e58e0db7c89b7724da2"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "NET-002",
+      "path": "rust-tron/crates/p2p-core/src/node_id.rs",
+      "reason": "",
+      "sha256": "bc1ce3506a07d596927bdfe2f82bac067f6023979ba87c2589064b9905a6f0b5"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "NET-004",
+      "path": "rust-tron/crates/p2p-core/src/peer.rs",
+      "reason": "",
+      "sha256": "e7d44ffd7b9acf07e01750e60006f6307480e74d9fd9e0f5279371f210245d70"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "ABUSE-001",
+      "path": "rust-tron/crates/p2p-core/src/robust.rs",
+      "reason": "",
+      "sha256": "c43d0e7a0403bc00e5790dbc83a4ed9fefa69ac18470370d6ce216a46a13016b"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "NET-001",
+      "path": "rust-tron/crates/p2p-core/src/transport.rs",
+      "reason": "",
+      "sha256": "bb486bd17c472a2c11209ea9ba463a3eedebd705099c867656cd3137930fd4ac"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "ARCH-001",
+      "path": "rust-tron/crates/p2p-tron-compat/Cargo.toml",
+      "reason": "",
+      "sha256": "6908cddd8c31859a6c2db2c8cf558ee31fac9edd5dfc6b7e1cd137f4d2d1901c"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "NET-005",
+      "path": "rust-tron/crates/p2p-tron-compat/src/connection.rs",
+      "reason": "",
+      "sha256": "0465a3d73822831fbc5ab85b1e40bd2adfecddc302c64b68f2d505851e315db0"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "DISC-001",
+      "path": "rust-tron/crates/p2p-tron-compat/src/discovery.rs",
+      "reason": "",
+      "sha256": "ff46dd01b820b46b80a3271054c1588dbf37b67ba279ae451b058caf329153af"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "NET-003",
+      "path": "rust-tron/crates/p2p-tron-compat/src/handlers.rs",
+      "reason": "",
+      "sha256": "3e9d10f6dd17b21297d3a2ed4e11b24f0e4788ceca91c171b999077a700f300f"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "NET-005",
+      "path": "rust-tron/crates/p2p-tron-compat/src/lib.rs",
+      "reason": "",
+      "sha256": "168b0d0057ad4c0e02f1a4afa5b05886fb1fcb9282eee277f22b8f658fb4b29d"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "NET-005",
+      "path": "rust-tron/crates/p2p-tron-compat/src/tcp_transport.rs",
+      "reason": "",
+      "sha256": "1950c03481cc5e850c66f6a3738e3f7d385b17197cd66829bea66cdbf1e6e793"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "NET-005",
+      "path": "rust-tron/crates/p2p-tron-compat/tests/loopback_test.rs",
+      "reason": "",
+      "sha256": "efdb1f5d19189b74f5ab5a88d5c0856d7f9f12405071489b27dc452b28c9c262"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "ARCH-001",
+      "path": "rust-tron/crates/proto/Cargo.toml",
+      "reason": "",
+      "sha256": "213f719ad0a122d795dafda3ca5abd987bcce0cb70d3adfbfe8d11e438b5bc10"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-001",
+      "path": "rust-tron/crates/proto/build.rs",
+      "reason": "",
+      "sha256": "221344c553e26d1a16e64a7209926b78bf98c16963d2ef79f166f238787a9e20"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PROTO-003",
+      "path": "rust-tron/crates/proto/src/lib.rs",
+      "reason": "",
+      "sha256": "7cde47b96d111da67eea717a0f0ce3701adf32943c2afec26d6486d7b897f7cc"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "ARCH-001",
+      "path": "rust-tron/crates/sync/Cargo.toml",
+      "reason": "",
+      "sha256": "2fb12dba40d89a9f689f78390c6ae69c3a13dc6a3d641d16e8dc077a8f5e4fae"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "SYNC-006",
+      "path": "rust-tron/crates/sync/src/engine.rs",
+      "reason": "",
+      "sha256": "1f9f8ee3d7570fe0e8c35e9b6f1e6281c9ecd6c41834da67dacdf3176ea60086"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "SYNC-002",
+      "path": "rust-tron/crates/sync/src/handlers.rs",
+      "reason": "",
+      "sha256": "d1dca7e8d34ee5fabb1cfefa93748f38799aeef302848a9823a418014784879e"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "SYNC-006",
+      "path": "rust-tron/crates/sync/src/lib.rs",
+      "reason": "",
+      "sha256": "0d4dca1e38ce22e49fd50894f2c16b37679f21cad8d6356e8822440f61d7054a"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "SYNC-001",
+      "path": "rust-tron/crates/sync/src/summary.rs",
+      "reason": "",
+      "sha256": "942d33e287ab2b9cae06c347218aabb835b4237286abdd4e7e520d5a130cdebd"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "ARCH-001",
+      "path": "rust-tron/crates/types/Cargo.toml",
+      "reason": "",
+      "sha256": "25328aa117cbb203125f324ed23523408b0c596790ec4f9716493ab28ee6a23c"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "PRIM-001",
+      "path": "rust-tron/crates/types/src/lib.rs",
+      "reason": "",
+      "sha256": "b733b3e94f84ee776f713f8a2cb8874c376006311bf61ac450f5dbb192f0900f"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "OPS-006",
+      "path": "scripts/run.sh",
+      "reason": "",
+      "sha256": "4bd0678995d4fce1e7ee7b10993770e4e6e55def79e1d4ea7094c987c0fc5e51"
+    },
+    {
+      "classification": "packaged",
+      "evidence": "",
+      "owner": "OPS-006",
+      "path": "scripts/stop.sh",
+      "reason": "",
+      "sha256": "3ac5c8b1f843fc103bd65acca5cce245e520145e22e30d383836ca11cf6168d5"
+    }
+  ],
+  "schema": "package-scope/v1"
+}

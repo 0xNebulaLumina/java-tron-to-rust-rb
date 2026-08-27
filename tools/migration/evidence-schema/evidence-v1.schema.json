@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://java-tron-to-rust.invalid/evidence/v1",
+  "title": "Migration standard evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "item_id", "command", "bindings", "acceptance_mapping", "cardinality", "decisions", "package", "result", "manifest_digest"],
+  "properties": {
+    "schema": {"const": "migration-evidence/v1"},
+    "item_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9-]+$"},
+    "command": {"$ref": "#/$defs/command"},
+    "bindings": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/binding"}},
+    "acceptance_mapping": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/acceptanceClause"}},
+    "cardinality": {"$ref": "#/$defs/cardinality"},
+    "decisions": {"type": "array", "items": {"$ref": "#/$defs/digestRef"}},
+    "package": {"$ref": "#/$defs/package"},
+    "bootstrap_migration": {"$ref": "#/$defs/bootstrapMigration"},
+    "result": {"const": "passed"},
+    "manifest_digest": {"$ref": "#/$defs/digest"}
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "digest": {"type": "object", "additionalProperties": false, "required": ["algorithm", "canonicalization", "value"], "properties": {"algorithm": {"const": "sha256"}, "canonicalization": {"const": "UTF-8 JSON, sorted keys, separators comma/colon, manifest_digest omitted"}, "value": {"$ref": "#/$defs/sha"}}},
+    "command": {"type": "object", "additionalProperties": false, "required": ["argv", "exit_status", "stdout_sha256", "stderr_sha256", "environment"], "properties": {"argv": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "exit_status": {"const": 0}, "stdout_sha256": {"$ref": "#/$defs/sha"}, "stderr_sha256": {"$ref": "#/$defs/sha"}, "environment": {"type": "object", "additionalProperties": {"type": "string"}}}},
+    "binding": {"type": "object", "additionalProperties": false, "required": ["path", "role", "git_mode", "git_blob", "sha256"], "properties": {"path": {"type": "string"}, "role": {"enum": ["input", "output", "implementation", "staged-candidate"]}, "git_mode": {"type": "string", "pattern": "^(100644|100755|120000|160000)$"}, "git_blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "sha256": {"$ref": "#/$defs/sha"}}},
+    "acceptanceClause": {"type": "object", "additionalProperties": false, "required": ["clause_id", "case_ids"], "properties": {"clause_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9-]+$"}, "case_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9-]+$"}}}},
+    "cardinality": {"type": "object", "additionalProperties": false, "required": ["expected", "executed", "passed", "failed", "skipped", "acceptance_clauses", "oracle_cases"], "properties": {"expected": {"type": "integer", "minimum": 0}, "executed": {"type": "integer", "minimum": 0}, "passed": {"type": "integer", "minimum": 0}, "failed": {"type": "integer", "minimum": 0}, "skipped": {"type": "integer", "minimum": 0}, "acceptance_clauses": {"type": "integer", "minimum": 0}, "oracle_cases": {"type": "integer", "minimum": 0}}},
+    "digestRef": {"type": "object", "additionalProperties": false, "required": ["id", "sha256"], "properties": {"id": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha"}}},
+    "package": {"type": "object", "additionalProperties": false, "required": ["classification", "inventory_digest", "ambient_dependencies"], "properties": {"classification": {"enum": ["packaged", "non-packaged", "not-applicable"]}, "inventory_digest": {"$ref": "#/$defs/sha"}, "ambient_dependencies": {"type": "array", "items": {"$ref": "#/$defs/ambientDependency"}}}},
+    "ambientConfiguration": {"type": "object", "additionalProperties": false, "required": ["name", "resolution", "value", "value_sha256"], "properties": {"name": {"type": "string"}, "resolution": {"enum": ["set", "unset"]}, "value": {"type": "string"}, "value_sha256": {"type": "string"}}},
+    "ambientDependency": {"type": "object", "additionalProperties": false, "required": ["name", "kind", "required_by", "resolution", "path", "sha256", "version", "configuration"], "properties": {"name": {"type": "string"}, "kind": {"const": "executable"}, "required_by": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "resolution": {"const": "resolved"}, "path": {"type": "string", "pattern": "^/"}, "sha256": {"$ref": "#/$defs/sha"}, "version": {"type": "string", "pattern": ".+"}, "configuration": {"type": "array", "items": {"$ref": "#/$defs/ambientConfiguration"}}}},
+    "bootstrapMigration": {"type": "object", "additionalProperties": false, "required": ["source_schema", "bootstrap_digest", "policy_command", "policy_exit_status"], "properties": {"source_schema": {"const": "migration-bootstrap-evidence/v1"}, "bootstrap_digest": {"$ref": "#/$defs/sha"}, "policy_command": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "policy_exit_status": {"const": 0}}}
+  }
+}

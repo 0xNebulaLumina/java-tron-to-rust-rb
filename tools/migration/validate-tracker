@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+SCRIPT_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd -P)
+ROOT=$(env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_OBJECT_DIRECTORY -u GIT_ALTERNATE_OBJECT_DIRECTORIES git -C "$SCRIPT_ROOT" rev-parse --show-toplevel)
+GIT_DIR=$(env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_OBJECT_DIRECTORY -u GIT_ALTERNATE_OBJECT_DIRECTORIES git -C "$ROOT" rev-parse --absolute-git-dir)
+OBJECT_DIR=$(env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_OBJECT_DIRECTORY -u GIT_ALTERNATE_OBJECT_DIRECTORIES git --git-dir="$GIT_DIR" --work-tree="$ROOT" rev-parse --path-format=absolute --git-path objects)
+umask 077
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/validate-tracker.XXXXXX")
+cleanup() {
+    status=$?
+    trap - 0
+    rm -rf "$TMP"
+    exit "$status"
+}
+trap cleanup 0
+trap 'exit 1' HUP INT TERM
+VALIDATOR_PATH=tools/migration/tracker-validator/validator.py
+TRACKER_PATH=planning/MIGRATION_CHECKLIST.md
+STAGED_TREE=$(env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_OBJECT_DIRECTORY -u GIT_ALTERNATE_OBJECT_DIRECTORIES git --git-dir="$GIT_DIR" --work-tree="$ROOT" write-tree)
+VALIDATOR_BLOB=$(env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_OBJECT_DIRECTORY -u GIT_ALTERNATE_OBJECT_DIRECTORIES git --git-dir="$GIT_DIR" --work-tree="$ROOT" rev-parse "$STAGED_TREE:$VALIDATOR_PATH")
+TRACKER_BLOB=$(env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_OBJECT_DIRECTORY -u GIT_ALTERNATE_OBJECT_DIRECTORIES git --git-dir="$GIT_DIR" --work-tree="$ROOT" rev-parse "$STAGED_TREE:$TRACKER_PATH")
+SOURCE="$TMP/validator.py"
+env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_OBJECT_DIRECTORY -u GIT_ALTERNATE_OBJECT_DIRECTORIES git --git-dir="$GIT_DIR" --work-tree="$ROOT" cat-file blob "$VALIDATOR_BLOB" >"$SOURCE"
+chmod 0400 "$SOURCE"
+env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_OBJECT_DIRECTORY -u GIT_ALTERNATE_OBJECT_DIRECTORIES PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -I -E "$SOURCE" --staged-repo-root "$ROOT" --staged-git-dir "$GIT_DIR" --staged-object-dir "$OBJECT_DIR" --staged-tree "$STAGED_TREE" --input-source-blob "$TRACKER_BLOB" --validator-source-blob "$VALIDATOR_BLOB" "$@"

@@ -1,0 +1,68 @@
+#!/bin/sh
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd -P)
+umask 077
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/orcl-004-package-input.XXXXXX")
+cleanup() {
+    status=$?
+    trap - 0
+    rm -rf "$TMP"
+    exit "$status"
+}
+trap cleanup 0
+trap 'exit 1' HUP INT TERM
+
+mkdir -p "$TMP/rust-tron/crates/a/src" "$TMP/scripts" "$TMP/java-tron/protocol/src/main/protos/core"
+printf '[workspace]\nmembers=["crates/a"]\n' >"$TMP/rust-tron/Cargo.toml"
+printf '[package]\nname="a"\nversion="0.1.0"\n' >"$TMP/rust-tron/crates/a/Cargo.toml"
+printf 'fn main(){}\n' >"$TMP/rust-tron/crates/a/src/lib.rs"
+printf 'fn main(){ prost_build::Config::new().compile_protos(&[], &["."]).unwrap(); }\n' >"$TMP/rust-tron/crates/a/build.rs"
+printf '#!/bin/sh\n' >"$TMP/scripts/run.sh"
+printf 'syntax = "proto3";\nmessage Block {}\n' >"$TMP/java-tron/protocol/src/main/protos/core/Tron.proto"
+git -C "$TMP/java-tron" init -q
+git -C "$TMP/java-tron" add protocol/src/main/protos/core/Tron.proto
+GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.invalid GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.invalid git -C "$TMP/java-tron" commit -qm fixture
+SUBMODULE_COMMIT=$(git -C "$TMP/java-tron" rev-parse HEAD)
+SUBMODULE_BLOB=$(git -C "$TMP/java-tron" rev-parse HEAD:protocol/src/main/protos/core/Tron.proto)
+git -C "$TMP" init -q
+git -C "$TMP" add rust-tron/Cargo.toml rust-tron/crates/a/Cargo.toml rust-tron/crates/a/build.rs rust-tron/crates/a/src/lib.rs scripts/run.sh
+git -C "$TMP" update-index --add --cacheinfo 160000,"$SUBMODULE_COMMIT",java-tron
+
+A=$(PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -I -E "$ROOT/tools/migration/package-input-inventory/scanner.py" --root "$TMP" --json)
+B=$(PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -I -E "$ROOT/tools/migration/package-input-inventory/scanner.py" --root "$TMP" --json)
+[ "$A" = "$B" ]
+printf '%s' "$A" | SUBMODULE_COMMIT="$SUBMODULE_COMMIT" SUBMODULE_BLOB="$SUBMODULE_BLOB" PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -I -E -c 'import json,os,sys; d=json.load(sys.stdin); assert len(d["inputs"]) == 6; by_path={x["path"]:x for x in d["inputs"]}; p=by_path["java-tron/protocol/src/main/protos/core/Tron.proto"]; assert p["source"] == "submodule:" + os.environ["SUBMODULE_COMMIT"] + ":protocol/src/main/protos/core/Tron.proto"; assert p["gitlink"] == os.environ["SUBMODULE_COMMIT"]; assert p["blob"] == os.environ["SUBMODULE_BLOB"]; by_name={x["name"]:x for x in d["ambient_dependencies"]}; p=by_name["protoc"]; assert p["resolution"] in {"resolved","unresolved"}; assert bool(p["path"]) == (p["resolution"] == "resolved"); assert by_name["sh"]["resolution"] == "resolved"'
+
+printf '// drift\n' >>"$TMP/java-tron/protocol/src/main/protos/core/Tron.proto"
+if PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -I -E "$ROOT/tools/migration/package-input-inventory/scanner.py" --root "$TMP" --json >"$TMP/submodule.stdout" 2>"$TMP/submodule.stderr"; then
+    printf '%s\n' 'package-input-inventory self-test: dirty submodule input was accepted' >&2
+    exit 1
+fi
+git -C "$TMP/java-tron" checkout -q -- protocol/src/main/protos/core/Tron.proto
+PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -I -E - "$TMP/submodule.stdout" "$TMP/submodule.stderr" <<'PY'
+import pathlib
+import sys
+
+stdout = pathlib.Path(sys.argv[1]).read_bytes()
+stderr = pathlib.Path(sys.argv[2]).read_text(encoding='utf-8')
+assert stdout == b''
+assert stderr == 'package-input-inventory: error: submodule worktree drift: java-tron/protocol/src/main/protos/core/Tron.proto\n'
+PY
+
+printf '# untracked package input\n' >"$TMP/rust-tron/Cargo.lock"
+if PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -I -E "$ROOT/tools/migration/package-input-inventory/scanner.py" --root "$TMP" --json >"$TMP/negative.stdout" 2>"$TMP/negative.stderr"; then
+    printf '%s\n' 'package-input-inventory self-test: untracked input was accepted' >&2
+    exit 1
+fi
+PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -I -E - "$TMP/negative.stdout" "$TMP/negative.stderr" <<'PY'
+import pathlib
+import sys
+
+stdout = pathlib.Path(sys.argv[1]).read_bytes()
+stderr = pathlib.Path(sys.argv[2]).read_text(encoding='utf-8')
+assert stdout == b''
+assert stderr == 'package-input-inventory: error: untracked package input: rust-tron/Cargo.lock\n'
+PY
+
+printf '%s\n' 'package-input-inventory self-test: passed'
