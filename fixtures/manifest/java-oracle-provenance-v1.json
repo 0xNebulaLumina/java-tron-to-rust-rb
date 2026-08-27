@@ -1,0 +1,66 @@
+{
+  "determinism": {
+    "clock": {
+      "rfc3339": "2020-01-01T00:00:00Z",
+      "unix_millis": 1577836800000
+    },
+    "config": {
+      "path": "fixtures/manifest/java-oracle-config-v1.json",
+      "sha256": "e851d2fe0e053f0dc3750c39776b8f573c4b7cacfd7094526f2d98253e9a30bc"
+    },
+    "private_material_exposed": false,
+    "process": {
+      "encoding": "UTF-8",
+      "locale": "ROOT",
+      "timezone": "UTC"
+    },
+    "public_derivations": [
+      {
+        "label": "fixture-account",
+        "public_key_compressed": "0236703f7bcf026bd6cf632dcf935a42e0ceb7df48d6ac6ca163c107f5f3966711",
+        "public_key_sha256": "d3659f6364e7c4410bd83f7f6f76a9ebd7e44ff9efa824efc6ffd8ddf5766d04",
+        "public_key_uncompressed": "0436703f7bcf026bd6cf632dcf935a42e0ceb7df48d6ac6ca163c107f5f3966711f7aff2be95a62b8ced543e321817ad39558ad2f553bcc48e246ebab36323c888"
+      },
+      {
+        "label": "fixture-node",
+        "public_key_compressed": "021154c86f57b02a49390c34eb2df06e3c8fb4c024798a3bf7ca21be060227757d",
+        "public_key_sha256": "b253f8dc58787a62bd7bc5165a51d35e7ae98520cf7b41dcbd496b19870c0c97",
+        "public_key_uncompressed": "041154c86f57b02a49390c34eb2df06e3c8fb4c024798a3bf7ca21be060227757d48d01614b62827f11139fca11c28b2f55ed76ca4fcfc2ee032da2098767675bc"
+      },
+      {
+        "label": "fixture-witness",
+        "public_key_compressed": "028f8a1d60fdf1a7068aa44df8a45eddf5577791494d3e36d4e032c4e502021981",
+        "public_key_sha256": "2b6e3efc892b4938f236f892f8068fbc7b95f43588c24cbb3374fe6afc0b2d30",
+        "public_key_uncompressed": "048f8a1d60fdf1a7068aa44df8a45eddf5577791494d3e36d4e032c4e5020219811a9f3917807f3c8e51ae716ea45b82453bee97ac4ce566249346e6b70b950f12"
+      }
+    ],
+    "seed_sha256": "d5d483e3589341fb885d1f3311fe30a27d517bf3f8734305f00729a4ce3732de"
+  },
+  "java_oracle": {
+    "baseline_evidence_claimed": false,
+    "gitlink_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+    "harness": "tools/oracle/JavaOracleHarness.java",
+    "harness_sha256": "62bd949eba07e5ca8d41fb0802f775001bbfca3880679d45c0a9be310dd630b2",
+    "implementation_scope": "bootstrap-only; no unbuilt java-tron API claims"
+  },
+  "proto_sources": {
+    "file_count": 25,
+    "framing": "u64be(path length)+UTF-8 canonical relative path+u64be(content length)+bytes",
+    "path": "java-tron/protocol/src/main/protos",
+    "sha256": "786beaa5482b078f01fbf65d3a9b1738f8160ab2e113f02ef06ce248f6f568bf",
+    "tracked_only": true
+  },
+  "runtime": {
+    "java_major": 17
+  },
+  "schema": "java-oracle-provenance/v4",
+  "toolchain": {
+    "gradle": "7.6.4",
+    "gradle_distribution_sha256": "bed1da33cca0f557ab13691c77f38bb67388119e4794d113e051039b80af9bb1",
+    "grpc": "1.60.0",
+    "java_major": 17,
+    "protobuf": "3.25.5",
+    "source_compatibility": "1.8",
+    "wrapper_jar_sha256": "3dc39ad650d40f6c029bd8ff605c6d95865d657dbfdeacdb079db0ddfffedf9f"
+  }
+}

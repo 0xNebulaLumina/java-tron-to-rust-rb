@@ -1,0 +1,68 @@
+{
+  "schema": "migration-bootstrap-evidence/v1",
+  "item_id": "ORCL-001",
+  "bootstrap_scope": [
+    "ORCL-001",
+    "ORCL-002",
+    "ORCL-004"
+  ],
+  "validator": {
+    "command": "./tools/oracle/run-java --self-check",
+    "implementation": "tools/oracle/oracle_manifest.py",
+    "exit_status": 0
+  },
+  "cardinality": {
+    "expected": 2,
+    "executed": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "inputs": [
+    {
+      "path": "fixtures/manifest/java-oracle-config-v1.json",
+      "git_mode": "100644",
+      "git_blob": "0affe01825de0e4eb5e44101c110ab7664022d3d",
+      "sha256": "e851d2fe0e053f0dc3750c39776b8f573c4b7cacfd7094526f2d98253e9a30bc"
+    },
+    {
+      "path": "fixtures/manifest/java-oracle-provenance-v1.json",
+      "git_mode": "100644",
+      "git_blob": "360d67b490032210e06fe8157f247c48427d398f",
+      "sha256": "35d697e8a03f3f17cafbca71e64773d46bc6ae2a3af9a1e2584cfb6c56d32a0e"
+    },
+    {
+      "path": "tools/oracle/JavaOracleHarness.java",
+      "git_mode": "100644",
+      "git_blob": "979d03e991535c3cc8189c86ba42ffac0f48aee6",
+      "sha256": "62bd949eba07e5ca8d41fb0802f775001bbfca3880679d45c0a9be310dd630b2"
+    },
+    {
+      "path": "tools/oracle/oracle_manifest.py",
+      "git_mode": "100755",
+      "git_blob": "1b0fcd6f3047024a144ddd726b81ac677ef8f3d0",
+      "sha256": "89c408fd67ef20b9a3d8d9e3b2175e0d388406daea43534191f05427d3becde6"
+    },
+    {
+      "path": "tools/oracle/run-java",
+      "git_mode": "100755",
+      "git_blob": "956cc8e3ca33b16f8a5a3c667f9c361c6f0583f1",
+      "sha256": "b808e8e53784449da237b86c216ff5329032c2ae87fa121e9a5791d4a33c1a86"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "fixtures/manifest/java-oracle-provenance-v1.json",
+      "sha256": "35d697e8a03f3f17cafbca71e64773d46bc6ae2a3af9a1e2584cfb6c56d32a0e"
+    }
+  ],
+  "result": "passed",
+  "source": {
+    "java_gitlink_commit": "72e31d9156408ed452a82ce602d816b8df6afc60"
+  },
+  "manifest_digest": {
+    "algorithm": "sha256",
+    "canonicalization": "RFC8785-compatible UTF-8 JSON: sorted keys, no insignificant whitespace; omit manifest_digest",
+    "value": "315e3cf16736e6ac360db1a61e21a0cc6c9c5886b79e98690a15f5d8b6e181e5"
+  }
+}

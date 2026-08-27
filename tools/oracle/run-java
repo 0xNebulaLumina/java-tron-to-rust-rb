@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+
+# Do not consult caller-controlled PATH for the trust-critical controller.
+if [ -x /usr/bin/python3 ]; then
+  python=/usr/bin/python3
+elif [ -x /bin/python3 ]; then
+  python=/bin/python3
+else
+  printf '%s\n' 'run-java: error: required executable unavailable: python3' >&2
+  exit 1
+fi
+PATH=/usr/bin:/bin
+LANG=C
+LC_ALL=C
+PYTHONDONTWRITEBYTECODE=1
+export PATH LANG LC_ALL PYTHONDONTWRITEBYTECODE
+unset PYTHONPATH PYTHONHOME PYTHONSTARTUP PYTHONUSERBASE PYTHONINSPECT PYTHONWARNINGS PYTHONBREAKPOINT PYTHONPYCACHEPREFIX PYTHONPLATLIBDIR
+
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+repo_root=$(CDPATH= cd -- "$script_dir/../.." && pwd)
+exec "$python" -I -E "$script_dir/oracle_manifest.py" --repo-root "$repo_root" "$@"
