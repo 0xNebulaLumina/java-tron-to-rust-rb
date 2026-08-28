@@ -15,6 +15,8 @@ const GOOGLE_COMMON_PROTOS_VERSION: &str = "2.15.0";
 const GOOGLE_COMMON_PROTOS_ARTIFACT_SHA256: &str = "f106164776b2a6ccd0426adb7d136ee26771d479940578708cb241c5f8521490";
 const ANNOTATIONS_SHA256: &str = "d3d3b4bbe80c0481c35507376f5653fcfdfcbdc7f168aab097f25ae643b7ebe8";
 const HTTP_SHA256: &str = "2ffe191f209a9a68e30f0493c66d5ce15be8deac276d55bcd4127f8cc7f453e2";
+const GOOGLE_COMMON_PROTOS_LICENSE_SHA256: &str = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4";
+const PROTOC_LICENSE_SHA256: &str = "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d";
 
 #[derive(Debug, Clone)]
 pub struct LockedProto {
@@ -75,6 +77,24 @@ pub fn verify_toolchain(toolchain: &Path) -> Result<PathBuf, Box<dyn Error>> {
         )
         .into());
     }
+    let expected_files = [
+        "LICENSE",
+        "include/google/protobuf/any.proto",
+        "include/google/protobuf/api.proto",
+        "include/google/protobuf/compiler/plugin.proto",
+        "include/google/protobuf/descriptor.proto",
+        "include/google/protobuf/duration.proto",
+        "include/google/protobuf/empty.proto",
+        "include/google/protobuf/field_mask.proto",
+        "include/google/protobuf/source_context.proto",
+        "include/google/protobuf/struct.proto",
+        "include/google/protobuf/timestamp.proto",
+        "include/google/protobuf/type.proto",
+        "include/google/protobuf/wrappers.proto",
+        "protoc",
+    ];
+    verify_file_set(toolchain, &expected_files, "repository protoc toolchain")?;
+    verify_file_hash(toolchain, "LICENSE", PROTOC_LICENSE_SHA256, "repository protoc toolchain")?;
     let protoc = toolchain.join("protoc");
     let bytes = fs::read(&protoc)?;
     if sha256_hex(&bytes) != PROTOC_SHA256 {
@@ -96,22 +116,38 @@ pub fn verify_toolchain(toolchain: &Path) -> Result<PathBuf, Box<dyn Error>> {
 }
 
 pub fn verify_google_common_protos(root: &Path) -> Result<(), Box<dyn Error>> {
-    let expected = [
+    const COMPILED_PROTOS: [(&str, &str); 2] = [
         ("google/api/annotations.proto", ANNOTATIONS_SHA256),
         ("google/api/http.proto", HTTP_SHA256),
     ];
+    const PROVENANCE_FILES: [(&str, &str); 1] = [("LICENSE", GOOGLE_COMMON_PROTOS_LICENSE_SHA256)];
+    let expected_files: Vec<_> = COMPILED_PROTOS
+        .iter()
+        .chain(PROVENANCE_FILES.iter())
+        .map(|(path, _)| *path)
+        .collect();
+    verify_file_set(root, &expected_files, "Google Common Protos 2.15.0")?;
+    for (relative, hash) in COMPILED_PROTOS.into_iter().chain(PROVENANCE_FILES) {
+        verify_file_hash(root, relative, hash, "Google Common Protos 2.15.0")?;
+    }
+    Ok(())
+}
+
+fn verify_file_set(root: &Path, expected: &[&str], label: &str) -> Result<(), Box<dyn Error>> {
     let mut actual = Vec::new();
     collect_files(root, root, &mut actual)?;
     let actual: BTreeSet<_> = actual.into_iter().collect();
-    let wanted: BTreeSet<_> = expected.iter().map(|(path, _)| (*path).to_owned()).collect();
+    let wanted: BTreeSet<_> = expected.iter().map(|path| (*path).to_owned()).collect();
     if actual != wanted {
-        return Err(format!("Google Common Protos file set drift: expected {wanted:?}, got {actual:?}").into());
+        return Err(format!("{label} file set drift: expected {wanted:?}, got {actual:?}").into());
     }
-    for (relative, hash) in expected {
-        let bytes = fs::read(root.join(relative))?;
-        if sha256_hex(&bytes) != hash {
-            return Err(format!("Google Common Protos 2.15.0 hash drift for {relative}").into());
-        }
+    Ok(())
+}
+
+fn verify_file_hash(root: &Path, relative: &str, expected: &str, label: &str) -> Result<(), Box<dyn Error>> {
+    let bytes = fs::read(root.join(relative))?;
+    if sha256_hex(&bytes) != expected {
+        return Err(format!("{label} hash drift for {relative}").into());
     }
     Ok(())
 }
@@ -246,10 +282,19 @@ pub fn read_lock(path: &Path) -> Result<Vec<LockedProto>, Box<dyn Error>> {
     require_header(&headers, "google_common_protos_artifact_sha256", GOOGLE_COMMON_PROTOS_ARTIFACT_SHA256)?;
     require_header(&headers, "google_annotations_sha256", ANNOTATIONS_SHA256)?;
     require_header(&headers, "google_http_sha256", HTTP_SHA256)?;
+    require_header(&headers, "google_common_protos_proto_files", "google/api/annotations.proto,google/api/http.proto")?;
+    require_header(&headers, "google_common_protos_provenance_files", "LICENSE")?;
+    require_header(&headers, "google_common_protos_license_path", "vendor/google-common-protos-2.15.0/LICENSE")?;
+    require_header(&headers, "google_common_protos_license_sha256", GOOGLE_COMMON_PROTOS_LICENSE_SHA256)?;
     require_header(&headers, "protoc_distribution", "protobuf-v25.5-linux-x86_64")?;
     require_header(&headers, "protoc_archive_sha256", PROTOC_ARCHIVE_SHA256)?;
     require_header(&headers, "protoc_binary_sha256", PROTOC_SHA256)?;
     require_header(&headers, "protoc_include_sha256", PROTOC_INCLUDE_SHA256)?;
+    require_header(&headers, "protoc_executable", "toolchain/protoc")?;
+    require_header(&headers, "protoc_compile_include_root", "toolchain/include")?;
+    require_header(&headers, "protoc_provenance_files", "toolchain/LICENSE")?;
+    require_header(&headers, "protoc_license_path", "toolchain/LICENSE")?;
+    require_header(&headers, "protoc_license_sha256", PROTOC_LICENSE_SHA256)?;
     require_header(&headers, "any_type_url_prefix", "type.googleapis.com")?;
     require_header(&headers, "prost_build", "0.12")?;
     require_header(&headers, "protoc_version", PROTOC_VERSION)?;

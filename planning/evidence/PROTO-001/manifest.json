@@ -1,0 +1,233 @@
+{
+  "acceptance_mapping": [
+    {
+      "case_ids": [
+        "PROTO-001-CASE-01"
+      ],
+      "clause_id": "PROTO-001-01"
+    }
+  ],
+  "bindings": [
+    {
+      "git_blob": "4aa27da8d8cb66a5e61b0f6e2b19fae157f2d898",
+      "git_mode": "100644",
+      "path": ".gitmodules",
+      "role": "input",
+      "sha256": "e3c857c47b96eba5deb6128b911b355fec15125540fde72a82e12b4143950f6b"
+    },
+    {
+      "git_blob": "461d299cc28441ab867770c787dad9b5144ead7c",
+      "git_mode": "100644",
+      "path": "planning/evidence/PROTO-001/source-inventory.json",
+      "role": "input",
+      "sha256": "36ca22d7893919c07d18bc313c1f8401ffafa68f42fb2866e5315e568b932f26"
+    },
+    {
+      "git_blob": "a9d014ea10d88314f61cd3640c4b4536c2550129",
+      "git_mode": "100644",
+      "path": "planning/evidence/PROTO-001/verification.json",
+      "role": "input",
+      "sha256": "3e9e1fd3476ba65bed4d49fb58adcebe44396378d6793c00871c41ac2a57d1e8"
+    },
+    {
+      "git_blob": "ebe07df8bd0407d0c0201086760cd5491e755c7b",
+      "git_mode": "100755",
+      "path": "planning/evidence/PROTO-001/verify-proto-001",
+      "role": "implementation",
+      "sha256": "c61aabf5a81c612dba4afc8c8583ee7a45cc61699329ff77863ddadeb4ade056"
+    },
+    {
+      "git_blob": "d775935d2d5384fe4864d30f23508b52e947395d",
+      "git_mode": "100644",
+      "path": "rust-tron/Cargo.lock",
+      "role": "input",
+      "sha256": "b269e107fd01722f3fb9f60933636fbac6edd0f0104424ef67204dcfb7253ea4"
+    },
+    {
+      "git_blob": "f883debda7f59457bc6130fa809b90a14a1b3ead",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/Cargo.toml",
+      "role": "input",
+      "sha256": "213f719ad0a122d795dafda3ca5abd987bcce0cb70d3adfbfe8d11e438b5bc10"
+    },
+    {
+      "git_blob": "2eb069926d9863b6af9da0a524b8d39a6290977e",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/build.rs",
+      "role": "input",
+      "sha256": "e09932c217a52653a628eb46e78625691f4a68d38fa6fbbc908a4820455800eb"
+    },
+    {
+      "git_blob": "e77bf79d2fb3d6eb5510bd8cf79c44725b150e1f",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/proto-source.lock",
+      "role": "input",
+      "sha256": "9747cbc99287b8306abd4f97ec418aabc3b39c846f61fa0ecaa106474460c65a"
+    },
+    {
+      "git_blob": "df1d026fca297772c5a42d85565e8b8abccc107d",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/tests/proto_source_fingerprint.rs",
+      "role": "input",
+      "sha256": "2b16508aeb247b33eac51efaedf0f67646e6986eb5be8235b5630cb74ef66c21"
+    },
+    {
+      "git_blob": "19b305b00060a774a9180fb916c14b49edb2008f",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/LICENSE",
+      "role": "input",
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+    },
+    {
+      "git_blob": "eff44e5099da27f7fb1ef14bb34902ccf4250b89",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/any.proto",
+      "role": "input",
+      "sha256": "bcf5de6ce463b1a38ff76b77955aa7e580b4ec12af34a927b1d45c9efb0faf66"
+    },
+    {
+      "git_blob": "4222351670184e83c1ff5cbf72377c6acba224b8",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/api.proto",
+      "role": "input",
+      "sha256": "e1745f7d6e9953f624b027b37da29ffc6521c45bce9aa96f39666748879fc915"
+    },
+    {
+      "git_blob": "829cf412992b700531a139e68da04a0ac2323aac",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/compiler/plugin.proto",
+      "role": "input",
+      "sha256": "bc7aefe342e67eb3e09ce0807a5bc09130c3bb098f79b88f7540eea8aefeb7d9"
+    },
+    {
+      "git_blob": "474864353a9c18e78d035fd80dbf62a76688bd81",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/descriptor.proto",
+      "role": "input",
+      "sha256": "a39cb2a57423cf1e83a00dc7bcca4b1b74bcbebc28e95586977dbc2af636fabc"
+    },
+    {
+      "git_blob": "41f40c22247de377be99e30784229f3f128508a2",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/duration.proto",
+      "role": "input",
+      "sha256": "a3f7301ff2956ec2e30c2241ece07197e4a86c752348d5607224819d4921c9fe"
+    },
+    {
+      "git_blob": "b87c89dcfce9e244ff5ef6a4bd394de12e8c8092",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/empty.proto",
+      "role": "input",
+      "sha256": "ecef3d54cc9e079673b9816c67bac770f7f3bf6dada2d4596ba69d71daa971e6"
+    },
+    {
+      "git_blob": "b28334b94392b8af397a05ed702690fa6c9ab1ca",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/field_mask.proto",
+      "role": "input",
+      "sha256": "17b0f342cc3a262e317d56884f3f575afbfac512ad0579349cc7450e41f26891"
+    },
+    {
+      "git_blob": "135f50fea51c72f977f48d06a7584aba0f61e260",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/source_context.proto",
+      "role": "input",
+      "sha256": "37d3401de89af1d1496fc949924a5f2011bd2fadfbeb0da1caa277159a96776d"
+    },
+    {
+      "git_blob": "1bf0c1ad9586578e8332d061f7648dcb041ec063",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/struct.proto",
+      "role": "input",
+      "sha256": "1bf07ba8b9a24e3a0390dddac3ad0db41c63287d252788b02398220b9abc900f"
+    },
+    {
+      "git_blob": "fd0bc07dc3c95e6168ab6d367d9eca139ac1e539",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/timestamp.proto",
+      "role": "input",
+      "sha256": "14052c6042c1dd2d0b50245f2812eaab6eaf82db0b6e8ce483eae527f73b6ee8"
+    },
+    {
+      "git_blob": "48cb11e75518a53be14146018214110986fade67",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/type.proto",
+      "role": "input",
+      "sha256": "e230e0e4aeb87c95e9f1c6acbfc0c713db3f88094f149b154717a51d020f750b"
+    },
+    {
+      "git_blob": "1959fa55a4e7f284a9d6a78a447c5d89d137e87c",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/wrappers.proto",
+      "role": "input",
+      "sha256": "a26c1d6ec73a592ac31796289a61ceffe2db2453ff427dfdd7697aac50844280"
+    },
+    {
+      "git_blob": "cd266f3bd33902f5fe66b918c42a0ed8faf1db65",
+      "git_mode": "100755",
+      "path": "rust-tron/crates/proto/toolchain/protoc",
+      "role": "input",
+      "sha256": "d69b0a9ac8264bb3d464ae22742430943aa0a6cdf3734180af5a607c0bf8adaa"
+    },
+    {
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/vendor/google-common-protos-2.15.0/LICENSE",
+      "role": "input",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "git_blob": "efdab3db6ca845d96b12f398e22ba22579692028",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/vendor/google-common-protos-2.15.0/google/api/annotations.proto",
+      "role": "input",
+      "sha256": "d3d3b4bbe80c0481c35507376f5653fcfdfcbdc7f168aab097f25ae643b7ebe8"
+    },
+    {
+      "git_blob": "31d867a27d5a73ca2e553605c0b03e0eab17015c",
+      "git_mode": "100644",
+      "path": "rust-tron/crates/proto/vendor/google-common-protos-2.15.0/google/api/http.proto",
+      "role": "input",
+      "sha256": "2ffe191f209a9a68e30f0493c66d5ce15be8deac276d55bcd4127f8cc7f453e2"
+    }
+  ],
+  "cardinality": {
+    "acceptance_clauses": 1,
+    "executed": 1,
+    "expected": 1,
+    "failed": 0,
+    "oracle_cases": 1,
+    "passed": 1,
+    "skipped": 0
+  },
+  "command": {
+    "argv": [
+      "./planning/evidence/PROTO-001/verify-proto-001"
+    ],
+    "environment": {
+      "HOME": ".migration-home",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": ".migration-tmp"
+    },
+    "exit_status": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "762fe2790da0348fc2a65d742a73f37a55354f86b300611a9315049178aa8415"
+  },
+  "decisions": [],
+  "item_id": "PROTO-001",
+  "manifest_digest": {
+    "algorithm": "sha256",
+    "canonicalization": "UTF-8 JSON, sorted keys, separators comma/colon, manifest_digest omitted",
+    "value": "fa3eb017ae7431c2d3eaad148fb60a2f2c4b91de6499cb7bdb00a9dd667b947b"
+  },
+  "package": {
+    "ambient_dependencies": [],
+    "classification": "non-packaged",
+    "inventory_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result": "passed",
+  "schema": "migration-evidence/v1"
+}

@@ -1,0 +1,89 @@
+#!/usr/bin/python3
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+ZERO = hashlib.sha256(b"").hexdigest()
+CARDINALITY = {
+    "expected": 1,
+    "executed": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "acceptance_clauses": 1,
+    "oracle_cases": 1,
+}
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def load(relative: str) -> dict:
+    return json.loads((ROOT / relative).read_text(encoding="utf-8"))
+
+
+def fail(message: str) -> None:
+    raise ValueError(message)
+
+
+def main() -> int:
+    inventory = load("planning/evidence/PROTO-001/source-inventory.json")
+    verification = load("planning/evidence/PROTO-001/verification.json")
+    if inventory.get("schema") != "proto-source-inventory/v1" or inventory.get("item_id") != "PROTO-001":
+        fail("source inventory identity mismatch")
+    if verification.get("schema") != "proto-verification-observations/v1" or verification.get("item_id") != "PROTO-001":
+        fail("verification identity mismatch")
+    if inventory.get("java_gitlink") != "72e31d9156408ed452a82ce602d816b8df6afc60":
+        fail("java gitlink mismatch")
+    if inventory.get("protoc", {}).get("version") != "libprotoc 25.5":
+        fail("protoc version mismatch")
+    if inventory.get("google_common_protos", {}).get("version") != "2.15.0":
+        fail("Google Common Protos version mismatch")
+    protos = inventory.get("java_protos", [])
+    if len(protos) != 25 or len({entry["path"] for entry in protos}) != 25:
+        fail("Java proto inventory must bind exactly 25 unique files")
+    required = {"path", "mode", "git_blob", "size", "sha256", "package", "imports", "options"}
+    if any(set(entry) != required for entry in protos):
+        fail("Java proto entry shape mismatch")
+    files = inventory.get("repository_files", [])
+    if len(files) != len({entry["path"] for entry in files}):
+        fail("duplicate repository file binding")
+    for entry in files:
+        path = ROOT / entry["path"]
+        data = path.read_bytes()
+        if sha(data) != entry["sha256"] or len(data) != entry["size"]:
+            fail(f"repository file drift: {entry['path']}")
+    lock = (ROOT / "rust-tron/crates/proto/proto-source.lock").read_text(encoding="utf-8")
+    if "entry_count\t25\n" not in lock or "protoc_version\tlibprotoc 25.5\n" not in lock:
+        fail("proto lock invariant mismatch")
+    if "google_common_protos_version\t2.15.0\n" not in lock:
+        fail("Google Common Protos lock invariant mismatch")
+    build = (ROOT / "rust-tron/crates/proto/build.rs").read_text(encoding="utf-8")
+    for invariant in inventory.get("build_invariants", []):
+        if invariant["needle"] not in build:
+            fail(f"build invariant missing: {invariant['name']}")
+    observations = verification.get("observations", [])
+    if [entry.get("kind") for entry in observations] != ["cargo-check", "fingerprint-test"]:
+        fail("verification observation set mismatch")
+    if any(entry.get("observer") != "orchestrator" or entry.get("exit_status") != 0 for entry in observations):
+        fail("verification observations are not successful orchestrator observations")
+    test = observations[1]
+    if test.get("suites_passed") != 1 or test.get("suites_failed") != 0:
+        fail("fingerprint suite observation mismatch")
+    if verification.get("acceptance", {}).get("command") != ["./planning/evidence/PROTO-001/verify-proto-001"]:
+        fail("acceptance command mismatch")
+    print(json.dumps({"result": "passed", "cardinality": CARDINALITY}, sort_keys=True, separators=(",", ":")))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
+        print(f"verify-proto-001: error: {error}", file=sys.stderr)
+        raise SystemExit(1)

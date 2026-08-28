@@ -1,0 +1,38 @@
+{
+  "acceptance": {
+    "command": [
+      "./planning/evidence/PROTO-001/verify-proto-001"
+    ],
+    "property": "repository-bound deterministic validation of the immutable source inventory, toolchain/vendor/license/build/lock/test bindings, pinned gitlink, metadata and descriptor invariants, and honestly scoped observations"
+  },
+  "item_id": "PROTO-001",
+  "observation_scope": "orchestrator-reported execution against the staged/working PROTO-001 implementation; observations are historical evidence and are not replayed by the acceptance verifier",
+  "observations": [
+    {
+      "command": [
+        "cargo",
+        "check",
+        "-p",
+        "tron-proto"
+      ],
+      "exit_status": 0,
+      "kind": "cargo-check",
+      "observer": "orchestrator"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "tron-proto",
+        "proto_source_fingerprint"
+      ],
+      "exit_status": 0,
+      "kind": "fingerprint-test",
+      "observer": "orchestrator",
+      "suites_failed": 0,
+      "suites_passed": 1
+    }
+  ],
+  "schema": "proto-verification-observations/v1"
+}

@@ -1,0 +1,598 @@
+{
+  "build_invariants": [
+    {
+      "name": "descriptor-set-output",
+      "needle": ".file_descriptor_set_path(descriptor)"
+    },
+    {
+      "name": "proto3-optional",
+      "needle": ".protoc_arg(\"--experimental_allow_proto3_optional\")"
+    },
+    {
+      "name": "well-known-any-external",
+      "needle": ".extern_path(\".google.protobuf.Any\", \"::prost_types::Any\")"
+    },
+    {
+      "name": "pinned-include-order",
+      "needle": "let includes = [proto_root, google_root, toolchain.join(\"include\")]"
+    },
+    {
+      "name": "locked-import-package-option-verification",
+      "needle": "let (package, imports, options) = proto_metadata(text);"
+    }
+  ],
+  "google_common_protos": {
+    "compiled_files": [
+      "google/api/annotations.proto",
+      "google/api/http.proto"
+    ],
+    "license": "Apache-2.0",
+    "license_path": "rust-tron/crates/proto/vendor/google-common-protos-2.15.0/LICENSE",
+    "source": "com.google.api.grpc:proto-google-common-protos:2.15.0",
+    "version": "2.15.0"
+  },
+  "item_id": "PROTO-001",
+  "java_gitlink": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "java_proto_root": "java-tron/protocol/src/main/protos",
+  "java_protos": [
+    {
+      "git_blob": "2505fa48d6f120c82ca6ca7e040a631c41eda24e",
+      "imports": [
+        "core/Tron.proto",
+        "core/contract/account_contract.proto",
+        "core/contract/asset_issue_contract.proto",
+        "core/contract/balance_contract.proto",
+        "core/contract/exchange_contract.proto",
+        "core/contract/market_contract.proto",
+        "core/contract/proposal_contract.proto",
+        "core/contract/shield_contract.proto",
+        "core/contract/smart_contract.proto",
+        "core/contract/storage_contract.proto",
+        "core/contract/witness_contract.proto",
+        "google/api/annotations.proto"
+      ],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.api\"",
+        "java_outer_classname = \"GrpcAPI\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/api\"",
+        "(google.api.http) = { post: \"/wallet/getaccount\" body: \"*\" additional_bindings { get: \"/wallet/getaccount\" } }",
+        "(google.api.http) = { post: \"/wallet/getaccountbyid\" body: \"*\" additional_bindings { get: \"/wallet/getaccountbyid\" } }",
+        "(google.api.http) = { post: \"/wallet/getaccountbalance\" body: \"*\" additional_bindings { get: \"/wallet/getaccountbalance\" } }",
+        "(google.api.http) = { post: \"/wallet/getblockbalancetrace\" body: \"*\" additional_bindings { get: \"/wallet/getblockbalancetrace\" } }",
+        "(google.api.http) = { post: \"/wallet/createtransaction\" body: \"*\" additional_bindings { get: \"/wallet/createtransaction\" } }",
+        "(google.api.http) = { post: \"/wallet/broadcasttransaction\" body: \"*\" additional_bindings { get: \"/wallet/broadcasttransaction\" } }",
+        "(google.api.http) = { post: \"/wallet/updateaccount\" body: \"*\" additional_bindings { get: \"/wallet/updateaccount\" } }",
+        "(google.api.http) = { post: \"/wallet/setaccountid\" body: \"*\" additional_bindings { get: \"/wallet/setaccountid\" } }",
+        "(google.api.http) = { post: \"/wallet/votewitnessaccount\" body: \"*\" additional_bindings { get: \"/wallet/votewitnessaccount\" } }",
+        "(google.api.http) = { post: \"/wallet/createassetissue\" body: \"*\" additional_bindings { get: \"/wallet/createassetissue\" } }",
+        "(google.api.http) = { post: \"/wallet/updatewitness\" body: \"*\" additional_bindings { get: \"/wallet/updatewitness\" } }",
+        "(google.api.http) = { post: \"/wallet/createaccount\" body: \"*\" additional_bindings { get: \"/wallet/createaccount\" } }",
+        "(google.api.http) = { post: \"/wallet/createwitness\" body: \"*\" additional_bindings { get: \"/wallet/createwitness\" } }",
+        "(google.api.http) = { post: \"/wallet/transferasset\" body: \"*\" additional_bindings { get: \"/wallet/transferasset\" } }",
+        "(google.api.http) = { post: \"/wallet/participateassetissue\" body: \"*\" additional_bindings { get: \"/wallet/participateassetissue\" } }",
+        "(google.api.http) = { post: \"/wallet/freezebalance\" body: \"*\" additional_bindings { get: \"/wallet/freezebalance\" } }",
+        "(google.api.http) = { post: \"/wallet/unfreezebalance\" body: \"*\" additional_bindings { get: \"/wallet/unfreezebalance\" } }",
+        "(google.api.http) = { post: \"/wallet/unfreezeasset\" body: \"*\" additional_bindings { get: \"/wallet/unfreezeasset\" } }",
+        "(google.api.http) = { post: \"/wallet/withdrawbalance\" body: \"*\" additional_bindings { get: \"/wallet/withdrawbalance\" } }",
+        "(google.api.http) = { post: \"/wallet/updateasset\" body: \"*\" additional_bindings { get: \"/wallet/updateasset\" } }",
+        "(google.api.http) = { post: \"/wallet/listnodes\" body: \"*\" additional_bindings { get: \"/wallet/listnodes\" } }",
+        "(google.api.http) = { post: \"/wallet/getassetissuebyaccount\" body: \"*\" additional_bindings { get: \"/wallet/getassetissuebyaccount\" } }",
+        "(google.api.http) = { post: \"/wallet/getaccountnet\" body: \"*\" additional_bindings { get: \"/wallet/getaccountnet\" } }",
+        "(google.api.http) = { post: \"/wallet/getassetissuebyname\" body: \"*\" additional_bindings { get: \"/wallet/getassetissuebyname\" } }",
+        "(google.api.http) = { post: \"/wallet/getnowblock\" body: \"*\" additional_bindings { get: \"/wallet/getnowblock\" } }",
+        "(google.api.http) = { post: \"/wallet/getblockbynum\" body: \"*\" additional_bindings { get: \"/wallet/getblockbynum\" } }",
+        "(google.api.http) = { post: \"/wallet/getblockbyid\" body: \"*\" additional_bindings { get: \"/wallet/getblockbyid\" } }",
+        "(google.api.http) = { post: \"/wallet/getblockbylimitnext\" body: \"*\" additional_bindings { get: \"/wallet/getblockbylimitnext\" } }",
+        "(google.api.http) = { post: \"/wallet/getblockbylatestnum\" body: \"*\" additional_bindings { get: \"/wallet/getblockbylatestnum\" } }",
+        "(google.api.http) = { post: \"/wallet/gettransactionbyid\" body: \"*\" additional_bindings { get: \"/wallet/gettransactionbyid\" } }",
+        "(google.api.http) = { post: \"/wallet/listwitnesses\" body: \"*\" additional_bindings { get: \"/wallet/listwitnesses\" } }",
+        "(google.api.http) = { post: \"/wallet/listproposals\" body: \"*\" additional_bindings { get: \"/wallet/listproposals\" } }",
+        "(google.api.http) = { post: \"/wallet/getpaginatedproposallist\" body: \"*\" additional_bindings { get: \"/wallet/getpaginatedproposallist\" } }",
+        "(google.api.http) = { post: \"/wallet/getproposalbyid\" body: \"*\" additional_bindings { get: \"/wallet/getproposalbyid\" } }",
+        "(google.api.http) = { post: \"/wallet/listexchanges\" body: \"*\" additional_bindings { get: \"/wallet/listexchanges\" } }",
+        "(google.api.http) = { post: \"/wallet/getpaginatedexchangelist\" body: \"*\" additional_bindings { get: \"/wallet/getpaginatedexchangelist\" } }",
+        "(google.api.http) = { post: \"/wallet/getexchangebyid\" body: \"*\" additional_bindings { get: \"/wallet/getexchangebyid\" } }",
+        "(google.api.http) = { post: \"/wallet/getchainparameters\" body: \"*\" additional_bindings { get: \"/wallet/getchainparameters\" } }",
+        "(google.api.http) = { post: \"/wallet/getassetissuelist\" body: \"*\" additional_bindings { get: \"/wallet/getassetissuelist\" } }",
+        "(google.api.http) = { post: \"/wallet/getpaginatedassetissuelist\" body: \"*\" additional_bindings { get: \"/wallet/getpaginatedassetissuelist\" } }",
+        "(google.api.http) = { post: \"/wallet/totaltransaction\" body: \"*\" additional_bindings { get: \"/wallet/totaltransaction\" } }",
+        "(google.api.http) = { post: \"/wallet/getnextmaintenancetime\" body: \"*\" additional_bindings { get: \"/wallet/getnextmaintenancetime\" } }",
+        "(google.api.http) = { post: \"/wallet/gettransactioninfobyid\" body: \"*\" additional_bindings { get: \"/wallet/gettransactioninfobyid\" } }",
+        "(google.api.http) = { post: \"/wallet/accountpermissionupdate\" body: \"*\" additional_bindings { get: \"/wallet/accountpermissionupdate\" } }",
+        "(google.api.http) = { post: \"/walletsolidity/getaccount\" body: \"*\" additional_bindings { get: \"/walletsolidity/getaccount\" } }",
+        "(google.api.http) = { post: \"/walletsolidity/getaccountbyid\" body: \"*\" additional_bindings { get: \"/walletsolidity/getaccountbyid\" } }",
+        "(google.api.http) = { post: \"/walletsolidity/listwitnesses\" body: \"*\" additional_bindings { get: \"/walletsolidity/listwitnesses\" } }",
+        "(google.api.http) = { post: \"/walletsolidity/getassetissuelist\" body: \"*\" additional_bindings { get: \"/walletsolidity/getassetissuelist\" } }",
+        "(google.api.http) = { post: \"/walletsolidity/getpaginatedassetissuelist\" body: \"*\" additional_bindings { get: \"/walletsolidity/getpaginatedassetissuelist\" } }",
+        "(google.api.http) = { post: \"/walletsolidity/getnowblock\" body: \"*\" additional_bindings { get: \"/walletsolidity/getnowblock\" } }",
+        "(google.api.http) = { post: \"/walletsolidity/getblockbynum\" body: \"*\" additional_bindings { get: \"/walletsolidity/getblockbynum\" } }",
+        "(google.api.http) = { post: \"/walletsolidity/gettransactionbyid\" body: \"*\" additional_bindings { get: \"/walletsolidity/gettransactionbyid\" } }",
+        "(google.api.http) = { post: \"/walletsolidity/gettransactioninfobyid\" body: \"*\" additional_bindings { get: \"/walletsolidity/gettransactioninfobyid\" } }",
+        "(google.api.http) = { post: \"/walletextension/gettransactionsfromthis\" body: \"*\" additional_bindings { get: \"/walletextension/gettransactionsfromthis\" } }",
+        "(google.api.http) = { post: \"/walletextension/gettransactionstothis\" body: \"*\" additional_bindings { get: \"/walletextension/gettransactionstothis\" } }",
+        "(google.api.http) = { post: \"/monitor/getstatsinfo\" body: \"*\" additional_bindings { get: \"/monitor/getstatsinfo\" } }"
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/api/api.proto",
+      "sha256": "e86247a90c44302569902a489e42f120ce868e9f9dde302dfe9bddcc68c890e4",
+      "size": 40152
+    },
+    {
+      "git_blob": "bc0764cb5291857f9a5a7eb5bed8d7f1aabce066",
+      "imports": [
+        "core/Tron.proto"
+      ],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.api\"",
+        "java_outer_classname = \"ZksnarkGrpcAPI\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/api\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/api/zksnark.proto",
+      "sha256": "f3be595eb40aff190b3c1d1b79e9ee07cb1fbbc668fca8b69cb566d0a75e819e",
+      "size": 656
+    },
+    {
+      "git_blob": "fadb819e92d51d104b5411e20f8ed577efeea218",
+      "imports": [],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos\"",
+        "java_outer_classname = \"Discover\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/Discover.proto",
+      "sha256": "0f323b8c8791aaa2c3b807bc09f554107572265d37d988bc4a47489889984aaf",
+      "size": 868
+    },
+    {
+      "git_blob": "2ffefbf9f3ebbc75383c97131ba33c10ab375822",
+      "imports": [
+        "core/Discover.proto",
+        "core/contract/common.proto",
+        "google/protobuf/any.proto"
+      ],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos\"",
+        "java_outer_classname = \"Protocol\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/Tron.proto",
+      "sha256": "f592b8a26dc4674e2aec35e55cf454639854ec7ee5de458eeaea919267c16a9c",
+      "size": 21029
+    },
+    {
+      "git_blob": "a82d2de4552fcce238909d377b5ff6acd5b78ad6",
+      "imports": [],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos\"",
+        "java_outer_classname = \"TronInventoryItems\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/TronInventoryItems.proto",
+      "sha256": "d85f2e2fd8de49216343be44bbf49722958f54ef11737ec236ba325ea02de9d4",
+      "size": 385
+    },
+    {
+      "git_blob": "d3180048f43a7e8b431230c5a754cdef43136355",
+      "imports": [
+        "core/Tron.proto"
+      ],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos.contract\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/contract/account_contract.proto",
+      "sha256": "8b185d719f250052768a341c00bb15c6ba280bbac73b99d9af5c218b960eecfe",
+      "size": 1636
+    },
+    {
+      "git_blob": "eb86b170219607fbb4f8f333533f35287af8a0c6",
+      "imports": [],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos.contract\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/contract/asset_issue_contract.proto",
+      "sha256": "4eca6bb7557887c76d1d44dff35b98e550e662994a7f58e32bf682c8fd124e72",
+      "size": 1761
+    },
+    {
+      "git_blob": "ea1c96270d678e4127ff5d2157c49dc2de364e8e",
+      "imports": [
+        "core/contract/common.proto"
+      ],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos.contract\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/contract/balance_contract.proto",
+      "sha256": "e2275249dbe115d8e90d48a4b11c54ba2027cb635e9bedbf7aadfaa328db4cc4",
+      "size": 2476
+    },
+    {
+      "git_blob": "8af929bd52d5a3cb017051e7781f6a4cddc50598",
+      "imports": [],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos.contract\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/contract/common.proto",
+      "sha256": "cc3dfa352f15761129f52a082ef49f3635b5f19fac62c114f4f5cfbb29a86d88",
+      "size": 391
+    },
+    {
+      "git_blob": "8b8878f04f53531f3757fc8bd999908e67e09671",
+      "imports": [],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos.contract\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/contract/exchange_contract.proto",
+      "sha256": "d0ce0e6e5d97cfe8ef19c1b47e32e79413feb8a5408bda0258e592947035e032",
+      "size": 929
+    },
+    {
+      "git_blob": "e127435003676d102f76732bb3e630da38d9d355",
+      "imports": [],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos.contract\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/contract/market_contract.proto",
+      "sha256": "bac327d448dff9681f52446b93ff95dad66a6f2b35aecfc8e4565cc432244cc4",
+      "size": 518
+    },
+    {
+      "git_blob": "35bb9ca7647e96e726da9c3e9f27b279513f3eca",
+      "imports": [],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos.contract\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/contract/proposal_contract.proto",
+      "sha256": "ccdbebd95b9874ba9a14f6554649723d92e7d71e337312bae90c80f57372e0c4",
+      "size": 657
+    },
+    {
+      "git_blob": "660f9ddf77d83598c5de3f683950f5cac42c4b4c",
+      "imports": [],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos.contract\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/contract/shield_contract.proto",
+      "sha256": "cdd6be885d2b2781735bb60117ecefc912ce2cc7bbc693a482452bee36ce2443",
+      "size": 2132
+    },
+    {
+      "git_blob": "c913f7f757742021fc35a4c802eee9426ffd38c5",
+      "imports": [
+        "core/Tron.proto"
+      ],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos.contract\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/contract/smart_contract.proto",
+      "sha256": "a838490e394db56e4945f1c327201aebdccd1762b5ec8f5a9cac7eb3d4e84f8b",
+      "size": 2384
+    },
+    {
+      "git_blob": "f04bf716e799a8e5ca073696443c5e30c44e2db5",
+      "imports": [],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos.contract\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/contract/storage_contract.proto",
+      "sha256": "5e27e9094e314115d1d0001ccadef3c357ac012b5b399eda9f619cd9e4e5b9ff",
+      "size": 739
+    },
+    {
+      "git_blob": "d3b8e5b779e1d60873fef5fa90d62858395ec081",
+      "imports": [],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos.contract\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/contract/vote_asset_contract.proto",
+      "sha256": "98da89b3b1f21ce71e640a964414522b190667d05cf609be6bb455fae96a35fc",
+      "size": 453
+    },
+    {
+      "git_blob": "5021fbf9a78f99d4b314d85afaa7f4d83a81d103",
+      "imports": [],
+      "mode": "100644",
+      "options": [
+        "java_package = \"org.tron.protos.contract\"",
+        "go_package = \"github.com/tronprotocol/grpc-gateway/core\""
+      ],
+      "package": "protocol",
+      "path": "java-tron/protocol/src/main/protos/core/contract/witness_contract.proto",
+      "sha256": "44171f6055460f3a86aabbcce554b1aa13d2db7e9b7d049d707408e9f7e30467",
+      "size": 673
+    },
+    {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imports": [],
+      "mode": "100644",
+      "options": [],
+      "package": "",
+      "path": "java-tron/protocol/src/main/protos/core/tron/account.proto",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imports": [],
+      "mode": "100644",
+      "options": [],
+      "package": "",
+      "path": "java-tron/protocol/src/main/protos/core/tron/block.proto",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imports": [],
+      "mode": "100644",
+      "options": [],
+      "package": "",
+      "path": "java-tron/protocol/src/main/protos/core/tron/delegated_resource.proto",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imports": [],
+      "mode": "100644",
+      "options": [],
+      "package": "",
+      "path": "java-tron/protocol/src/main/protos/core/tron/p2p.proto",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imports": [],
+      "mode": "100644",
+      "options": [],
+      "package": "",
+      "path": "java-tron/protocol/src/main/protos/core/tron/proposal.proto",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imports": [],
+      "mode": "100644",
+      "options": [],
+      "package": "",
+      "path": "java-tron/protocol/src/main/protos/core/tron/transaction.proto",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imports": [],
+      "mode": "100644",
+      "options": [],
+      "package": "",
+      "path": "java-tron/protocol/src/main/protos/core/tron/vote.proto",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "imports": [],
+      "mode": "100644",
+      "options": [],
+      "package": "",
+      "path": "java-tron/protocol/src/main/protos/core/tron/witness.proto",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  ],
+  "protoc": {
+    "binary_path": "rust-tron/crates/proto/toolchain/protoc",
+    "compile_include_root": "rust-tron/crates/proto/toolchain/include",
+    "distribution": "protobuf-v25.5-linux-x86_64",
+    "license": "BSD-3-Clause",
+    "license_path": "rust-tron/crates/proto/toolchain/LICENSE",
+    "version": "libprotoc 25.5"
+  },
+  "repository_files": [
+    {
+      "git_blob": "2eb069926d9863b6af9da0a524b8d39a6290977e",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/build.rs",
+      "sha256": "e09932c217a52653a628eb46e78625691f4a68d38fa6fbbc908a4820455800eb",
+      "size": 20697
+    },
+    {
+      "git_blob": "e77bf79d2fb3d6eb5510bd8cf79c44725b150e1f",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/proto-source.lock",
+      "sha256": "9747cbc99287b8306abd4f97ec418aabc3b39c846f61fa0ecaa106474460c65a",
+      "size": 24954
+    },
+    {
+      "git_blob": "f883debda7f59457bc6130fa809b90a14a1b3ead",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/Cargo.toml",
+      "sha256": "213f719ad0a122d795dafda3ca5abd987bcce0cb70d3adfbfe8d11e438b5bc10",
+      "size": 320
+    },
+    {
+      "git_blob": "d775935d2d5384fe4864d30f23508b52e947395d",
+      "mode": "100644",
+      "path": "rust-tron/Cargo.lock",
+      "sha256": "b269e107fd01722f3fb9f60933636fbac6edd0f0104424ef67204dcfb7253ea4",
+      "size": 41084
+    },
+    {
+      "git_blob": "df1d026fca297772c5a42d85565e8b8abccc107d",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/tests/proto_source_fingerprint.rs",
+      "sha256": "2b16508aeb247b33eac51efaedf0f67646e6986eb5be8235b5630cb74ef66c21",
+      "size": 6387
+    },
+    {
+      "git_blob": "4aa27da8d8cb66a5e61b0f6e2b19fae157f2d898",
+      "mode": "100644",
+      "path": ".gitmodules",
+      "sha256": "e3c857c47b96eba5deb6128b911b355fec15125540fde72a82e12b4143950f6b",
+      "size": 91
+    },
+    {
+      "git_blob": "19b305b00060a774a9180fb916c14b49edb2008f",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/LICENSE",
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "size": 1732
+    },
+    {
+      "git_blob": "eff44e5099da27f7fb1ef14bb34902ccf4250b89",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/any.proto",
+      "sha256": "bcf5de6ce463b1a38ff76b77955aa7e580b4ec12af34a927b1d45c9efb0faf66",
+      "size": 6154
+    },
+    {
+      "git_blob": "4222351670184e83c1ff5cbf72377c6acba224b8",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/api.proto",
+      "sha256": "e1745f7d6e9953f624b027b37da29ffc6521c45bce9aa96f39666748879fc915",
+      "size": 7728
+    },
+    {
+      "git_blob": "829cf412992b700531a139e68da04a0ac2323aac",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/compiler/plugin.proto",
+      "sha256": "bc7aefe342e67eb3e09ce0807a5bc09130c3bb098f79b88f7540eea8aefeb7d9",
+      "size": 7884
+    },
+    {
+      "git_blob": "474864353a9c18e78d035fd80dbf62a76688bd81",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/descriptor.proto",
+      "sha256": "a39cb2a57423cf1e83a00dc7bcca4b1b74bcbebc28e95586977dbc2af636fabc",
+      "size": 49985
+    },
+    {
+      "git_blob": "41f40c22247de377be99e30784229f3f128508a2",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/duration.proto",
+      "sha256": "a3f7301ff2956ec2e30c2241ece07197e4a86c752348d5607224819d4921c9fe",
+      "size": 4892
+    },
+    {
+      "git_blob": "b87c89dcfce9e244ff5ef6a4bd394de12e8c8092",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/empty.proto",
+      "sha256": "ecef3d54cc9e079673b9816c67bac770f7f3bf6dada2d4596ba69d71daa971e6",
+      "size": 2363
+    },
+    {
+      "git_blob": "b28334b94392b8af397a05ed702690fa6c9ab1ca",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/field_mask.proto",
+      "sha256": "17b0f342cc3a262e317d56884f3f575afbfac512ad0579349cc7450e41f26891",
+      "size": 8185
+    },
+    {
+      "git_blob": "135f50fea51c72f977f48d06a7584aba0f61e260",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/source_context.proto",
+      "sha256": "37d3401de89af1d1496fc949924a5f2011bd2fadfbeb0da1caa277159a96776d",
+      "size": 2341
+    },
+    {
+      "git_blob": "1bf0c1ad9586578e8332d061f7648dcb041ec063",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/struct.proto",
+      "sha256": "1bf07ba8b9a24e3a0390dddac3ad0db41c63287d252788b02398220b9abc900f",
+      "size": 3778
+    },
+    {
+      "git_blob": "fd0bc07dc3c95e6168ab6d367d9eca139ac1e539",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/timestamp.proto",
+      "sha256": "14052c6042c1dd2d0b50245f2812eaab6eaf82db0b6e8ce483eae527f73b6ee8",
+      "size": 6449
+    },
+    {
+      "git_blob": "48cb11e75518a53be14146018214110986fade67",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/type.proto",
+      "sha256": "e230e0e4aeb87c95e9f1c6acbfc0c713db3f88094f149b154717a51d020f750b",
+      "size": 6367
+    },
+    {
+      "git_blob": "1959fa55a4e7f284a9d6a78a447c5d89d137e87c",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/toolchain/include/google/protobuf/wrappers.proto",
+      "sha256": "a26c1d6ec73a592ac31796289a61ceffe2db2453ff427dfdd7697aac50844280",
+      "size": 4044
+    },
+    {
+      "git_blob": "cd266f3bd33902f5fe66b918c42a0ed8faf1db65",
+      "mode": "100755",
+      "path": "rust-tron/crates/proto/toolchain/protoc",
+      "sha256": "d69b0a9ac8264bb3d464ae22742430943aa0a6cdf3734180af5a607c0bf8adaa",
+      "size": 8852624
+    },
+    {
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/vendor/google-common-protos-2.15.0/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357
+    },
+    {
+      "git_blob": "efdab3db6ca845d96b12f398e22ba22579692028",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/vendor/google-common-protos-2.15.0/google/api/annotations.proto",
+      "sha256": "d3d3b4bbe80c0481c35507376f5653fcfdfcbdc7f168aab097f25ae643b7ebe8",
+      "size": 1045
+    },
+    {
+      "git_blob": "31d867a27d5a73ca2e553605c0b03e0eab17015c",
+      "mode": "100644",
+      "path": "rust-tron/crates/proto/vendor/google-common-protos-2.15.0/google/api/http.proto",
+      "sha256": "2ffe191f209a9a68e30f0493c66d5ce15be8deac276d55bcd4127f8cc7f453e2",
+      "size": 15159
+    }
+  ],
+  "schema": "proto-source-inventory/v1"
+}
