@@ -2291,7 +2291,7 @@
       "item_id": "RELEASE-001"
     }
   ],
-  "checklist_semantic_digest": "58e3ca4f14f90185a657b6b461db1de0f97385f917a83df253fc4495f12739e3",
+  "checklist_semantic_digest": "00e95fe1c0381a43669d40fe7a9c685b9519285502fa7f6149de5fe0594d10bb",
   "clauses": [
     {
       "case_ids": [
@@ -632484,7 +632484,7 @@
       ]
     }
   ],
-  "coverage_digest": "e076bd25134c3ae85c040a24608c5be9134337eb884717d9c247c635f20a3adc",
+  "coverage_digest": "910d18189ce97ed21481d50d1b404c61b922ac3e57830daec400e720445132f9",
   "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
   "schema": "oracle-coverage-map/v2",
   "surface_digest": "37e3cc0788414ad4daf4d7bdc1855c4db596ee1a20fa4c463ab783ed1bc9bd24"
