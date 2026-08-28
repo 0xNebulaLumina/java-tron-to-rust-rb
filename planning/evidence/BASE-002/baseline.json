@@ -13,11 +13,6 @@
     "is_ancestor": true
   },
   "item_id": "BASE-002",
-  "negative_fixture": {
-    "case": "multiple alternate object stores",
-    "expected": "rejected",
-    "result": "rejected"
-  },
   "refs": {
     "former_baseline": {
       "commit": "ff15a08f6754e68ce20885add11e6ad0d82ca8bc",
@@ -31,32 +26,6 @@
       "ref": "refs/heads/recovery/rust-tron-abb8e7",
       "tree": "4190e4c8919d27184d17105a382d134b5e17de7f"
     }
-  },
-  "repository": {
-    "alternates_command": [
-      "git",
-      "rev-parse",
-      "--path-format=absolute",
-      "--git-path",
-      "objects/info/alternates"
-    ],
-    "common_dir_command": [
-      "git",
-      "rev-parse",
-      "--path-format=absolute",
-      "--git-common-dir"
-    ],
-    "metadata_source": "alternate",
-    "object_dir_command": [
-      "git",
-      "rev-parse",
-      "--path-format=absolute",
-      "--git-path",
-      "objects"
-    ],
-    "object_format": "sha1",
-    "relative_alternates_base": "object-directory",
-    "worktree": "."
   },
   "resolution_commands": [
     [

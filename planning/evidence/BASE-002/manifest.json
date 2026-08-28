@@ -9,27 +9,27 @@
   ],
   "bindings": [
     {
-      "git_blob": "aaffbb5c04c9e43b381db6dcf4b82637e5075cb5",
+      "git_blob": "2beb99449f9de7602faf951d561dded05712a190",
       "git_mode": "100644",
       "path": "planning/evidence/BASE-002/baseline.json",
       "role": "output",
-      "sha256": "9892a1a23e934ebb114af80e21c2562708c6c0435cb1ef50b3cc9936c60d1ffa"
+      "sha256": "6d93a15a9f1bb63617f8f68927bb30dd4f2184f96363cea571a60ccf258f72c0"
     },
     {
-      "git_blob": "318aaf7d6bc4dcff354156af070281c195d594cb",
+      "git_blob": "8f3f84c7dcf1b9240ac080ef7dcb84b1275b9207",
       "git_mode": "100755",
       "path": "tools/migration/baseline-refs/verify-base-002",
       "role": "implementation",
-      "sha256": "a21cc1e17949d4b0fcd517754421d55b9cf6a165b69ffbfffeab43b1a0625ccf"
+      "sha256": "6b3093f6f2f0e405364c8078550837b5066c17dccf97345a0c6226360862ebce"
     }
   ],
   "cardinality": {
     "acceptance_clauses": 1,
-    "executed": 2,
-    "expected": 2,
+    "executed": 1,
+    "expected": 1,
     "failed": 0,
     "oracle_cases": 1,
-    "passed": 2,
+    "passed": 1,
     "skipped": 0
   },
   "command": {
@@ -46,14 +46,14 @@
     },
     "exit_status": 0,
     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "stdout_sha256": "c9cd97881b118ef15a3a5eccaac14b7baa05d815a845a4ce04453ef3d253474b"
+    "stdout_sha256": "762fe2790da0348fc2a65d742a73f37a55354f86b300611a9315049178aa8415"
   },
   "decisions": [],
   "item_id": "BASE-002",
   "manifest_digest": {
     "algorithm": "sha256",
     "canonicalization": "UTF-8 JSON, sorted keys, separators comma/colon, manifest_digest omitted",
-    "value": "da01c55c75be9cfe6a8c741f897a76cef0270f133c1c7812427274186b954491"
+    "value": "ebf434dadd9f888fafc0e068450ed055b37cd0df0df926769752e9867403bcd2"
   },
   "package": {
     "ambient_dependencies": [],

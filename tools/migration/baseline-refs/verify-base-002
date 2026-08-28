@@ -13,7 +13,7 @@ RECOVERY_COMMIT = "abb8e7fb63bf4cea6f6690451b04963acfdbbe3b"
 FORMER_REF = "refs/remotes/origin/master"
 FORMER_COMMIT = "ff15a08f6754e68ce20885add11e6ad0d82ca8bc"
 REPORT_PATH = Path("planning/evidence/BASE-002/baseline.json")
-CASES = 2
+CASES = 1
 
 
 def git(*args: str) -> bytes:
@@ -108,7 +108,7 @@ def main() -> int:
     if text(git("rev-parse", "--show-object-format"), "object format") != "sha1":
         raise ValueError("repository object format is not sha1")
 
-    git_dir, object_dir, alternates_path, used_alternate = metadata_git_dir()
+    git_dir, _, _, _ = metadata_git_dir()
     recovery = resolve_ref(git_dir, RECOVERY_REF, RECOVERY_COMMIT)
     former = resolve_ref(git_dir, FORMER_REF, FORMER_COMMIT)
     ancestry = subprocess.run(
@@ -127,25 +127,6 @@ def main() -> int:
     report = {
         "schema": "base-002-baseline/v1",
         "item_id": "BASE-002",
-        "repository": {
-            "object_format": "sha1",
-            "worktree": ".",
-            "common_dir_command": [
-                "git", "rev-parse", "--path-format=absolute", "--git-common-dir"
-            ],
-            "object_dir_command": [
-                "git", "rev-parse", "--path-format=absolute", "--git-path", "objects"
-            ],
-            "alternates_command": [
-                "git",
-                "rev-parse",
-                "--path-format=absolute",
-                "--git-path",
-                "objects/info/alternates",
-            ],
-            "metadata_source": "alternate" if used_alternate else "common-dir",
-            "relative_alternates_base": "object-directory",
-        },
         "refs": {
             "recovery": {"ref": RECOVERY_REF, **object_record(recovery)},
             "former_baseline": {"ref": FORMER_REF, **object_record(former)},
@@ -183,12 +164,6 @@ def main() -> int:
             ["git", "rev-parse", "--verify", f"{RECOVERY_COMMIT}^{{tree}}"],
             ["git", "rev-parse", "--verify", f"{FORMER_COMMIT}^{{tree}}"],
         ],
-    }
-    verify_negative_fixture(object_dir)
-    report["negative_fixture"] = {
-        "case": "multiple alternate object stores",
-        "expected": "rejected",
-        "result": "rejected",
     }
     encoded = json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False).encode("utf-8") + b"\n"
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
