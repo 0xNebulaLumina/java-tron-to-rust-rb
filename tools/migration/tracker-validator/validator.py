@@ -323,6 +323,7 @@ def check_paths(root, records, *, validator_source_blob: str | None = None):
     assigning = set()
     reopening = set()
     readiness_rollbacks = set()
+    active_rollbacks = set()
     readiness_advances = set()
     for item, before in head_records.items():
         after = records[item]
@@ -355,6 +356,10 @@ def check_paths(root, records, *, validator_source_blob: str | None = None):
             if changed_fields != {"status"} or before["owner"] != "unassigned" or after["owner"] != before["owner"]:
                 raise Error(f"{item}: reopen-dependent READY rollback must change only status with owner remaining unassigned")
             readiness_rollbacks.add(item)
+        elif transition == ("IN-PROGRESS", "TODO"):
+            if changed_fields != {"status", "owner"} or before["owner"] == "unassigned" or after["owner"] != "unassigned":
+                raise Error(f"{item}: reopen-dependent active rollback must change only status and owner to TODO/unassigned")
+            active_rollbacks.add(item)
         elif before["status"] != after["status"]:
             raise Error(f"{item}: unauthorized status transition {before['status']} -> {after['status']}")
 
@@ -364,14 +369,13 @@ def check_paths(root, records, *, validator_source_blob: str | None = None):
         raise Error(f"multiple atomic assignments staged: {sorted(assigning)}")
     if len(reopening) > 1:
         raise Error(f"multiple control rows reopened: {sorted(reopening)}")
-    if readiness_rollbacks and len(reopening) != 1:
-        raise Error(f"READY rollback requires exactly one authorized control-row reopen: {sorted(readiness_rollbacks)}")
+    rollback_items = readiness_rollbacks | active_rollbacks
+    if rollback_items and len(reopening) != 1:
+        raise Error(f"dependent rollback requires exactly one authorized control-row reopen: {sorted(rollback_items)}")
     if readiness_advances and len(completing) != 1:
-        raise Error(f"READY advance requires exactly one authorized control-row completion: {sorted(readiness_advances)}")
+        raise Error(f"READY advance requires exactly one authorized completion: {sorted(readiness_advances)}")
     if completing:
         completed = next(iter(completing))
-        if readiness_advances and "planning/MIGRATION_CHECKLIST.md" not in head_records[completed]["paths"]:
-            raise Error(f"{completed}: READY advance requires a checklist-owning control row completion")
         dependents = {completed}
         changed = True
         while changed:
@@ -390,6 +394,9 @@ def check_paths(root, records, *, validator_source_blob: str | None = None):
         )
         if incomplete:
             raise Error(f"READY advance requires complete transitive dependencies: {incomplete}")
+        blocked = sorted(item for item in readiness_advances if records[item]["blocker"] != "none")
+        if blocked:
+            raise Error(f"READY advance requires unblocked dependents: {blocked}")
     if reopening:
         reopened = next(iter(reopening))
         dependents = {reopened}
@@ -403,13 +410,19 @@ def check_paths(root, records, *, validator_source_blob: str | None = None):
             dependents = expanded
         invalid_dependents = sorted(
             item for item in dependents - {reopened}
-            if head_records[item]["status"] in {"DONE", "IN-PROGRESS"}
+            if head_records[item]["status"] == "DONE"
         )
         if invalid_dependents:
-            raise Error(f"cannot reopen {reopened} with DONE/IN-PROGRESS transitive dependents: {invalid_dependents}")
-        unrelated = sorted(readiness_rollbacks - (dependents - {reopened}))
+            raise Error(f"cannot reopen {reopened} with DONE transitive dependents: {invalid_dependents}")
+        unrelated = sorted(rollback_items - (dependents - {reopened}))
         if unrelated:
-            raise Error(f"READY rollback is limited to transitive dependents of reopened {reopened}: {unrelated}")
+            raise Error(f"dependent rollback is limited to transitive dependents of reopened {reopened}: {unrelated}")
+        missing_active_rollbacks = sorted(
+            item for item in dependents - {reopened}
+            if head_records[item]["status"] == "IN-PROGRESS" and item not in active_rollbacks
+        )
+        if missing_active_rollbacks:
+            raise Error(f"cannot reopen {reopened} without rolling active transitive dependents back to TODO/unassigned: {missing_active_rollbacks}")
     if sum(bool(group) for group in (completing, assigning, reopening)) > 1:
         raise Error("assignment, completion, and review-fix transitions may not be mixed")
 
