@@ -76,8 +76,31 @@ def checklist_rows(text):
             continue
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
         if len(cells) == 9 and re.fullmatch(r"[A-Z][A-Z0-9-]+", cells[0]):
-            rows.append((cells[0], cells[6]))
+            rows.append({
+                "id": cells[0], "status": "<control-plane>", "deps": cells[2],
+                "owner": "<control-plane>", "paths": cells[5], "acceptance": cells[6],
+                "blocker": cells[7], "defer": cells[8],
+            })
     return rows
+
+
+def checklist_semantics(text):
+    rows = checklist_rows(text)
+    inventory = [{"item_id": row["id"], "clause_id": clause_id,
+                  "case_ids": cases, "clause": clause}
+                 for row in rows
+                 for clause_id, cases, clause in contracts(row["id"], row["acceptance"])]
+    return hashlib.sha256(canonical(rows)).hexdigest(), inventory
+
+
+def semantic_regression():
+    base = "| ORCL-003 | [ ] IN-PROGRESS | ORCL-001 | G-A | implementORCL-003 | `a/**` | Works. | none | none |"
+    completed = base.replace("[ ] IN-PROGRESS", "[x] DONE").replace("implementORCL-003", "unassigned")
+    changed = base.replace("`a/**`", "`a/**`; `b/**`")
+    if checklist_semantics(base) != checklist_semantics(completed):
+        raise ValueError("status/owner-only checklist transition changed semantic coverage")
+    if checklist_semantics(base) == checklist_semantics(changed):
+        raise ValueError("semantic checklist growth was not detected")
 
 
 def contracts(item, acceptance):
@@ -369,6 +392,7 @@ def main():
     isolated_replay = sys.argv[1:] == ["--isolated-replay"]
     if sys.argv[1:] and not isolated_replay:
         raise ValueError("usage: map.py [--isolated-replay]")
+    semantic_regression()
     surface = load("fixtures/java-tests/pinned-java-surface-v1.json")
     audit = load("fixtures/java-tests/weak-test-audit-v1.json")
     catalog = load("fixtures/java-tests/oracle-case-catalog-v1.json")
@@ -392,14 +416,17 @@ def main():
     if len(entry_by_path) != len(entries):
         raise ValueError("duplicate pinned Java entry")
     checklist = (ROOT / "planning/MIGRATION_CHECKLIST.md").read_text(encoding="utf-8")
-    if coverage.get("checklist_sha256") != hashlib.sha256(checklist.encode()).hexdigest():
-        raise ValueError("checklist changed; regenerate coverage before acceptance")
+    checklist_digest, clause_inventory = checklist_semantics(checklist)
+    if coverage.get("checklist_semantic_digest") != checklist_digest:
+        raise ValueError("checklist semantics changed; regenerate coverage before acceptance")
+    if coverage.get("checklist_clause_inventory") != clause_inventory:
+        raise ValueError("checklist clause inventory changed; regenerate coverage before acceptance")
     if (coverage.get("surface_digest"), coverage.get("audit_digest"), coverage.get("case_catalog_digest")) != (
             surface["surface_digest"], audit["audit_digest"], catalog["catalog_digest"]):
         raise ValueError("coverage input digest mismatch")
-    expected_contracts = [(item, clause_id, cases, text)
-                          for item, acceptance in checklist_rows(checklist)
-                          for clause_id, cases, text in contracts(item, acceptance)]
+    expected_contracts = [(row["id"], clause_id, cases, text)
+                          for row in checklist_rows(checklist)
+                          for clause_id, cases, text in contracts(row["id"], row["acceptance"])]
     mapped = coverage.get("clauses")
     if not isinstance(mapped, list) or [(m.get("item_id"), m.get("clause_id"), m.get("case_ids"), m.get("clause")) for m in mapped] != expected_contracts:
         raise ValueError("unmapped, duplicated, reordered, or stale checklist acceptance clause")
@@ -485,8 +512,8 @@ def main():
     fixture_paths = sorted(str(path.relative_to(ROOT)) for path in (ROOT / "fixtures/java-tests/strengthening").glob("*.json"))
     if fixture_paths != sorted(requirement["fixture_path"] for requirement in requirements):
         raise ValueError("orphaned or missing strengthening fixture")
-    contract = next(contracts(item, acceptance) for item, acceptance in checklist_rows(checklist)
-                    if item == "ORCL-003")
+    contract = next(contracts(row["id"], row["acceptance"]) for row in checklist_rows(checklist)
+                    if row["id"] == "ORCL-003")
     card = {"expected": len(contract), "executed": len(contract), "passed": len(contract),
             "failed": 0, "skipped": 0, "acceptance_clauses": len(contract),
             "oracle_cases": sum(len(case_ids) for _, case_ids, _ in contract)}

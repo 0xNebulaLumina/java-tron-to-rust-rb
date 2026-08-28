@@ -1,7 +1,2297 @@
 {
   "audit_digest": "6a2ba39da1be8473773fbcecf3c804590a4858d45d9bde2785751f0768f7ffa0",
   "case_catalog_digest": "c18e0c33010d289557fa153dfb7146284d067310e3ff8ca000f80ffbf1608afd",
-  "checklist_sha256": "97af3eec55dcc0e6897c5629f76e8780159fcafe35f2dab20e6fb9484a2fdc20",
+  "checklist_clause_inventory": [
+    {
+      "case_ids": [
+        "CHECKOUT-EQUALITY",
+        "CHECKOUT-INITIALIZED",
+        "GITLINK-PIN",
+        "GITMODULES-CONFIG",
+        "REPOSITORY-CONTEXT"
+      ],
+      "clause": "`./tools/migration/accept BASE-001 --manifest planning/evidence/BASE-001/manifest.json` records and verifies exact Java gitlink `72e31d9156408ed452a82ce602d816b8df6afc60`, repository context, command exit status and input hashes under the standard ORCL-004 evidence schema. Source-worktree cleanliness is an orchestrator pre-merge check only, not acceptance evidence. No implementation or evidence files are staged by this checklist-only assignment.",
+      "clause_id": "BASELINE-PIN",
+      "item_id": "BASE-001"
+    },
+    {
+      "case_ids": [
+        "BASE-002-CASE-01"
+      ],
+      "clause": "`./tools/migration/accept BASE-002 --manifest planning/evidence/BASE-002/manifest.json` records recovered baseline `abb8e7fb63bf4cea6f6690451b04963acfdbbe3b`, ancestry from former `ff15a08` baseline, exact commands/outputs and ref hashes under the standard ORCL-004 evidence schema.",
+      "clause_id": "BASE-002-01",
+      "item_id": "BASE-002"
+    },
+    {
+      "case_ids": [
+        "BASE-003-CASE-01"
+      ],
+      "clause": "`./tools/migration/accept BASE-003 --manifest planning/evidence/BASE-003/manifest.json` records the recovery ref and archived tips `bc69ec4d8af22c3a338bfd12349f3bb1a24fe5fd`, `5449ef28a7aa94fb13dfe9346fa3925ee2905055`, `bb4429e8291aeeb827acfcce43ffe0db858f1af2`, `4f1e3d0170f9f97b0c2234f50c123774b2809be9`, `c33f161911798d7118811e48cda72c2f22d39dc2`, `8123cbfe89b5ba80f20981e68f9bed21cf9949a5`, and `153298792f6a60d2cd39d110dff61618026fea4e` with exact ref/object-resolution results under the standard ORCL-004 evidence schema.",
+      "clause_id": "BASE-003-01",
+      "item_id": "BASE-003"
+    },
+    {
+      "case_ids": [
+        "BASE-004-CASE-01"
+      ],
+      "clause": "`./tools/migration/verify-provenance --manifest planning/evidence/BASE-004/manifest.json` proves refs, exact 40-hex hashes, Java gitlink, tree hashes, canonical-pin consistency with AGENTS.md and archived-tip reachability from durable refs/remotes.",
+      "clause_id": "BASE-004-01",
+      "item_id": "BASE-004"
+    },
+    {
+      "case_ids": [
+        "BASE-005-CASE-01"
+      ],
+      "clause": "Baseline inventory command compares source to claims and emits implemented/stub/absent matrix",
+      "clause_id": "BASE-005-01",
+      "item_id": "BASE-005"
+    },
+    {
+      "case_ids": [
+        "BASE-005-CASE-02"
+      ],
+      "clause": "docs state recovered P2P/sync is incomplete and link evidence.",
+      "clause_id": "BASE-005-02",
+      "item_id": "BASE-005"
+    },
+    {
+      "case_ids": [
+        "ORCL-001-RUN-1",
+        "ORCL-001-RUN-2"
+      ],
+      "clause": "`./tools/oracle/run-java --self-check` is the staged oracle self-check: it validates the stage-0 index and HEAD gitlink mode/object plus checked-out submodule HEAD at exact commit `72e31d9156408ed452a82ce602d816b8df6afc60`; rejects unstaged, untracked, conflicted, intent-to-add, symlink and path-escape candidates; binds launcher/controller/harness/config/golden Git modes, blob IDs and SHA-256 values; permits only sealed local Git operations; performs two fresh isolated JVM executions; and requires identical canonical output matching the immutable golden. Each bwrap run read-only binds `/` and separately write-binds only its private temporary build directory; sandbox selection first proves that same directory can compile a Java source. `./tools/oracle/run-java --validate-bootstrap-evidence planning/evidence/ORCL-001/manifest.json` validates all staged bindings, then directly executes the bound controller in sealed mode without recursive evidence validation and compares the observed exit, two-JVM cardinality, and golden output digest to the manifest. The staged bootstrap manifest digest is `0510e12073c1c095b512a1c0fbfa09cb70571295866c0446d446c2595045fc66`.",
+      "clause_id": "ORCL-001-C01",
+      "item_id": "ORCL-001"
+    },
+    {
+      "case_ids": [
+        "ORCL-002-CASE-01",
+        "ORCL-002-CASE-02",
+        "ORCL-002-CASE-03",
+        "ORCL-002-CASE-04",
+        "ORCL-002-CASE-05",
+        "ORCL-002-CASE-06",
+        "ORCL-002-CASE-07",
+        "ORCL-002-CASE-08",
+        "ORCL-002-CASE-09",
+        "ORCL-002-CASE-10",
+        "ORCL-002-CASE-11",
+        "ORCL-002-CASE-12"
+      ],
+      "clause": "`./tools/diff/self-test` creates and validates canonical versioned schemas and seeded paired fixtures using only system-Python standard-library code staged under `tools/diff/**`; its deliberately closed validator implements only the exact keyword vocabulary and local references published by the two ORCL-002 schemas, rejects unsupported schema keywords, and makes no general JSON Schema support claim. It rejects duplicate keys, NaN, infinities, non-JSON values, and invalid protobuf field numbers recursively (including zero, reserved 19000–19999, and values above 536870911); detects byte, protobuf-like field, disconnect/reason, ordered-list, and state-root mismatches; minimizes each seeded mismatch to one deterministic differing record using RFC 6901 JSON Pointer paths, typed protobuf field/index segments, and explicit closed presence/value operands; conditionally binds every comparator to exact top-level operand shapes, minimized kind, path grammar, structural segment positions, and minimized operand representation; matches Draft 2020-12 by applying `pattern` only to strings while explicit schema types enforce field numbers; includes actual-schema acceptance for repeated-field `/1/0` plus contradictory kind, shape, path, segment (including an integer-valued field segment), and presence records that the staged validator must reject; emits stable machine-readable case IDs, canonical input digests, comparator versions, expected/actual values, and minimized evidence; includes passing and mismatch controls so false positives and missed detections fail; and performs two isolated executions whose byte-identical output digest is proved. The explicit ORCL-002 bootstrap allowlist binds every validator source and reruns the exact staged self-test twice with system Python `-I -E`, a sealed input tree, empty private HOME/TMPDIR, and no site-package or import-path influence; it derives exit status, cardinalities, fixture/schema/output digests, validates comparator-specific minimized kinds, typed RFC 6901 paths and presence/value representations, and validates every staged mode/blob/SHA-256 binding rather than trusting static declarations. The accepted staged run records `12/12/12/0/0`, seven mismatches with comparator coverage `bytes/v1=1`, `protobuf-fields/v1=2`, `disconnect-reason/v1=2`, `ordered-list/v1=1`, `state-root/v1=1`, fixture SHA-256 `1d6147878adb84918f1cd9a18fb60754ad7ed564defad7b37a703a5e91bd11ec`, output SHA-256 `5814313cd83aa9994ee0b1ead3d20d9f5c0bb3aaecc8296428a282b0deb691f4`, two identical isolated output hashes `5814313cd83aa9994ee0b1ead3d20d9f5c0bb3aaecc8296428a282b0deb691f4`, and bootstrap manifest digest `88f5e762a176092cc9e3c2cd9cf0a3e8e90a7ed8e778c599cfece1cda494f817`.",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002"
+    },
+    {
+      "case_ids": [
+        "ORCL-003-COVERAGE"
+      ],
+      "clause": "`./tools/migration/accept ORCL-003 --manifest planning/evidence/ORCL-003/manifest.json` maps every checklist acceptance clause to pinned Java source/test paths and named golden/differential case IDs; identifies weak, ignored, and empty Java tests and records their quality classification; requires explicit strengthening records for weak Java tests; and fails on unmapped clauses or Java surface growth. Strengthening records are mandatory downstream execution preconditions before weak Java tests may count as parity evidence; they describe required downstream work and are not domain behavior executed by ORCL-003. No implementation or evidence files are staged by this checklist-only assignment.",
+      "clause_id": "ORCL-003-01-COVERAGE",
+      "item_id": "ORCL-003"
+    },
+    {
+      "case_ids": [
+        "ORCL-003-QUALITY"
+      ],
+      "clause": "`./tools/migration/accept ORCL-003 --manifest planning/evidence/ORCL-003/manifest.json` maps every checklist acceptance clause to pinned Java source/test paths and named golden/differential case IDs; identifies weak, ignored, and empty Java tests and records their quality classification; requires explicit strengthening records for weak Java tests; and fails on unmapped clauses or Java surface growth. Strengthening records are mandatory downstream execution preconditions before weak Java tests may count as parity evidence; they describe required downstream work and are not domain behavior executed by ORCL-003. No implementation or evidence files are staged by this checklist-only assignment.",
+      "clause_id": "ORCL-003-02-QUALITY",
+      "item_id": "ORCL-003"
+    },
+    {
+      "case_ids": [
+        "ORCL-003-STRENGTHENING"
+      ],
+      "clause": "`./tools/migration/accept ORCL-003 --manifest planning/evidence/ORCL-003/manifest.json` maps every checklist acceptance clause to pinned Java source/test paths and named golden/differential case IDs; identifies weak, ignored, and empty Java tests and records their quality classification; requires explicit strengthening records for weak Java tests; and fails on unmapped clauses or Java surface growth. Strengthening records are mandatory downstream execution preconditions before weak Java tests may count as parity evidence; they describe required downstream work and are not domain behavior executed by ORCL-003. No implementation or evidence files are staged by this checklist-only assignment.",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "item_id": "ORCL-003"
+    },
+    {
+      "case_ids": [
+        "ORCL-003-GROWTH-GATE"
+      ],
+      "clause": "`./tools/migration/accept ORCL-003 --manifest planning/evidence/ORCL-003/manifest.json` maps every checklist acceptance clause to pinned Java source/test paths and named golden/differential case IDs; identifies weak, ignored, and empty Java tests and records their quality classification; requires explicit strengthening records for weak Java tests; and fails on unmapped clauses or Java surface growth. Strengthening records are mandatory downstream execution preconditions before weak Java tests may count as parity evidence; they describe required downstream work and are not domain behavior executed by ORCL-003. No implementation or evidence files are staged by this checklist-only assignment.",
+      "clause_id": "ORCL-003-04-GROWTH-GATE",
+      "item_id": "ORCL-003"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-STATUS"
+      ],
+      "clause": "`./tools/migration/validate-tracker --check-status --check-deps --check-paths --check-pins --check-manifests --check-decisions --check-package-inputs --check-package-closure FRESH-001 --package-scope planning/package-scope.json` validates status coherence; dependency graph and readiness frontier; path ownership and transition ownership; exact repository pins; standard manifests and bootstrap migration; decisions and atomic acceptance mapping; package inputs; and the requested package closure [review-fix:generic-completion-frontier]. The manifest check first executes the ORCL-004-owned staged bootstrap policy for every ORCL-001/002/004 `migration-bootstrap-evidence/v1` manifest, proves each archived path/mode/blob association against the committed source tree, reruns its bound validator, migrates it to the standard schema without weakening provenance, and emits a bootstrap-digest-to-standard-digest record under ORCL-004 evidence only; original prerequisite evidence remains read-only. It rejects any bootstrap manifest that is missing, stale, invalid, unmigrated, or policy-incomplete. The package-input check runs the filesystem scanner. Collectively the checks reject cycles, dependency-complete TODO rows, unknown dependencies, ownership overlaps, staged paths outside the active owner/set, incoherent status/owner/blocker/defer fields, non-atomic/coarse mapping, assignment before decisions, stale/package-mismatched evidence, and every discovered package/build/runtime input lacking exactly one owner or exact evidence-backed `non-packaged` classification. Ambient build/runtime executables and configuration, including `protoc` plus `PROTOC`/`PROTOC_INCLUDE`, are always explicitly classified as resolved with bound path/version/content identity or unresolved with no fabricated identity, and are covered by the package inventory digest. The tracker/checklist is parsed as control-plane input for mappings, status, dependencies, ownership, and transition authorization but MUST NOT be included in any standard manifest staged binding. Generate and validate ORCL-004 evidence while this row is `IN-PROGRESS`; after all bootstrap migrations pass, authorize one atomic `IN-PROGRESS` to `DONE` transition using HEAD and current transition logic without regenerating evidence, so the manifest bindings remain unchanged. ORCL-004 cannot become `DONE`, and no non-bootstrap row can become `DONE`, before that atomic transition is authorized. Accepted replay-safe standard evidence records exactly 8 acceptance clauses, 8 oracle cases, expected/executed/passed/failed/skipped cardinalities 8/8/8/0/0, package classification `non-packaged`, no ambient dependencies, and final narrow-exemption canonical SHA-256 manifest digest `f1f0dd12dbdb86ca36f8a61ce027b872fabfb4d9f427a7cbc94ff9c796707813`. Prep metadata and replay-safe evidence remain valid for the prior completion; this narrow validator governance review is reopened under [review-fix:post-bootstrap-assignment-policy] [review-fix:generic-completion-frontier].",
+      "clause_id": "ORCL-004-01-STATUS",
+      "item_id": "ORCL-004"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-DEPS-FRONTIER"
+      ],
+      "clause": "`./tools/migration/validate-tracker --check-status --check-deps --check-paths --check-pins --check-manifests --check-decisions --check-package-inputs --check-package-closure FRESH-001 --package-scope planning/package-scope.json` validates status coherence; dependency graph and readiness frontier; path ownership and transition ownership; exact repository pins; standard manifests and bootstrap migration; decisions and atomic acceptance mapping; package inputs; and the requested package closure [review-fix:generic-completion-frontier]. The manifest check first executes the ORCL-004-owned staged bootstrap policy for every ORCL-001/002/004 `migration-bootstrap-evidence/v1` manifest, proves each archived path/mode/blob association against the committed source tree, reruns its bound validator, migrates it to the standard schema without weakening provenance, and emits a bootstrap-digest-to-standard-digest record under ORCL-004 evidence only; original prerequisite evidence remains read-only. It rejects any bootstrap manifest that is missing, stale, invalid, unmigrated, or policy-incomplete. The package-input check runs the filesystem scanner. Collectively the checks reject cycles, dependency-complete TODO rows, unknown dependencies, ownership overlaps, staged paths outside the active owner/set, incoherent status/owner/blocker/defer fields, non-atomic/coarse mapping, assignment before decisions, stale/package-mismatched evidence, and every discovered package/build/runtime input lacking exactly one owner or exact evidence-backed `non-packaged` classification. Ambient build/runtime executables and configuration, including `protoc` plus `PROTOC`/`PROTOC_INCLUDE`, are always explicitly classified as resolved with bound path/version/content identity or unresolved with no fabricated identity, and are covered by the package inventory digest. The tracker/checklist is parsed as control-plane input for mappings, status, dependencies, ownership, and transition authorization but MUST NOT be included in any standard manifest staged binding. Generate and validate ORCL-004 evidence while this row is `IN-PROGRESS`; after all bootstrap migrations pass, authorize one atomic `IN-PROGRESS` to `DONE` transition using HEAD and current transition logic without regenerating evidence, so the manifest bindings remain unchanged. ORCL-004 cannot become `DONE`, and no non-bootstrap row can become `DONE`, before that atomic transition is authorized. Accepted replay-safe standard evidence records exactly 8 acceptance clauses, 8 oracle cases, expected/executed/passed/failed/skipped cardinalities 8/8/8/0/0, package classification `non-packaged`, no ambient dependencies, and final narrow-exemption canonical SHA-256 manifest digest `f1f0dd12dbdb86ca36f8a61ce027b872fabfb4d9f427a7cbc94ff9c796707813`. Prep metadata and replay-safe evidence remain valid for the prior completion; this narrow validator governance review is reopened under [review-fix:post-bootstrap-assignment-policy] [review-fix:generic-completion-frontier].",
+      "clause_id": "ORCL-004-02-DEPS-FRONTIER",
+      "item_id": "ORCL-004"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-PATHS-TRANSITION-OWNERSHIP"
+      ],
+      "clause": "`./tools/migration/validate-tracker --check-status --check-deps --check-paths --check-pins --check-manifests --check-decisions --check-package-inputs --check-package-closure FRESH-001 --package-scope planning/package-scope.json` validates status coherence; dependency graph and readiness frontier; path ownership and transition ownership; exact repository pins; standard manifests and bootstrap migration; decisions and atomic acceptance mapping; package inputs; and the requested package closure [review-fix:generic-completion-frontier]. The manifest check first executes the ORCL-004-owned staged bootstrap policy for every ORCL-001/002/004 `migration-bootstrap-evidence/v1` manifest, proves each archived path/mode/blob association against the committed source tree, reruns its bound validator, migrates it to the standard schema without weakening provenance, and emits a bootstrap-digest-to-standard-digest record under ORCL-004 evidence only; original prerequisite evidence remains read-only. It rejects any bootstrap manifest that is missing, stale, invalid, unmigrated, or policy-incomplete. The package-input check runs the filesystem scanner. Collectively the checks reject cycles, dependency-complete TODO rows, unknown dependencies, ownership overlaps, staged paths outside the active owner/set, incoherent status/owner/blocker/defer fields, non-atomic/coarse mapping, assignment before decisions, stale/package-mismatched evidence, and every discovered package/build/runtime input lacking exactly one owner or exact evidence-backed `non-packaged` classification. Ambient build/runtime executables and configuration, including `protoc` plus `PROTOC`/`PROTOC_INCLUDE`, are always explicitly classified as resolved with bound path/version/content identity or unresolved with no fabricated identity, and are covered by the package inventory digest. The tracker/checklist is parsed as control-plane input for mappings, status, dependencies, ownership, and transition authorization but MUST NOT be included in any standard manifest staged binding. Generate and validate ORCL-004 evidence while this row is `IN-PROGRESS`; after all bootstrap migrations pass, authorize one atomic `IN-PROGRESS` to `DONE` transition using HEAD and current transition logic without regenerating evidence, so the manifest bindings remain unchanged. ORCL-004 cannot become `DONE`, and no non-bootstrap row can become `DONE`, before that atomic transition is authorized. Accepted replay-safe standard evidence records exactly 8 acceptance clauses, 8 oracle cases, expected/executed/passed/failed/skipped cardinalities 8/8/8/0/0, package classification `non-packaged`, no ambient dependencies, and final narrow-exemption canonical SHA-256 manifest digest `f1f0dd12dbdb86ca36f8a61ce027b872fabfb4d9f427a7cbc94ff9c796707813`. Prep metadata and replay-safe evidence remain valid for the prior completion; this narrow validator governance review is reopened under [review-fix:post-bootstrap-assignment-policy] [review-fix:generic-completion-frontier].",
+      "clause_id": "ORCL-004-03-PATHS-TRANSITION-OWNERSHIP",
+      "item_id": "ORCL-004"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-PINS"
+      ],
+      "clause": "`./tools/migration/validate-tracker --check-status --check-deps --check-paths --check-pins --check-manifests --check-decisions --check-package-inputs --check-package-closure FRESH-001 --package-scope planning/package-scope.json` validates status coherence; dependency graph and readiness frontier; path ownership and transition ownership; exact repository pins; standard manifests and bootstrap migration; decisions and atomic acceptance mapping; package inputs; and the requested package closure [review-fix:generic-completion-frontier]. The manifest check first executes the ORCL-004-owned staged bootstrap policy for every ORCL-001/002/004 `migration-bootstrap-evidence/v1` manifest, proves each archived path/mode/blob association against the committed source tree, reruns its bound validator, migrates it to the standard schema without weakening provenance, and emits a bootstrap-digest-to-standard-digest record under ORCL-004 evidence only; original prerequisite evidence remains read-only. It rejects any bootstrap manifest that is missing, stale, invalid, unmigrated, or policy-incomplete. The package-input check runs the filesystem scanner. Collectively the checks reject cycles, dependency-complete TODO rows, unknown dependencies, ownership overlaps, staged paths outside the active owner/set, incoherent status/owner/blocker/defer fields, non-atomic/coarse mapping, assignment before decisions, stale/package-mismatched evidence, and every discovered package/build/runtime input lacking exactly one owner or exact evidence-backed `non-packaged` classification. Ambient build/runtime executables and configuration, including `protoc` plus `PROTOC`/`PROTOC_INCLUDE`, are always explicitly classified as resolved with bound path/version/content identity or unresolved with no fabricated identity, and are covered by the package inventory digest. The tracker/checklist is parsed as control-plane input for mappings, status, dependencies, ownership, and transition authorization but MUST NOT be included in any standard manifest staged binding. Generate and validate ORCL-004 evidence while this row is `IN-PROGRESS`; after all bootstrap migrations pass, authorize one atomic `IN-PROGRESS` to `DONE` transition using HEAD and current transition logic without regenerating evidence, so the manifest bindings remain unchanged. ORCL-004 cannot become `DONE`, and no non-bootstrap row can become `DONE`, before that atomic transition is authorized. Accepted replay-safe standard evidence records exactly 8 acceptance clauses, 8 oracle cases, expected/executed/passed/failed/skipped cardinalities 8/8/8/0/0, package classification `non-packaged`, no ambient dependencies, and final narrow-exemption canonical SHA-256 manifest digest `f1f0dd12dbdb86ca36f8a61ce027b872fabfb4d9f427a7cbc94ff9c796707813`. Prep metadata and replay-safe evidence remain valid for the prior completion; this narrow validator governance review is reopened under [review-fix:post-bootstrap-assignment-policy] [review-fix:generic-completion-frontier].",
+      "clause_id": "ORCL-004-04-PINS",
+      "item_id": "ORCL-004"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-MANIFESTS-BOOTSTRAP-MIGRATION"
+      ],
+      "clause": "`./tools/migration/validate-tracker --check-status --check-deps --check-paths --check-pins --check-manifests --check-decisions --check-package-inputs --check-package-closure FRESH-001 --package-scope planning/package-scope.json` validates status coherence; dependency graph and readiness frontier; path ownership and transition ownership; exact repository pins; standard manifests and bootstrap migration; decisions and atomic acceptance mapping; package inputs; and the requested package closure [review-fix:generic-completion-frontier]. The manifest check first executes the ORCL-004-owned staged bootstrap policy for every ORCL-001/002/004 `migration-bootstrap-evidence/v1` manifest, proves each archived path/mode/blob association against the committed source tree, reruns its bound validator, migrates it to the standard schema without weakening provenance, and emits a bootstrap-digest-to-standard-digest record under ORCL-004 evidence only; original prerequisite evidence remains read-only. It rejects any bootstrap manifest that is missing, stale, invalid, unmigrated, or policy-incomplete. The package-input check runs the filesystem scanner. Collectively the checks reject cycles, dependency-complete TODO rows, unknown dependencies, ownership overlaps, staged paths outside the active owner/set, incoherent status/owner/blocker/defer fields, non-atomic/coarse mapping, assignment before decisions, stale/package-mismatched evidence, and every discovered package/build/runtime input lacking exactly one owner or exact evidence-backed `non-packaged` classification. Ambient build/runtime executables and configuration, including `protoc` plus `PROTOC`/`PROTOC_INCLUDE`, are always explicitly classified as resolved with bound path/version/content identity or unresolved with no fabricated identity, and are covered by the package inventory digest. The tracker/checklist is parsed as control-plane input for mappings, status, dependencies, ownership, and transition authorization but MUST NOT be included in any standard manifest staged binding. Generate and validate ORCL-004 evidence while this row is `IN-PROGRESS`; after all bootstrap migrations pass, authorize one atomic `IN-PROGRESS` to `DONE` transition using HEAD and current transition logic without regenerating evidence, so the manifest bindings remain unchanged. ORCL-004 cannot become `DONE`, and no non-bootstrap row can become `DONE`, before that atomic transition is authorized. Accepted replay-safe standard evidence records exactly 8 acceptance clauses, 8 oracle cases, expected/executed/passed/failed/skipped cardinalities 8/8/8/0/0, package classification `non-packaged`, no ambient dependencies, and final narrow-exemption canonical SHA-256 manifest digest `f1f0dd12dbdb86ca36f8a61ce027b872fabfb4d9f427a7cbc94ff9c796707813`. Prep metadata and replay-safe evidence remain valid for the prior completion; this narrow validator governance review is reopened under [review-fix:post-bootstrap-assignment-policy] [review-fix:generic-completion-frontier].",
+      "clause_id": "ORCL-004-05-MANIFESTS-BOOTSTRAP-MIGRATION",
+      "item_id": "ORCL-004"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-DECISIONS-MAPPING"
+      ],
+      "clause": "`./tools/migration/validate-tracker --check-status --check-deps --check-paths --check-pins --check-manifests --check-decisions --check-package-inputs --check-package-closure FRESH-001 --package-scope planning/package-scope.json` validates status coherence; dependency graph and readiness frontier; path ownership and transition ownership; exact repository pins; standard manifests and bootstrap migration; decisions and atomic acceptance mapping; package inputs; and the requested package closure [review-fix:generic-completion-frontier]. The manifest check first executes the ORCL-004-owned staged bootstrap policy for every ORCL-001/002/004 `migration-bootstrap-evidence/v1` manifest, proves each archived path/mode/blob association against the committed source tree, reruns its bound validator, migrates it to the standard schema without weakening provenance, and emits a bootstrap-digest-to-standard-digest record under ORCL-004 evidence only; original prerequisite evidence remains read-only. It rejects any bootstrap manifest that is missing, stale, invalid, unmigrated, or policy-incomplete. The package-input check runs the filesystem scanner. Collectively the checks reject cycles, dependency-complete TODO rows, unknown dependencies, ownership overlaps, staged paths outside the active owner/set, incoherent status/owner/blocker/defer fields, non-atomic/coarse mapping, assignment before decisions, stale/package-mismatched evidence, and every discovered package/build/runtime input lacking exactly one owner or exact evidence-backed `non-packaged` classification. Ambient build/runtime executables and configuration, including `protoc` plus `PROTOC`/`PROTOC_INCLUDE`, are always explicitly classified as resolved with bound path/version/content identity or unresolved with no fabricated identity, and are covered by the package inventory digest. The tracker/checklist is parsed as control-plane input for mappings, status, dependencies, ownership, and transition authorization but MUST NOT be included in any standard manifest staged binding. Generate and validate ORCL-004 evidence while this row is `IN-PROGRESS`; after all bootstrap migrations pass, authorize one atomic `IN-PROGRESS` to `DONE` transition using HEAD and current transition logic without regenerating evidence, so the manifest bindings remain unchanged. ORCL-004 cannot become `DONE`, and no non-bootstrap row can become `DONE`, before that atomic transition is authorized. Accepted replay-safe standard evidence records exactly 8 acceptance clauses, 8 oracle cases, expected/executed/passed/failed/skipped cardinalities 8/8/8/0/0, package classification `non-packaged`, no ambient dependencies, and final narrow-exemption canonical SHA-256 manifest digest `f1f0dd12dbdb86ca36f8a61ce027b872fabfb4d9f427a7cbc94ff9c796707813`. Prep metadata and replay-safe evidence remain valid for the prior completion; this narrow validator governance review is reopened under [review-fix:post-bootstrap-assignment-policy] [review-fix:generic-completion-frontier].",
+      "clause_id": "ORCL-004-06-DECISIONS-MAPPING",
+      "item_id": "ORCL-004"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-PACKAGE-INPUTS"
+      ],
+      "clause": "`./tools/migration/validate-tracker --check-status --check-deps --check-paths --check-pins --check-manifests --check-decisions --check-package-inputs --check-package-closure FRESH-001 --package-scope planning/package-scope.json` validates status coherence; dependency graph and readiness frontier; path ownership and transition ownership; exact repository pins; standard manifests and bootstrap migration; decisions and atomic acceptance mapping; package inputs; and the requested package closure [review-fix:generic-completion-frontier]. The manifest check first executes the ORCL-004-owned staged bootstrap policy for every ORCL-001/002/004 `migration-bootstrap-evidence/v1` manifest, proves each archived path/mode/blob association against the committed source tree, reruns its bound validator, migrates it to the standard schema without weakening provenance, and emits a bootstrap-digest-to-standard-digest record under ORCL-004 evidence only; original prerequisite evidence remains read-only. It rejects any bootstrap manifest that is missing, stale, invalid, unmigrated, or policy-incomplete. The package-input check runs the filesystem scanner. Collectively the checks reject cycles, dependency-complete TODO rows, unknown dependencies, ownership overlaps, staged paths outside the active owner/set, incoherent status/owner/blocker/defer fields, non-atomic/coarse mapping, assignment before decisions, stale/package-mismatched evidence, and every discovered package/build/runtime input lacking exactly one owner or exact evidence-backed `non-packaged` classification. Ambient build/runtime executables and configuration, including `protoc` plus `PROTOC`/`PROTOC_INCLUDE`, are always explicitly classified as resolved with bound path/version/content identity or unresolved with no fabricated identity, and are covered by the package inventory digest. The tracker/checklist is parsed as control-plane input for mappings, status, dependencies, ownership, and transition authorization but MUST NOT be included in any standard manifest staged binding. Generate and validate ORCL-004 evidence while this row is `IN-PROGRESS`; after all bootstrap migrations pass, authorize one atomic `IN-PROGRESS` to `DONE` transition using HEAD and current transition logic without regenerating evidence, so the manifest bindings remain unchanged. ORCL-004 cannot become `DONE`, and no non-bootstrap row can become `DONE`, before that atomic transition is authorized. Accepted replay-safe standard evidence records exactly 8 acceptance clauses, 8 oracle cases, expected/executed/passed/failed/skipped cardinalities 8/8/8/0/0, package classification `non-packaged`, no ambient dependencies, and final narrow-exemption canonical SHA-256 manifest digest `f1f0dd12dbdb86ca36f8a61ce027b872fabfb4d9f427a7cbc94ff9c796707813`. Prep metadata and replay-safe evidence remain valid for the prior completion; this narrow validator governance review is reopened under [review-fix:post-bootstrap-assignment-policy] [review-fix:generic-completion-frontier].",
+      "clause_id": "ORCL-004-07-PACKAGE-INPUTS",
+      "item_id": "ORCL-004"
+    },
+    {
+      "case_ids": [
+        "ORCL-004-PACKAGE-CLOSURE"
+      ],
+      "clause": "`./tools/migration/validate-tracker --check-status --check-deps --check-paths --check-pins --check-manifests --check-decisions --check-package-inputs --check-package-closure FRESH-001 --package-scope planning/package-scope.json` validates status coherence; dependency graph and readiness frontier; path ownership and transition ownership; exact repository pins; standard manifests and bootstrap migration; decisions and atomic acceptance mapping; package inputs; and the requested package closure [review-fix:generic-completion-frontier]. The manifest check first executes the ORCL-004-owned staged bootstrap policy for every ORCL-001/002/004 `migration-bootstrap-evidence/v1` manifest, proves each archived path/mode/blob association against the committed source tree, reruns its bound validator, migrates it to the standard schema without weakening provenance, and emits a bootstrap-digest-to-standard-digest record under ORCL-004 evidence only; original prerequisite evidence remains read-only. It rejects any bootstrap manifest that is missing, stale, invalid, unmigrated, or policy-incomplete. The package-input check runs the filesystem scanner. Collectively the checks reject cycles, dependency-complete TODO rows, unknown dependencies, ownership overlaps, staged paths outside the active owner/set, incoherent status/owner/blocker/defer fields, non-atomic/coarse mapping, assignment before decisions, stale/package-mismatched evidence, and every discovered package/build/runtime input lacking exactly one owner or exact evidence-backed `non-packaged` classification. Ambient build/runtime executables and configuration, including `protoc` plus `PROTOC`/`PROTOC_INCLUDE`, are always explicitly classified as resolved with bound path/version/content identity or unresolved with no fabricated identity, and are covered by the package inventory digest. The tracker/checklist is parsed as control-plane input for mappings, status, dependencies, ownership, and transition authorization but MUST NOT be included in any standard manifest staged binding. Generate and validate ORCL-004 evidence while this row is `IN-PROGRESS`; after all bootstrap migrations pass, authorize one atomic `IN-PROGRESS` to `DONE` transition using HEAD and current transition logic without regenerating evidence, so the manifest bindings remain unchanged. ORCL-004 cannot become `DONE`, and no non-bootstrap row can become `DONE`, before that atomic transition is authorized. Accepted replay-safe standard evidence records exactly 8 acceptance clauses, 8 oracle cases, expected/executed/passed/failed/skipped cardinalities 8/8/8/0/0, package classification `non-packaged`, no ambient dependencies, and final narrow-exemption canonical SHA-256 manifest digest `f1f0dd12dbdb86ca36f8a61ce027b872fabfb4d9f427a7cbc94ff9c796707813`. Prep metadata and replay-safe evidence remain valid for the prior completion; this narrow validator governance review is reopened under [review-fix:post-bootstrap-assignment-policy] [review-fix:generic-completion-frontier].",
+      "clause_id": "ORCL-004-08-PACKAGE-CLOSURE",
+      "item_id": "ORCL-004"
+    },
+    {
+      "case_ids": [
+        "ARCH-001-CASE-01"
+      ],
+      "clause": "`cargo metadata --locked --no-deps` plus architecture and package-input-inventory checks prove the initial and planned workspace graph follows the plan, every package-relevant crate manifest is registered and owned exactly once, the lockfile/shared versions/toolchain are pinned, and no circular/up-layer dependency exists",
+      "clause_id": "ARCH-001-01",
+      "item_id": "ARCH-001"
+    },
+    {
+      "case_ids": [
+        "ARCH-001-CASE-02"
+      ],
+      "clause": "the dependency-selecting manifests listed by MAN-* rows remain exclusively owned there.",
+      "clause_id": "ARCH-001-02",
+      "item_id": "ARCH-001"
+    },
+    {
+      "case_ids": [
+        "DEC-CRYPTO-001-CASE-01"
+      ],
+      "clause": "Decision record compares SM2/secp/Sapling/standard-precompile/keystore crate and native alternatives, constant-time/audit/platform/license constraints",
+      "clause_id": "DEC-CRYPTO-001-01",
+      "item_id": "DEC-CRYPTO-001"
+    },
+    {
+      "case_ids": [
+        "DEC-CRYPTO-001-CASE-02"
+      ],
+      "clause": "trigger is before any CRYP-002/ACT-006/VM-005/OPS-007 assignment and deadline is G1/G3 implementation fan-out",
+      "clause_id": "DEC-CRYPTO-001-02",
+      "item_id": "DEC-CRYPTO-001"
+    },
+    {
+      "case_ids": [
+        "DEC-CRYPTO-001-CASE-03"
+      ],
+      "clause": "selected outcome requires Java vectors, security review, source availability and license proof",
+      "clause_id": "DEC-CRYPTO-001-03",
+      "item_id": "DEC-CRYPTO-001"
+    },
+    {
+      "case_ids": [
+        "DEC-CRYPTO-001-CASE-04"
+      ],
+      "clause": "re-entry names MAN-CRYPTO-001 and all dependent acceptance clauses.",
+      "clause_id": "DEC-CRYPTO-001-04",
+      "item_id": "DEC-CRYPTO-001"
+    },
+    {
+      "case_ids": [
+        "DEC-STORAGE-001-CASE-01"
+      ],
+      "clause": "Decision record compares ordered embedded backends and APIs against lock/corruption/range/checkpoint constraints",
+      "clause_id": "DEC-STORAGE-001-01",
+      "item_id": "DEC-STORAGE-001"
+    },
+    {
+      "case_ids": [
+        "DEC-STORAGE-001-CASE-02"
+      ],
+      "clause": "trigger is before STORE-001 assignment and deadline is G-C fan-out",
+      "clause_id": "DEC-STORAGE-001-02",
+      "item_id": "DEC-STORAGE-001"
+    },
+    {
+      "case_ids": [
+        "DEC-STORAGE-001-CASE-03"
+      ],
+      "clause": "selected outcome requires backend differential and recovery evidence plus license/security review",
+      "clause_id": "DEC-STORAGE-001-03",
+      "item_id": "DEC-STORAGE-001"
+    },
+    {
+      "case_ids": [
+        "DEC-STORAGE-001-CASE-04"
+      ],
+      "clause": "re-entry names MAN-STORAGE-001 and STORE/OPS acceptance impact.",
+      "clause_id": "DEC-STORAGE-001-04",
+      "item_id": "DEC-STORAGE-001"
+    },
+    {
+      "case_ids": [
+        "DEC-RPC-001-CASE-01"
+      ],
+      "clause": "Decision record compares tonic/transport adapter alternatives against descriptor, streaming/status, TLS/runtime and license constraints",
+      "clause_id": "DEC-RPC-001-01",
+      "item_id": "DEC-RPC-001"
+    },
+    {
+      "case_ids": [
+        "DEC-RPC-001-CASE-02"
+      ],
+      "clause": "trigger is before API-002 assignment and deadline is G-G fan-out",
+      "clause_id": "DEC-RPC-001-02",
+      "item_id": "DEC-RPC-001"
+    },
+    {
+      "case_ids": [
+        "DEC-RPC-001-CASE-03"
+      ],
+      "clause": "selected outcome requires live Java status/stream evidence",
+      "clause_id": "DEC-RPC-001-03",
+      "item_id": "DEC-RPC-001"
+    },
+    {
+      "case_ids": [
+        "DEC-RPC-001-CASE-04"
+      ],
+      "clause": "re-entry names MAN-RPC-001, API-002 and SolidityNode client impact.",
+      "clause_id": "DEC-RPC-001-04",
+      "item_id": "DEC-RPC-001"
+    },
+    {
+      "case_ids": [
+        "DEC-PLUGIN-001-CASE-01"
+      ],
+      "clause": "Decision record compares in-process ABI, versioned IPC and external compatibility adapter alternatives against isolation, seven-handler, lifecycle, security and license constraints",
+      "clause_id": "DEC-PLUGIN-001-01",
+      "item_id": "DEC-PLUGIN-001"
+    },
+    {
+      "case_ids": [
+        "DEC-PLUGIN-001-CASE-02"
+      ],
+      "clause": "trigger is before EVT-003 assignment and deadline is G-H fan-out",
+      "clause_id": "DEC-PLUGIN-001-02",
+      "item_id": "DEC-PLUGIN-001"
+    },
+    {
+      "case_ids": [
+        "DEC-PLUGIN-001-CASE-03"
+      ],
+      "clause": "selected outcome requires Java plugin traces and threat review",
+      "clause_id": "DEC-PLUGIN-001-03",
+      "item_id": "DEC-PLUGIN-001"
+    },
+    {
+      "case_ids": [
+        "DEC-PLUGIN-001-CASE-04"
+      ],
+      "clause": "re-entry names MAN-EVENT-001 and plugin/package acceptance.",
+      "clause_id": "DEC-PLUGIN-001-04",
+      "item_id": "DEC-PLUGIN-001"
+    },
+    {
+      "case_ids": [
+        "DEC-VM-001-CASE-01"
+      ],
+      "clause": "Decision record compares revm versions/APIs and disabling strategies for Ethereum defaults",
+      "clause_id": "DEC-VM-001-01",
+      "item_id": "DEC-VM-001"
+    },
+    {
+      "case_ids": [
+        "DEC-VM-001-CASE-02"
+      ],
+      "clause": "trigger is before VM-002 assignment and deadline is G-E fan-out",
+      "clause_id": "DEC-VM-001-02",
+      "item_id": "DEC-VM-001"
+    },
+    {
+      "case_ids": [
+        "DEC-VM-001-CASE-03"
+      ],
+      "clause": "selected outcome requires differential mechanics, fork isolation, advisory and license evidence",
+      "clause_id": "DEC-VM-001-03",
+      "item_id": "DEC-VM-001"
+    },
+    {
+      "case_ids": [
+        "DEC-VM-001-CASE-04"
+      ],
+      "clause": "re-entry names MAN-VM-001 and VM-002 acceptance.",
+      "clause_id": "DEC-VM-001-04",
+      "item_id": "DEC-VM-001"
+    },
+    {
+      "case_ids": [
+        "MAN-CRYPTO-001-CASE-01"
+      ],
+      "clause": "Locked metadata and decision-digest check commit only the selected crypto/ZK/keystore dependencies and prove versions/features/source hashes equal DEC-CRYPTO-001 before dependent evidence.",
+      "clause_id": "MAN-CRYPTO-001-01",
+      "item_id": "MAN-CRYPTO-001"
+    },
+    {
+      "case_ids": [
+        "MAN-STORAGE-001-CASE-01"
+      ],
+      "clause": "Locked metadata and decision-digest check commit only the selected backend dependency and prove version/features/source hash equal DEC-STORAGE-001 before STORE-001 evidence.",
+      "clause_id": "MAN-STORAGE-001-01",
+      "item_id": "MAN-STORAGE-001"
+    },
+    {
+      "case_ids": [
+        "MAN-RPC-001-CASE-01"
+      ],
+      "clause": "Locked metadata and decision-digest check commit only the selected gRPC dependencies and prove versions/features/source hashes equal DEC-RPC-001 before API-002 evidence.",
+      "clause_id": "MAN-RPC-001-01",
+      "item_id": "MAN-RPC-001"
+    },
+    {
+      "case_ids": [
+        "MAN-VM-001-CASE-01"
+      ],
+      "clause": "Locked metadata and decision-digest check commit selected revm/precompile dependencies and prove versions/features/source hashes equal accepted decisions before VM-002/VM-005 evidence.",
+      "clause_id": "MAN-VM-001-01",
+      "item_id": "MAN-VM-001"
+    },
+    {
+      "case_ids": [
+        "MAN-EVENT-001-CASE-01"
+      ],
+      "clause": "Locked metadata and decision-digest check commit selected plugin/IPC and ZeroMQ dependencies with versions/features/source hashes before EVT-003/EVT-004 evidence.",
+      "clause_id": "MAN-EVENT-001-01",
+      "item_id": "MAN-EVENT-001"
+    },
+    {
+      "case_ids": [
+        "PROTO-001-CASE-01"
+      ],
+      "clause": "`cargo test -p tron-proto proto_source_fingerprint` proves codegen reads only pinned `java-tron/protocol/src/main/protos/**` and fails on gitlink/schema drift.",
+      "clause_id": "PROTO-001-01",
+      "item_id": "PROTO-001"
+    },
+    {
+      "case_ids": [
+        "PROTO-002-CASE-01"
+      ],
+      "clause": "Descriptor diff covers all core, contract, `api/api.proto` and `api/zksnark.proto`",
+      "clause_id": "PROTO-002-01",
+      "item_id": "PROTO-002"
+    },
+    {
+      "case_ids": [
+        "PROTO-002-CASE-02"
+      ],
+      "clause": "`./tools/diff/descriptors` reports no missing/extra field, enum, service or method.",
+      "clause_id": "PROTO-002-02",
+      "item_id": "PROTO-002"
+    },
+    {
+      "case_ids": [
+        "PROTO-003-CASE-01"
+      ],
+      "clause": "`cargo test -p tron-proto message_and_reason_code_parity` compares extracted Java `MessageTypes`/`ReasonCode`",
+      "clause_id": "PROTO-003-01",
+      "item_id": "PROTO-003"
+    },
+    {
+      "case_ids": [
+        "PROTO-003-CASE-02"
+      ],
+      "clause": "includes `0x08`/`0x09` schemas.",
+      "clause_id": "PROTO-003-02",
+      "item_id": "PROTO-003"
+    },
+    {
+      "case_ids": [
+        "PROTO-004-CASE-01"
+      ],
+      "clause": "Java/Rust vectors prove exact `Any.type_url`, canonical bytes, contract enum numbers, unknown-field/filter policy and malformed contract rejection.",
+      "clause_id": "PROTO-004-01",
+      "item_id": "PROTO-004"
+    },
+    {
+      "case_ids": [
+        "WIRE-001-CASE-01"
+      ],
+      "clause": "`./tools/wire-vectors/generate` emits Hello, Ping/Pong, every Disconnect reason, Inventory, TRXS, Fetch, 0x08 BlockInventory SYNC, 0x09 ChainInventory, BlockInventory, Block, ItemNotFound, PBFT and discovery frames with Java bytes.",
+      "clause_id": "WIRE-001-01",
+      "item_id": "WIRE-001"
+    },
+    {
+      "case_ids": [
+        "WIRE-002-CASE-01"
+      ],
+      "clause": "`cargo test -p tron-p2p-core java_message_vectors` decodes and canonically re-encodes every Java envelope exactly",
+      "clause_id": "WIRE-002-01",
+      "item_id": "WIRE-002"
+    },
+    {
+      "case_ids": [
+        "WIRE-002-CASE-02"
+      ],
+      "clause": "unknown/unsupported policy matches Java compatibility mode.",
+      "clause_id": "WIRE-002-02",
+      "item_id": "WIRE-002"
+    },
+    {
+      "case_ids": [
+        "WIRE-003-CASE-01"
+      ],
+      "clause": "`cargo test -p tron-p2p-core java_varint_frame_vectors` proves `[varint32 len][type][payload]`, segmented prefixes, 0/1/127/128/16383/16384 lengths, max size, malformed/overlong varints and EOF behavior.",
+      "clause_id": "WIRE-003-01",
+      "item_id": "WIRE-003"
+    },
+    {
+      "case_ids": [
+        "WIRE-004-CASE-01"
+      ],
+      "clause": "Handler/parser differential suite proves malformed/unknown/protobuf failures map to exact Java exception and `ReasonCode`, with no non-Java envelope fallback in compatibility mode.",
+      "clause_id": "WIRE-004-01",
+      "item_id": "WIRE-004"
+    },
+    {
+      "case_ids": [
+        "CRYP-001-CASE-01"
+      ],
+      "clause": "Fixed Java vectors prove SHA-256, double hash, SHA3 where exposed, SM3 selection and concurrent deterministic hashing.",
+      "clause_id": "CRYP-001-01",
+      "item_id": "CRYP-001"
+    },
+    {
+      "case_ids": [
+        "CRYP-002-CASE-01"
+      ],
+      "clause": "Java/Rust vectors prove ECKey/secp256k1 and SM2 signing/recovery, low-level encoding, invalid signatures and weighted signer recovery using the accepted dependency decision.",
+      "clause_id": "CRYP-002-01",
+      "item_id": "CRYP-002"
+    },
+    {
+      "case_ids": [
+        "CRYP-003-CASE-01"
+      ],
+      "clause": "Vectors prove 21-byte TRON address derivation, network prefix, Base58Check, 20/21-byte API conversion and invalid address rejection.",
+      "clause_id": "CRYP-003-01",
+      "item_id": "CRYP-003"
+    },
+    {
+      "case_ids": [
+        "PRIM-001-CASE-01"
+      ],
+      "clause": "Java vectors prove raw-header hash then bytes 0..7 big-endian number prefix, height extraction and full 32-byte equality",
+      "clause_id": "PRIM-001-01",
+      "item_id": "PRIM-001"
+    },
+    {
+      "case_ids": [
+        "PRIM-001-CASE-02"
+      ],
+      "clause": "repository search/evidence shows all callers use this one function, and the crate root exports only inventory-owned primitive modules.",
+      "clause_id": "PRIM-001-02",
+      "item_id": "PRIM-001"
+    },
+    {
+      "case_ids": [
+        "PRIM-002-CASE-01"
+      ],
+      "clause": "Empty/one/two/many/order/proof vectors match Java transaction Merkle semantics exactly.",
+      "clause_id": "PRIM-002-01",
+      "item_id": "PRIM-002"
+    },
+    {
+      "case_ids": [
+        "CAPS-001-CASE-01"
+      ],
+      "clause": "`cargo test -p tron-capsules java_capsule_vectors`",
+      "clause_id": "CAPS-001-01",
+      "item_id": "CAPS-001"
+    },
+    {
+      "case_ids": [
+        "CAPS-001-CASE-02"
+      ],
+      "clause": "C1 Block/Transaction serialization, IDs and signatures: ≥1 success, malformed rejection, empty/max boundary, post-roundtrip bytes",
+      "clause_id": "CAPS-001-02",
+      "item_id": "CAPS-001"
+    },
+    {
+      "case_ids": [
+        "CAPS-001-CASE-03"
+      ],
+      "clause": "C2 Account/Witness/Votes/Proposal/Exchange/result key formulas: each type ≥1 success, invalid-key rejection, zero/max boundary, post-state/value",
+      "clause_id": "CAPS-001-03",
+      "item_id": "CAPS-001"
+    },
+    {
+      "case_ids": [
+        "CAPS-001-CASE-04"
+      ],
+      "clause": "C3 special raw/non-proto capsules: each pinned type ≥1 golden and ≥1 malformed rejection.",
+      "clause_id": "CAPS-001-04",
+      "item_id": "CAPS-001"
+    },
+    {
+      "case_ids": [
+        "CONF-001-CASE-01"
+      ],
+      "clause": "Config inventory test maps every Java network/storage/API/event/metrics/backup/autostop/lite/dynamic field to a typed Rust field or explicit unsupported error, and the crate root exports only owned configuration modules.",
+      "clause_id": "CONF-001-01",
+      "item_id": "CONF-001"
+    },
+    {
+      "case_ids": [
+        "CONF-002-CASE-01"
+      ],
+      "clause": "Differential config suite proves file/env/CLI precedence, explicit missing-file errors, units, min/max clamping, list parsing and mainnet/test/private profile normalization",
+      "clause_id": "CONF-002-01",
+      "item_id": "CONF-002"
+    },
+    {
+      "case_ids": [
+        "CONF-002-CASE-02"
+      ],
+      "clause": "package-input inventory proves every shipped/default/operator configuration and transitive include is owned or evidence-classified.",
+      "clause_id": "CONF-002-02",
+      "item_id": "CONF-002"
+    },
+    {
+      "case_ids": [
+        "CONF-003-CASE-01"
+      ],
+      "clause": "Tests prove `network_id` and `p2p_version` are distinct required fields",
+      "clause_id": "CONF-003-01",
+      "item_id": "CONF-003"
+    },
+    {
+      "case_ids": [
+        "CONF-003-CASE-02"
+      ],
+      "clause": "HELLO uses only configured P2P version",
+      "clause_id": "CONF-003-02",
+      "item_id": "CONF-003"
+    },
+    {
+      "case_ids": [
+        "CONF-003-CASE-03"
+      ],
+      "clause": "invalid/ambiguous profiles fail closed.",
+      "clause_id": "CONF-003-03",
+      "item_id": "CONF-003"
+    },
+    {
+      "case_ids": [
+        "CONF-004-CASE-01"
+      ],
+      "clause": "Controlled runtime test changes every Java-dynamic setting class, proves atomic validated reload, rejects immutable/genesis/storage changes, and leaves the prior config active on parse/validation failure.",
+      "clause_id": "CONF-004-01",
+      "item_id": "CONF-004"
+    },
+    {
+      "case_ids": [
+        "GEN-001-CASE-01"
+      ],
+      "clause": "Java/Rust vectors build exact assets, witnesses, genesis transactions, Merkle root, header and BlockId for pinned profiles.",
+      "clause_id": "GEN-001-01",
+      "item_id": "GEN-001"
+    },
+    {
+      "case_ids": [
+        "GEN-002-CASE-01"
+      ],
+      "clause": "Fresh DB bootstrap atomically creates all account/index/witness/block/recent/history/dynamic/Khaos rows",
+      "clause_id": "GEN-002-01",
+      "item_id": "GEN-002"
+    },
+    {
+      "case_ids": [
+        "GEN-002-CASE-02"
+      ],
+      "clause": "reopen accepts exact genesis and fatally rejects nonempty mismatch.",
+      "clause_id": "GEN-002-02",
+      "item_id": "GEN-002"
+    },
+    {
+      "case_ids": [
+        "STORE-001-CASE-01"
+      ],
+      "clause": "Backend contract command proves ordered byte keys, put/get/delete/null-delete batch, seek/range/prefix/latest/iteration/reset/close/lock/corruption behavior over the DEC-STORAGE-001 backend, with success/error/boundary/reopen cases per operation family.",
+      "clause_id": "STORE-001-01",
+      "item_id": "STORE-001"
+    },
+    {
+      "case_ids": [
+        "STORE-002-CASE-01"
+      ],
+      "clause": "`cargo test -p tron-storage java_typed_store_cases`",
+      "clause_id": "STORE-002-01",
+      "item_id": "STORE-002"
+    },
+    {
+      "case_ids": [
+        "STORE-002-CASE-02"
+      ],
+      "clause": "S1 every pinned Java store has ≥1 key/value success and missing/malformed rejection",
+      "clause_id": "STORE-002-02",
+      "item_id": "STORE-002"
+    },
+    {
+      "case_ids": [
+        "STORE-002-CASE-03"
+      ],
+      "clause": "S2 transaction block-number indirection and recent summaries have zero/one/max-window boundaries and persisted post-reopen state",
+      "clause_id": "STORE-002-03",
+      "item_id": "STORE-002"
+    },
+    {
+      "case_ids": [
+        "STORE-002-CASE-04"
+      ],
+      "clause": "S3 direct versus revoking stores prove commit/revoke post-state",
+      "clause_id": "STORE-002-04",
+      "item_id": "STORE-002"
+    },
+    {
+      "case_ids": [
+        "STORE-002-CASE-05"
+      ],
+      "clause": "S4 market comparator proves equal-prefix/tie/order boundaries.",
+      "clause_id": "STORE-002-05",
+      "item_id": "STORE-002"
+    },
+    {
+      "case_ids": [
+        "STORE-003-CASE-01"
+      ],
+      "clause": "Registry test proves every revoking store advances at equal depth, raw stores are explicit, late registration is rejected and Rust schema version/migration metadata is durable.",
+      "clause_id": "STORE-003-01",
+      "item_id": "STORE-003"
+    },
+    {
+      "case_ids": [
+        "SNAP-001-CASE-01"
+      ],
+      "clause": "Ported Chainbase/Snapshot tests prove current→previous→root precedence, tombstones, union iteration, merge-ahead and weak/explicit ownership safety.",
+      "clause_id": "SNAP-001-01",
+      "item_id": "SNAP-001"
+    },
+    {
+      "case_ids": [
+        "SNAP-002-CASE-01"
+      ],
+      "clause": "Nested session tests prove build/commit/merge/revoke/pop/idempotent close and global lockstep depth under failure",
+      "clause_id": "SNAP-002-01",
+      "item_id": "SNAP-002"
+    },
+    {
+      "case_ids": [
+        "SNAP-002-CASE-02"
+      ],
+      "clause": "no async task can share an outer session accidentally.",
+      "clause_id": "SNAP-002-02",
+      "item_id": "SNAP-002"
+    },
+    {
+      "case_ids": [
+        "SNAP-003-CASE-01"
+      ],
+      "clause": "Crash matrix and checkpoint tests prove compaction/solidity pointer, v1/v2 recovery/pruning, DB semantic hash equality and restart at every fault boundary.",
+      "clause_id": "SNAP-003-01",
+      "item_id": "SNAP-003"
+    },
+    {
+      "case_ids": [
+        "CURS-001-CASE-01"
+      ],
+      "clause": "Tests independently select HEAD, SOLIDITY and PBFT views and prove physical root is not conflated with solidity",
+      "clause_id": "CURS-001-01",
+      "item_id": "CURS-001"
+    },
+    {
+      "case_ids": [
+        "CURS-001-CASE-02"
+      ],
+      "clause": "concurrent scoped queries restore prior cursor.",
+      "clause_id": "CURS-001-02",
+      "item_id": "CURS-001"
+    },
+    {
+      "case_ids": [
+        "DYN-001-CASE-01"
+      ],
+      "clause": "Generated inventory/differential tests cover every pinned Java dynamic key, default, byte encoding, missing-key exception and feature predicate.",
+      "clause_id": "DYN-001-01",
+      "item_id": "DYN-001"
+    },
+    {
+      "case_ids": [
+        "TRIE-001-CASE-01"
+      ],
+      "clause": "Java Trie vectors prove RLP/node hashing, empty root, insert/delete/order independence, lazy nodes, proofs and persistence.",
+      "clause_id": "TRIE-001-01",
+      "item_id": "TRIE-001"
+    },
+    {
+      "case_ids": [
+        "TRIE-002-CASE-01"
+      ],
+      "clause": "Per-block tests initialize from parent root, hash account keys, apply ordered account updates/deletes, generate roots and reject supplied mismatches.",
+      "clause_id": "TRIE-002-01",
+      "item_id": "TRIE-002"
+    },
+    {
+      "case_ids": [
+        "TX-001-CASE-01"
+      ],
+      "clause": "Differential suite proves exactly-one-contract, canonical Any, TAPOS, size/result, expiration, duplicate/cache and contract-type admission with exact errors.",
+      "clause_id": "TX-001-01",
+      "item_id": "TX-001"
+    },
+    {
+      "case_ids": [
+        "TXPOOL-001-CASE-01"
+      ],
+      "clause": "`cargo test -p tron-execution java_pending_service_cases`",
+      "clause_id": "TXPOOL-001-01",
+      "item_id": "TXPOOL-001"
+    },
+    {
+      "case_ids": [
+        "TXPOOL-001-CASE-02"
+      ],
+      "clause": "P1 Wallet and P2P admission enter one pool with atomic duplicate races and exact errors",
+      "clause_id": "TXPOOL-001-02",
+      "item_id": "TXPOOL-001"
+    },
+    {
+      "case_ids": [
+        "TXPOOL-001-CASE-03"
+      ],
+      "clause": "P2 capacity/backpressure/order and smart-contract queue each cover empty/full/overflow/fairness boundaries",
+      "clause_id": "TXPOOL-001-03",
+      "item_id": "TXPOOL-001"
+    },
+    {
+      "case_ids": [
+        "TXPOOL-001-CASE-04"
+      ],
+      "clause": "P3 expiration/eviction and API-visible pending queries match Java clocks/config",
+      "clause_id": "TXPOOL-001-04",
+      "item_id": "TXPOOL-001"
+    },
+    {
+      "case_ids": [
+        "TXPOOL-001-CASE-05"
+      ],
+      "clause": "P4 accepted-block removal and failed/forked-block requeue occur exactly once in canonical order",
+      "clause_id": "TXPOOL-001-05",
+      "item_id": "TXPOOL-001"
+    },
+    {
+      "case_ids": [
+        "TXPOOL-001-CASE-06"
+      ],
+      "clause": "P5 configured restart policy, shutdown drain and reopen post-state are explicit and differential.",
+      "clause_id": "TXPOOL-001-06",
+      "item_id": "TXPOOL-001"
+    },
+    {
+      "case_ids": [
+        "TX-002-CASE-01"
+      ],
+      "clause": "Signature suite proves permission selection, operation bitset, duplicate signer rejection, weights/thresholds, shielded special case and tx ID hash-engine selection.",
+      "clause_id": "TX-002-01",
+      "item_id": "TX-002"
+    },
+    {
+      "case_ids": [
+        "RES-001-CASE-01"
+      ],
+      "clause": "ResourceProcessor vectors prove precision, decay, legacy/V2 windows, delegated merge and fee routing to pool/burn/blackhole.",
+      "clause_id": "RES-001-01",
+      "item_id": "RES-001"
+    },
+    {
+      "case_ids": [
+        "RES-002-CASE-01"
+      ],
+      "clause": "Bandwidth differential suite proves branch order, account/asset/public/free/frozen usage, new-account policy, result-size handling and receipt fields.",
+      "clause_id": "RES-002-01",
+      "item_id": "RES-002"
+    },
+    {
+      "case_ids": [
+        "RES-003-CASE-01"
+      ],
+      "clause": "Energy/receipt suite proves frozen/adaptive limits, origin/caller split, penalties, fee limit, timeout billing and persisted `ResourceReceipt` fields.",
+      "clause_id": "RES-003-01",
+      "item_id": "RES-003"
+    },
+    {
+      "case_ids": [
+        "ACT-001-CASE-01"
+      ],
+      "clause": "Package command partitions account create/update/id/permission, witness create/update, vote, reward and withdrawal",
+      "clause_id": "ACT-001-01",
+      "item_id": "ACT-001"
+    },
+    {
+      "case_ids": [
+        "ACT-001-CASE-02"
+      ],
+      "clause": "each operation has Java success, exact rejection/error, zero/max boundary and fees/results/store post-state cases.",
+      "clause_id": "ACT-001-02",
+      "item_id": "ACT-001"
+    },
+    {
+      "case_ids": [
+        "ACT-002-CASE-01"
+      ],
+      "clause": "Package command partitions TRX transfer, asset transfer/issue/participate/update/unfreeze and V1/V2 modes",
+      "clause_id": "ACT-002-01",
+      "item_id": "ACT-002"
+    },
+    {
+      "case_ids": [
+        "ACT-002-CASE-02"
+      ],
+      "clause": "each family has success, invalid/overflow rejection, zero/max boundary and balances/index/fee post-state cases.",
+      "clause_id": "ACT-002-02",
+      "item_id": "ACT-002"
+    },
+    {
+      "case_ids": [
+        "ACT-003-CASE-01"
+      ],
+      "clause": "Package command partitions proposal create/approve/delete, parameter dependency and maintenance activation",
+      "clause_id": "ACT-003-01",
+      "item_id": "ACT-003"
+    },
+    {
+      "case_ids": [
+        "ACT-003-CASE-02"
+      ],
+      "clause": "each family has success, unauthorized/invalid rejection, activation boundary and dynamic-property/bitset post-state cases.",
+      "clause_id": "ACT-003-02",
+      "item_id": "ACT-003"
+    },
+    {
+      "case_ids": [
+        "ACT-004-CASE-01"
+      ],
+      "clause": "Package command partitions legacy/V2 freeze/unfreeze/delegate/undelegate/cancel/reward",
+      "clause_id": "ACT-004-01",
+      "item_id": "ACT-004"
+    },
+    {
+      "case_ids": [
+        "ACT-004-CASE-02"
+      ],
+      "clause": "each has success, lock/ownership rejection, window/zero/max boundary and balance/index/weight post-state cases.",
+      "clause_id": "ACT-004-02",
+      "item_id": "ACT-004"
+    },
+    {
+      "case_ids": [
+        "ACT-005-CASE-01"
+      ],
+      "clause": "Package command partitions exchange create/inject/withdraw/trade and market sell/cancel/order-book behavior",
+      "clause_id": "ACT-005-01",
+      "item_id": "ACT-005"
+    },
+    {
+      "case_ids": [
+        "ACT-005-CASE-02"
+      ],
+      "clause": "each has success, funds/price rejection, rounding/zero/max boundary and balance/link/fee post-state cases.",
+      "clause_id": "ACT-005-02",
+      "item_id": "ACT-005"
+    },
+    {
+      "case_ids": [
+        "ACT-006-CASE-01"
+      ],
+      "clause": "Package command partitions Sapling shape/native proof, anchors/nullifiers/commitments, pool accounting/cache and one-shielded-per-block",
+      "clause_id": "ACT-006-01",
+      "item_id": "ACT-006"
+    },
+    {
+      "case_ids": [
+        "ACT-006-CASE-02"
+      ],
+      "clause": "each has valid proof, invalid/duplicate rejection, empty/max boundary and atomic pool/trie post-state cases.",
+      "clause_id": "ACT-006-02",
+      "item_id": "ACT-006"
+    },
+    {
+      "case_ids": [
+        "ACT-007-CASE-01"
+      ],
+      "clause": "Exhaustive ContractType registry test proves every pinned supported type dispatches identically and unsupported types return exact errors",
+      "clause_id": "ACT-007-01",
+      "item_id": "ACT-007"
+    },
+    {
+      "case_ids": [
+        "ACT-007-CASE-02"
+      ],
+      "clause": "no Java actuator is silently absent.",
+      "clause_id": "ACT-007-02",
+      "item_id": "ACT-007"
+    },
+    {
+      "case_ids": [
+        "VM-001-CASE-01"
+      ],
+      "clause": "Repository tests prove root/child caches across accounts/code/contracts/ABI/state/storage/transient/delegation/votes/market/dynamic domains and exact commit/revert/zero-delete semantics.",
+      "clause_id": "VM-001-01",
+      "item_id": "VM-001"
+    },
+    {
+      "case_ids": [
+        "VM-002-CASE-01"
+      ],
+      "clause": "Adapter differential suite proves stack/memory/call/create/revert mechanics while disabling Ethereum defaults for gas, nonce, addresses, storage, forks and state commit.",
+      "clause_id": "VM-002-01",
+      "item_id": "VM-002"
+    },
+    {
+      "case_ids": [
+        "VM-003-CASE-01"
+      ],
+      "clause": "Java VM vectors prove 256-bit arithmetic, memory, stack, control flow, call/create depth, refunds, failure/result codes and exact base energy.",
+      "clause_id": "VM-003-01",
+      "item_id": "VM-003"
+    },
+    {
+      "case_ids": [
+        "VM-004-CASE-01"
+      ],
+      "clause": "`cargo test -p tron-tvm java_tron_opcode_cases`",
+      "clause_id": "VM-004-01",
+      "item_id": "VM-004"
+    },
+    {
+      "case_ids": [
+        "VM-004-CASE-02"
+      ],
+      "clause": "V1 TRC10",
+      "clause_id": "VM-004-02",
+      "item_id": "VM-004"
+    },
+    {
+      "case_ids": [
+        "VM-004-CASE-03"
+      ],
+      "clause": "V2 freeze/vote/resource",
+      "clause_id": "VM-004-03",
+      "item_id": "VM-004"
+    },
+    {
+      "case_ids": [
+        "VM-004-CASE-04"
+      ],
+      "clause": "V3 21-byte conversion",
+      "clause_id": "VM-004-04",
+      "item_id": "VM-004"
+    },
+    {
+      "case_ids": [
+        "VM-004-CASE-05"
+      ],
+      "clause": "V4 CPU deadlines/fair/dynamic energy",
+      "clause_id": "VM-004-05",
+      "item_id": "VM-004"
+    },
+    {
+      "case_ids": [
+        "VM-004-CASE-06"
+      ],
+      "clause": "V5 internal transactions—each family requires success, exact failure, activation/limit boundary and energy/result/state post-condition cases.",
+      "clause_id": "VM-004-06",
+      "item_id": "VM-004"
+    },
+    {
+      "case_ids": [
+        "VM-005-CASE-01"
+      ],
+      "clause": "Fixed vectors prove standard precompiles `ECRecover`, `SHA256`, `RIPEMD`, `Identity`, `ModExp`, `BN128`, and `Blake2F` addresses, costs and failure conventions.",
+      "clause_id": "VM-005-01",
+      "item_id": "VM-005"
+    },
+    {
+      "case_ids": [
+        "VM-006-CASE-01"
+      ],
+      "clause": "Signature, Sapling, reward/SR/vote and FreezeV2/resource query precompile vectors match activation, output and failure/energy semantics.",
+      "clause_id": "VM-006-01",
+      "item_id": "VM-006"
+    },
+    {
+      "case_ids": [
+        "FORK-001-CASE-01"
+      ],
+      "clause": "Per-block immutable rules match DynamicProperties/ForkController/ProposalService activation timing, dependencies, upgrade/downgrade and permission bitsets.",
+      "clause_id": "FORK-001-01",
+      "item_id": "FORK-001"
+    },
+    {
+      "case_ids": [
+        "VM-007-CASE-01"
+      ],
+      "clause": "TransactionTrace differential suite matches create/trigger/constant, billing/finalization, retry OUT_OF_TIME, logs/internal/delete/revert/error, receipts and result codes.",
+      "clause_id": "VM-007-01",
+      "item_id": "VM-007"
+    },
+    {
+      "case_ids": [
+        "BLK-001-CASE-01"
+      ],
+      "clause": "`cargo test -p tron-chain java_block_validation_cases`",
+      "clause_id": "BLK-001-01",
+      "item_id": "BLK-001"
+    },
+    {
+      "case_ids": [
+        "BLK-001-CASE-02"
+      ],
+      "clause": "B1 size/future/provenance",
+      "clause_id": "BLK-001-02",
+      "item_id": "BLK-001"
+    },
+    {
+      "case_ids": [
+        "BLK-001-CASE-03"
+      ],
+      "clause": "B2 parent/height/BlockId",
+      "clause_id": "BLK-001-03",
+      "item_id": "BLK-001"
+    },
+    {
+      "case_ids": [
+        "BLK-001-CASE-04"
+      ],
+      "clause": "B3 signature/schedule/slot",
+      "clause_id": "BLK-001-04",
+      "item_id": "BLK-001"
+    },
+    {
+      "case_ids": [
+        "BLK-001-CASE-05"
+      ],
+      "clause": "B4 Merkle/shielded/account-root—each has valid, exact rejection, limit boundary and no-mutation post-state cases.",
+      "clause_id": "BLK-001-05",
+      "item_id": "BLK-001"
+    },
+    {
+      "case_ids": [
+        "BLK-002-CASE-01"
+      ],
+      "clause": "Replay proves per-tx session merge/revoke, execution, rewards/results/stores/dynamic/events, pending removal and atomic failure rollback with success/rejection/boundary/post-state cases.",
+      "clause_id": "BLK-002-01",
+      "item_id": "BLK-002"
+    },
+    {
+      "case_ids": [
+        "KH-001-CASE-01"
+      ],
+      "clause": "Ported Khaos tests prove linked/unlinked branches, continuity, same-height retention, tip selection, extraction, pruning and capacity.",
+      "clause_id": "KH-001-01",
+      "item_id": "KH-001"
+    },
+    {
+      "case_ids": [
+        "KH-002-CASE-01"
+      ],
+      "clause": "Fork/switch-back cases prove rollback/apply, popped-tx requeue exactly once in canonical order and invalid-fork restoration",
+      "clause_id": "KH-002-01",
+      "item_id": "KH-002"
+    },
+    {
+      "case_ids": [
+        "KH-002-CASE-02"
+      ],
+      "clause": "crash injection at each rollback/apply/cursor/index/requeue/commit phase restarts to complete old or new branch with matching pool/cursors/roots/Khaos metadata.",
+      "clause_id": "KH-002-02",
+      "item_id": "KH-002"
+    },
+    {
+      "case_ids": [
+        "DPOS-001-CASE-01"
+      ],
+      "clause": "Witness ranking/tie-break, caps 27/127, 21-byte packing, active/current schedules and job flags match Java.",
+      "clause_id": "DPOS-001-01",
+      "item_id": "DPOS-001"
+    },
+    {
+      "case_ids": [
+        "DPOS-002-CASE-01"
+      ],
+      "clause": "DPoS vectors prove 3000ms slots, first-block exception, maintenance skip=2, scheduled witness, optimized timestamp and future/clock errors.",
+      "clause_id": "DPOS-002-01",
+      "item_id": "DPOS-002"
+    },
+    {
+      "case_ids": [
+        "DPOS-003-CASE-01"
+      ],
+      "clause": "`cargo test -p tron-consensus java_maintenance_cases`",
+      "clause_id": "DPOS-003-01",
+      "item_id": "DPOS-003"
+    },
+    {
+      "case_ids": [
+        "DPOS-003-CASE-02"
+      ],
+      "clause": "counters, participation, rotation, proposals/rewards/next-maintenance each require success, rejection/ineligible, threshold boundary and persisted post-state cases.",
+      "clause_id": "DPOS-003-02",
+      "item_id": "DPOS-003"
+    },
+    {
+      "case_ids": [
+        "DPOS-004-CASE-01"
+      ],
+      "clause": "Replay proves monotonic 70%-witness solidity, independent snapshot solidity, Khaos/revoking waterline and unsolidified gating.",
+      "clause_id": "DPOS-004-01",
+      "item_id": "DPOS-004"
+    },
+    {
+      "case_ids": [
+        "PBFT-001-CASE-01"
+      ],
+      "clause": "Raw/PBFTCommitResult vectors prove exact bytes, hash/sign/recovery, block/SRL view/epoch and signer validation.",
+      "clause_id": "PBFT-001-01",
+      "item_id": "PBFT-001"
+    },
+    {
+      "case_ids": [
+        "PBFT-002-CASE-01"
+      ],
+      "clause": "`cargo test -p tron-consensus java_pbft_state_cases`",
+      "clause_id": "PBFT-002-01",
+      "item_id": "PBFT-002"
+    },
+    {
+      "case_ids": [
+        "PBFT-002-CASE-02"
+      ],
+      "clause": "PREPREPARE/PREPARE/COMMIT success, signer/signature/epoch rejection, duplicate/forward/timeout boundary and 19/27/witness-set post-state cases use strengthened Java fixtures.",
+      "clause_id": "PBFT-002-02",
+      "item_id": "PBFT-002"
+    },
+    {
+      "case_ids": [
+        "PBFT-003-CASE-01"
+      ],
+      "clause": "Aggregate persistence/cursor, cached sync commit and block/SRL carriage each have success, malformed/stale rejection, empty/epoch boundary and restart post-state cases.",
+      "clause_id": "PBFT-003-01",
+      "item_id": "PBFT-003"
+    },
+    {
+      "case_ids": [
+        "CHAIN-INT-001-CASE-01"
+      ],
+      "clause": "Production selects persistent adapter",
+      "clause_id": "CHAIN-INT-001-01",
+      "item_id": "CHAIN-INT-001"
+    },
+    {
+      "case_ids": [
+        "CHAIN-INT-001-CASE-02"
+      ],
+      "clause": "all fork/PBFT/validation methods are real",
+      "clause_id": "CHAIN-INT-001-02",
+      "item_id": "CHAIN-INT-001"
+    },
+    {
+      "case_ids": [
+        "CHAIN-INT-001-CASE-03"
+      ],
+      "clause": "Memory adapter is test-only",
+      "clause_id": "CHAIN-INT-001-03",
+      "item_id": "CHAIN-INT-001"
+    },
+    {
+      "case_ids": [
+        "CHAIN-INT-001-CASE-04"
+      ],
+      "clause": "restart/replay passes.",
+      "clause_id": "CHAIN-INT-001-04",
+      "item_id": "CHAIN-INT-001"
+    },
+    {
+      "case_ids": [
+        "PROD-001-CASE-01"
+      ],
+      "clause": "Differential cases cover eligibility/slot/maintenance, deterministic TXPOOL-001 selection/limits, roots/results/signature, consensus notification, producer block through real ADV-002 inventory/fetch/broadcast and atomic import",
+      "clause_id": "PROD-001-01",
+      "item_id": "PROD-001"
+    },
+    {
+      "case_ids": [
+        "PROD-001-CASE-02"
+      ],
+      "clause": "failure requeues once, restart preserves pool/slot safety and shutdown emits no partial/duplicate block.",
+      "clause_id": "PROD-001-02",
+      "item_id": "PROD-001"
+    },
+    {
+      "case_ids": [
+        "KEY-001-CASE-01"
+      ],
+      "clause": "Cross-profile custody gate covers every long-lived witness, P2P identity, DNS publication, API/plugin credential, shielded/native private key and release-signing/attestation key: generation/import formats, encryption/KDF, owner/mode and symlink rejection, atomic writes, noninteractive injection, backup/restore, rotation/identity continuity, log/error/argument/metric/core-dump redaction, and failure-closed startup",
+      "clause_id": "KEY-001-01",
+      "item_id": "KEY-001"
+    },
+    {
+      "case_ids": [
+        "KEY-001-CASE-02"
+      ],
+      "clause": "fixture keys are explicitly segregated from production secrets.",
+      "clause_id": "KEY-001-02",
+      "item_id": "KEY-001"
+    },
+    {
+      "case_ids": [
+        "NET-001-CASE-01"
+      ],
+      "clause": "Lifecycle tests prove one accept/dial path, bounded queues, proactive HELLO, socket shutdown, exactly one disconnect event and no silent codec fallback",
+      "clause_id": "NET-001-01",
+      "item_id": "NET-001"
+    },
+    {
+      "case_ids": [
+        "NET-001-CASE-02"
+      ],
+      "clause": "the crate root exposes only inventory-owned transport/protocol modules.",
+      "clause_id": "NET-001-02",
+      "item_id": "NET-001"
+    },
+    {
+      "case_ids": [
+        "NET-002-CASE-01"
+      ],
+      "clause": "Captured Java HELLO proves canonical node ID representation",
+      "clause_id": "NET-002-01",
+      "item_id": "NET-002"
+    },
+    {
+      "case_ids": [
+        "NET-002-CASE-02"
+      ],
+      "clause": "Rust persists/signs/adopts it through KEY-001 custody, atomically rekeys temporary IDs and handles collisions/cleanup without duplicate map entries.",
+      "clause_id": "NET-002-02",
+      "item_id": "NET-002"
+    },
+    {
+      "case_ids": [
+        "NET-003-CASE-01"
+      ],
+      "clause": "Differential handshake matrix proves required fields and ordered duplicate/malformed/relay/lowest/version/genesis/solid/fork/below-head decisions with exact reasons and sync-direction transition.",
+      "clause_id": "NET-003-01",
+      "item_id": "NET-003"
+    },
+    {
+      "case_ids": [
+        "NET-004-CASE-01"
+      ],
+      "clause": "Java transcript parity for default flags, on-connect direction, idle/sync-idle, caches, latency, cleanup, reasoned disconnect and one-hour bad peer bans.",
+      "clause_id": "NET-004-01",
+      "item_id": "NET-004"
+    },
+    {
+      "case_ids": [
+        "DISC-001-CASE-01"
+      ],
+      "clause": "Tests cover seed DNS/IP resolution, self-filter, active/passive/trust/fast-forward, same-IP/connection caps, min connection maintenance and reconnect",
+      "clause_id": "DISC-001-01",
+      "item_id": "DISC-001"
+    },
+    {
+      "case_ids": [
+        "DISC-001-CASE-02"
+      ],
+      "clause": "the current monolithic discovery input is owned until cleanly replaced by the planned submodules.",
+      "clause_id": "DISC-001-02",
+      "item_id": "DISC-001"
+    },
+    {
+      "case_ids": [
+        "DISC-002-CASE-01"
+      ],
+      "clause": "Restart test persists good/table peers separately from chain DB and restores deterministic bootstrap/admission state.",
+      "clause_id": "DISC-002-01",
+      "item_id": "DISC-002"
+    },
+    {
+      "case_ids": [
+        "DISC-003-CASE-01"
+      ],
+      "clause": "Controlled fixture proves Java-compatible `tree://pubkey@domain` parsing/verification, refresh and configured publication/signing behavior through KEY-001, or row remains BLOCKED with dependency artifact evidence.",
+      "clause_id": "DISC-003-01",
+      "item_id": "DISC-003"
+    },
+    {
+      "case_ids": [
+        "DISC-004-CASE-01"
+      ],
+      "clause": "Java↔Rust UDP Ping/Pong/FindNeighbours/Neighbours/Backup vectors and live fixture prove code `0x30..0x33`, endpoint validation and rate limits.",
+      "clause_id": "DISC-004-01",
+      "item_id": "DISC-004"
+    },
+    {
+      "case_ids": [
+        "NET-005-CASE-01"
+      ],
+      "clause": "Churn and loopback tests prove active/passive counts, canonical identity, duplicate/per-IP rejection, timeout, graceful disconnect, ban expiry and no leaked sockets/tasks/maps",
+      "clause_id": "NET-005-01",
+      "item_id": "NET-005"
+    },
+    {
+      "case_ids": [
+        "NET-005-CASE-02"
+      ],
+      "clause": "the compatibility crate root exposes only inventory-owned modules.",
+      "clause_id": "NET-005-02",
+      "item_id": "NET-005"
+    },
+    {
+      "case_ids": [
+        "SYNC-001-CASE-01"
+      ],
+      "clause": "Differential summary vectors cover sparse low→high summaries, fork/Khaos IDs, sync begin, pending IDs and peer ahead/behind/equal.",
+      "clause_id": "SYNC-001-01",
+      "item_id": "SYNC-001"
+    },
+    {
+      "case_ids": [
+        "SYNC-002-CASE-01"
+      ],
+      "clause": "Server tests consume `BlockInventory(Type.SYNC)`, find newest common main-chain ID and return contiguous `ChainInventory` including common anchor, up to +2000 IDs, correct `remain_num`",
+      "clause_id": "SYNC-002-01",
+      "item_id": "SYNC-002"
+    },
+    {
+      "case_ids": [
+        "SYNC-002-CASE-02"
+      ],
+      "clause": "the current combined handler input remains owned during its planned split.",
+      "clause_id": "SYNC-002-02",
+      "item_id": "SYNC-002"
+    },
+    {
+      "case_ids": [
+        "SYNC-003-CASE-01"
+      ],
+      "clause": "Client tests enforce outstanding-anchor correlation, nonempty/max/2000/2001/final-size, number/hash continuity, future waterline, inclusive-anchor removal and no inventory truncation.",
+      "clause_id": "SYNC-003-01",
+      "item_id": "SYNC-003"
+    },
+    {
+      "case_ids": [
+        "SYNC-004-CASE-01"
+      ],
+      "clause": "Fetch scheduler proves global/per-peer request ownership, 100-block cap, dedupe, advertised/range authorization, timeout/requeue/backoff and `ITEM_NOT_FOUND` recovery.",
+      "clause_id": "SYNC-004-01",
+      "item_id": "SYNC-004"
+    },
+    {
+      "case_ids": [
+        "SYNC-005-CASE-01"
+      ],
+      "clause": "Tests prove canonical number-prefixed BlockId, requested-only/size/future checks, bounded out-of-order buffering and apply of only exact next number/parent.",
+      "clause_id": "SYNC-005-01",
+      "item_id": "SYNC-005"
+    },
+    {
+      "case_ids": [
+        "SYNC-006-CASE-01"
+      ],
+      "clause": "Transcript/restart test proves multi-batch progress, `remain_num`, head/solid changes, PBFT commit side data, timeout reason, disconnect cleanup, reconnect/resume and no-loss restart",
+      "clause_id": "SYNC-006-01",
+      "item_id": "SYNC-006"
+    },
+    {
+      "case_ids": [
+        "SYNC-006-CASE-02"
+      ],
+      "clause": "the crate root exposes only inventory-owned sync modules.",
+      "clause_id": "SYNC-006-02",
+      "item_id": "SYNC-006"
+    },
+    {
+      "case_ids": [
+        "ADV-001-CASE-01"
+      ],
+      "clause": "`(hash,type)` receive/spread/request caches, expiry, solid/freshness filters, global queues and disconnect requeue match Java AdvService vectors.",
+      "clause_id": "ADV-001-01",
+      "item_id": "ADV-001"
+    },
+    {
+      "case_ids": [
+        "ADV-002-CASE-01"
+      ],
+      "clause": "Mixed-node tests prove block inventory, requested fetch serving, producer-originated and accepted-block rebroadcast, no advertise at/below solid and fast-forward witness relay.",
+      "clause_id": "ADV-002-01",
+      "item_id": "ADV-002"
+    },
+    {
+      "case_ids": [
+        "ADV-003-CASE-01"
+      ],
+      "clause": "Java↔Rust tests prove Inventory→Fetch→TRXS provenance, smart-contract queueing and admission into TXPOOL-001, backpressure, rebroadcast and cache behavior.",
+      "clause_id": "ADV-003-01",
+      "item_id": "ADV-003"
+    },
+    {
+      "case_ids": [
+        "ABUSE-001-CASE-01"
+      ],
+      "clause": "Adversarial suite proves per-element TRX limit, block/fetch provenance, inbound queue backpressure, rate limits, bans, resilience pruning and block-sync progress under transaction flood",
+      "clause_id": "ABUSE-001-01",
+      "item_id": "ABUSE-001"
+    },
+    {
+      "case_ids": [
+        "ABUSE-001-CASE-02"
+      ],
+      "clause": "shared P2P robustness limits remain owned here.",
+      "clause_id": "ABUSE-001-02",
+      "item_id": "ABUSE-001"
+    },
+    {
+      "case_ids": [
+        "API-001-CASE-01"
+      ],
+      "clause": "Wallet differential suite covers queries/builders, exact return/errors, cursor reads, broadcast admission into TXPOOL-001 and pending queries.",
+      "clause_id": "API-001-01",
+      "item_id": "API-001"
+    },
+    {
+      "case_ids": [
+        "API-002-CASE-01"
+      ],
+      "clause": "Descriptor-driven live matrix covers Wallet, WalletSolidity, Database, Monitor, optional WalletExtension, ports, unary/stream status, disabled APIs and role gates using DEC-RPC-001.",
+      "clause_id": "API-002-01",
+      "item_id": "API-002"
+    },
+    {
+      "case_ids": [
+        "API-003-CASE-01"
+      ],
+      "clause": "Java vectors prove visible modes, bytes/Base58/names, casing, presence/defaults, unknown tolerance, Any, raw_data_hex, txID and errors.",
+      "clause_id": "API-003-01",
+      "item_id": "API-003"
+    },
+    {
+      "case_ids": [
+        "API-004-CASE-01"
+      ],
+      "clause": "Route inventory/live calls cover every `/wallet`, `/net`, `/monitor` route, aliases/casing, GET/JSON/form, malformed/missing and filters.",
+      "clause_id": "API-004-01",
+      "item_id": "API-004"
+    },
+    {
+      "case_ids": [
+        "API-005-CASE-01"
+      ],
+      "clause": "Live `/walletsolidity` and `/walletpbft` matrix proves separate ports/views, enabled methods, prices/history and no cursor leakage.",
+      "clause_id": "API-005-01",
+      "item_id": "API-005"
+    },
+    {
+      "case_ids": [
+        "API-006-CASE-01"
+      ],
+      "clause": "Fixed Block/Transaction/Receipt vectors prove synthetic fields, TRON hashes/addresses, quantities, logs and exact defaults.",
+      "clause_id": "API-006-01",
+      "item_id": "API-006"
+    },
+    {
+      "case_ids": [
+        "API-007-CASE-01"
+      ],
+      "clause": "`/jsonrpc` matrix proves envelope, IDs, methods/stubs, exact errors, tags and cursor restrictions.",
+      "clause_id": "API-007-01",
+      "item_id": "API-007"
+    },
+    {
+      "case_ids": [
+        "API-008-CASE-01"
+      ],
+      "clause": "Differential tests prove topic/address/range validation, blooms/matching, max range, concurrency, expiry and full/solid/PBFT sources.",
+      "clause_id": "API-008-01",
+      "item_id": "API-008"
+    },
+    {
+      "case_ids": [
+        "API-009-CASE-01"
+      ],
+      "clause": "Lite/history boundaries match Java endpoints and old-block errors across gRPC/HTTP/JSON-RPC while consuming API-008 filters.",
+      "clause_id": "API-009-01",
+      "item_id": "API-009"
+    },
+    {
+      "case_ids": [
+        "API-010-CASE-01"
+      ],
+      "clause": "Acceptance explicitly reproduces Java external plaintext client behavior and unavailable-service error, or records separately approved server implementation",
+      "clause_id": "API-010-01",
+      "item_id": "API-010"
+    },
+    {
+      "case_ids": [
+        "API-010-CASE-02"
+      ],
+      "clause": "schema declaration is not mistaken for served API.",
+      "clause_id": "API-010-02",
+      "item_id": "API-010"
+    },
+    {
+      "case_ids": [
+        "EVT-001-CASE-01"
+      ],
+      "clause": "Fork fixtures prove event parent linking, competing branches, removed-old-before-new ordering, solid walk and pruning.",
+      "clause_id": "EVT-001-01",
+      "item_id": "EVT-001"
+    },
+    {
+      "case_ids": [
+        "EVT-002-CASE-01"
+      ],
+      "clause": "v0/v1, history start, realtime, solidified transaction/block/contract triggers, filters and busy/drop behavior match Java tests.",
+      "clause_id": "EVT-002-01",
+      "item_id": "EVT-002"
+    },
+    {
+      "case_ids": [
+        "EVT-003-CASE-01"
+      ],
+      "clause": "Plugin/IPC contract proves seven handlers, topic/server/DB init and accepted PF4J-equivalent or versioned external boundary.",
+      "clause_id": "EVT-003-01",
+      "item_id": "EVT-003"
+    },
+    {
+      "case_ids": [
+        "EVT-004-CASE-01"
+      ],
+      "clause": "Controlled ZeroMQ consumer proves JSON/topic/PUB/HWM and intentional overflow/no-ack semantics.",
+      "clause_id": "EVT-004-01",
+      "item_id": "EVT-004"
+    },
+    {
+      "case_ids": [
+        "MET-001-CASE-01"
+      ],
+      "clause": "Metric inventory test maps exact Java Prometheus names/labels and JSON node/metrics fields or approved versioned translations",
+      "clause_id": "MET-001-01",
+      "item_id": "MET-001"
+    },
+    {
+      "case_ids": [
+        "MET-001-CASE-02"
+      ],
+      "clause": "the crate root exports only inventory-owned metrics modules.",
+      "clause_id": "MET-001-02",
+      "item_id": "MET-001"
+    },
+    {
+      "case_ids": [
+        "MET-002-CASE-01"
+      ],
+      "clause": "Scenario proves peer/message/bytes/elements/queues/timeouts/disconnect/block/API metrics change with exact labels",
+      "clause_id": "MET-002-01",
+      "item_id": "MET-002"
+    },
+    {
+      "case_ids": [
+        "MET-002-CASE-02"
+      ],
+      "clause": "zero-byte and unwired counters fail.",
+      "clause_id": "MET-002-02",
+      "item_id": "MET-002"
+    },
+    {
+      "case_ids": [
+        "MET-003-CASE-01"
+      ],
+      "clause": "Live scrape on configured default-compatible port exposes JVM/process/OS-equivalent feasible metrics and protocol series",
+      "clause_id": "MET-003-01",
+      "item_id": "MET-003"
+    },
+    {
+      "case_ids": [
+        "MET-003-CASE-02"
+      ],
+      "clause": "JSON stats/node-info match fixture.",
+      "clause_id": "MET-003-02",
+      "item_id": "MET-003"
+    },
+    {
+      "case_ids": [
+        "MET-004-CASE-01"
+      ],
+      "clause": "Config/evidence either reproduces Java's separately gated Dropwizard/Influx reporting names, interval and failure behavior, or disables it through an approved versioned incompatibility",
+      "clause_id": "MET-004-01",
+      "item_id": "MET-004"
+    },
+    {
+      "case_ids": [
+        "MET-004-CASE-02"
+      ],
+      "clause": "omission cannot be implicit.",
+      "clause_id": "MET-004-02",
+      "item_id": "MET-004"
+    },
+    {
+      "case_ids": [
+        "LOG-001-CASE-01"
+      ],
+      "clause": "Differential operational scenarios inventory Java categories/levels and configured outputs",
+      "clause_id": "LOG-001-01",
+      "item_id": "LOG-001"
+    },
+    {
+      "case_ids": [
+        "LOG-001-CASE-02"
+      ],
+      "clause": "verify required timestamp/profile/node/peer/tx/block/request/error identifiers for lifecycle, network, sync, block, API and event records",
+      "clause_id": "LOG-001-02",
+      "item_id": "LOG-001"
+    },
+    {
+      "case_ids": [
+        "LOG-001-CASE-03"
+      ],
+      "clause": "validate runtime/static level behavior, format, rotation/retention where exposed, deterministic correlation, bounded failure handling, and KEY-001 secret redaction.",
+      "clause_id": "LOG-001-03",
+      "item_id": "LOG-001"
+    },
+    {
+      "case_ids": [
+        "OPS-001-CASE-01"
+      ],
+      "clause": "Service supervisor tests prove ordered readiness/start/stop, cancellation, per-service deadlines, failure/exit mapping and no task/socket leak.",
+      "clause_id": "OPS-001-01",
+      "item_id": "OPS-001"
+    },
+    {
+      "case_ids": [
+        "OPS-002-CASE-01"
+      ],
+      "clause": "Packaged smoke starts all supported services and full-node/SolidityNode topologies using CONF-004 reload wiring, probes external boundaries and role ports, atomically applies valid dynamic reloads while failed/immutable reloads retain the prior live configuration, handles SIGTERM/Ctrl-C, drains pending/ingestion queues, flushes/checkpoints/closes lock, restarts persisted state and rejects placeholders as ready.",
+      "clause_id": "OPS-002-01",
+      "item_id": "OPS-002"
+    },
+    {
+      "case_ids": [
+        "OPS-003-CASE-01"
+      ],
+      "clause": "Height/count/time autostop fixtures prove validation, exclusivity and exit only after durable target block/solidity.",
+      "clause_id": "OPS-003-01",
+      "item_id": "OPS-003"
+    },
+    {
+      "case_ids": [
+        "OPS-004-CASE-01"
+      ],
+      "clause": "Controlled peer/snapshot tests prove backup election/keepalive, safe snapshot and recovery/status.",
+      "clause_id": "OPS-004-01",
+      "item_id": "OPS-004"
+    },
+    {
+      "case_ids": [
+        "OPS-005-CASE-01"
+      ],
+      "clause": "Archive/copy/move/lite/root/convert operate safely on Rust schema with locks/manifests/semantic preservation",
+      "clause_id": "OPS-005-01",
+      "item_id": "OPS-005"
+    },
+    {
+      "case_ids": [
+        "OPS-005-CASE-02"
+      ],
+      "clause": "no Java DB compatibility implied.",
+      "clause_id": "OPS-005-02",
+      "item_id": "OPS-005"
+    },
+    {
+      "case_ids": [
+        "OPS-006-CASE-01"
+      ],
+      "clause": "Packaged topologies include full, producer and standalone SolidityNode roles with role config/ports, mounts, readiness/health, safe signals, CONF-004 dynamic-reload delivery and digest verification",
+      "clause_id": "OPS-006-01",
+      "item_id": "OPS-006"
+    },
+    {
+      "case_ids": [
+        "OPS-006-CASE-02"
+      ],
+      "clause": "root run/stop and package scripts invoke only inventory-owned package/runtime inputs and are exercised for start, signal, orderly stop and failure exit.",
+      "clause_id": "OPS-006-02",
+      "item_id": "OPS-006"
+    },
+    {
+      "case_ids": [
+        "OPS-007-CASE-01"
+      ],
+      "clause": "CLI vectors exercise witness-key generate/import/load/password/rotation/backup/restore/errors and secret exclusion.",
+      "clause_id": "OPS-007-01",
+      "item_id": "OPS-007"
+    },
+    {
+      "case_ids": [
+        "OPS-008-CASE-01"
+      ],
+      "clause": "R0 mandatory initial release: drain/stop Rust rollout, preserve Rust state, restore separately retained pinned Java package/config/Java-owned DB, verify Java cursors/APIs/key/peer catch-up, and remain on Java or forward-recover Rust",
+      "clause_id": "OPS-008-01",
+      "item_id": "OPS-008"
+    },
+    {
+      "case_ids": [
+        "OPS-008-CASE-02"
+      ],
+      "clause": "Java never opens Rust DB.",
+      "clause_id": "OPS-008-02",
+      "item_id": "OPS-008"
+    },
+    {
+      "case_ids": [
+        "OPS-008-CASE-03"
+      ],
+      "clause": "R1 release 2+: only after immutable prior Rust digest and schema range qualification, reject unsupported downgrade-open, atomically restore compatible authenticated checkpoint, start/resync prior Rust and forward-recover.",
+      "clause_id": "OPS-008-03",
+      "item_id": "OPS-008"
+    },
+    {
+      "case_ids": [
+        "OPS-008-CASE-04"
+      ],
+      "clause": "Both record commands/digests/RTO/RPO/failure phases.",
+      "clause_id": "OPS-008-04",
+      "item_id": "OPS-008"
+    },
+    {
+      "case_ids": [
+        "SOLNODE-001-CASE-01"
+      ],
+      "clause": "`cargo test -p tron-node java_solidity_node_cases`",
+      "clause_id": "SOLNODE-001-01",
+      "item_id": "SOLNODE-001"
+    },
+    {
+      "case_ids": [
+        "SOLNODE-001-CASE-02"
+      ],
+      "clause": "S1 missing/invalid `trustNode` fails before startup",
+      "clause_id": "SOLNODE-001-02",
+      "item_id": "SOLNODE-001"
+    },
+    {
+      "case_ids": [
+        "SOLNODE-001-CASE-03"
+      ],
+      "clause": "S2 DatabaseGrpcClient polling retries/reconnects",
+      "clause_id": "SOLNODE-001-03",
+      "item_id": "SOLNODE-001"
+    },
+    {
+      "case_ids": [
+        "SOLNODE-001-CASE-04"
+      ],
+      "clause": "S3 ordered contiguous blocks pass real validation/import and inconsistent height/hash/parent is rejected without cursor advance",
+      "clause_id": "SOLNODE-001-04",
+      "item_id": "SOLNODE-001"
+    },
+    {
+      "case_ids": [
+        "SOLNODE-001-CASE-05"
+      ],
+      "clause": "S4 durable solidity/restart avoids duplicates",
+      "clause_id": "SOLNODE-001-05",
+      "item_id": "SOLNODE-001"
+    },
+    {
+      "case_ids": [
+        "SOLNODE-001-CASE-06"
+      ],
+      "clause": "S5 role ports/services exclude producer/full-only services",
+      "clause_id": "SOLNODE-001-06",
+      "item_id": "SOLNODE-001"
+    },
+    {
+      "case_ids": [
+        "SOLNODE-001-CASE-07"
+      ],
+      "clause": "S6 SIGTERM drains and closes.",
+      "clause_id": "SOLNODE-001-07",
+      "item_id": "SOLNODE-001"
+    },
+    {
+      "case_ids": [
+        "VERIFY-001-CASE-01"
+      ],
+      "clause": "Java export/Rust replay compare every height including blocks/tx/IDs/roots/receipts/dynamics/HEAD/restart",
+      "clause_id": "VERIFY-001-01",
+      "item_id": "VERIFY-001"
+    },
+    {
+      "case_ids": [
+        "VERIFY-001-CASE-02"
+      ],
+      "clause": "inventory-complete STORE-002/003 counts and ordered key/value hashes compare at every tx/block boundary and restart.",
+      "clause_id": "VERIFY-001-02",
+      "item_id": "VERIFY-001"
+    },
+    {
+      "case_ids": [
+        "VERIFY-002-CASE-01"
+      ],
+      "clause": "Fork switch/back, maintenance, missed slots, proposal/fork activation, SOLIDITY/PBFT and epochs match with full VERIFY-001 digest at every transition.",
+      "clause_id": "VERIFY-002-01",
+      "item_id": "VERIFY-002"
+    },
+    {
+      "case_ids": [
+        "VERIFY-003-CASE-01"
+      ],
+      "clause": "Development matrix covers Java↔Rust client/server, 2J+1R, 2R+1J, HELLO/Ping/rejects, Inventory→Fetch→Block and empty-Rust-DB exact-genesis sync through manifest-declared `N_sync` containing maintenance, competing fork/reorg and PBFT epoch",
+      "clause_id": "VERIFY-003-01",
+      "item_id": "VERIFY-003"
+    },
+    {
+      "case_ids": [
+        "VERIFY-003-CASE-02"
+      ],
+      "clause": "mid/post-sync restart checkpoints compare full VERIFY-001 digest plus HEAD/SOLIDITY/PBFT to Java.",
+      "clause_id": "VERIFY-003-02",
+      "item_id": "VERIFY-003"
+    },
+    {
+      "case_ids": [
+        "VERIFY-004-CASE-01"
+      ],
+      "clause": "Mixed-node block/transaction broadcast/rebroadcast/fetch/anti-abuse transcripts match Java with no event loss and one pending pool.",
+      "clause_id": "VERIFY-004-01",
+      "item_id": "VERIFY-004"
+    },
+    {
+      "case_ids": [
+        "VERIFY-005-CASE-01"
+      ],
+      "clause": "Identical fixture through Java/Rust gRPC/HTTP/JSON-RPC matches availability, fields, errors, cursors and lite/API-008 filters.",
+      "clause_id": "VERIFY-005-01",
+      "item_id": "VERIFY-005"
+    },
+    {
+      "case_ids": [
+        "VERIFY-006-CASE-01"
+      ],
+      "clause": "Event/plugin/queue, metrics, lifecycle/restart/autostop and SolidityNode polling/retry/import/ports/shutdown match Java.",
+      "clause_id": "VERIFY-006-01",
+      "item_id": "VERIFY-006"
+    },
+    {
+      "case_ids": [
+        "VERIFY-007-CASE-01"
+      ],
+      "clause": "Development deterministic producer/non-producer topologies prove assembly/signing, ADV-002 broadcast/fetch/acceptance, import, shared-pool removal/requeue, failover, restart and shutdown without duplicate slot/height.",
+      "clause_id": "VERIFY-007-01",
+      "item_id": "VERIFY-007"
+    },
+    {
+      "case_ids": [
+        "ROBUST-001-CASE-01"
+      ],
+      "clause": "Differential fuzz covers frame/protobuf/HELLO/inventory/block/message sequences",
+      "clause_id": "ROBUST-001-01",
+      "item_id": "ROBUST-001"
+    },
+    {
+      "case_ids": [
+        "ROBUST-001-CASE-02"
+      ],
+      "clause": "no panic, unbounded allocation, leak, deadlock or silent mutation",
+      "clause_id": "ROBUST-001-02",
+      "item_id": "ROBUST-001"
+    },
+    {
+      "case_ids": [
+        "ROBUST-001-CASE-03"
+      ],
+      "clause": "reasons match Java.",
+      "clause_id": "ROBUST-001-03",
+      "item_id": "ROBUST-001"
+    },
+    {
+      "case_ids": [
+        "ROBUST-002-CASE-01"
+      ],
+      "clause": "Fuzz canonical Any/admission/pending concurrency/VM/JSON/filter inputs with durable minimized mismatches.",
+      "clause_id": "ROBUST-002-01",
+      "item_id": "ROBUST-002"
+    },
+    {
+      "case_ids": [
+        "SEC-001-CASE-01"
+      ],
+      "clause": "Threat model/adversarial tests cover identity, malformed input, exhaustion, signatures, DB, pending backpressure, APIs, plugin/IPC and secrets",
+      "clause_id": "SEC-001-01",
+      "item_id": "SEC-001"
+    },
+    {
+      "case_ids": [
+        "SEC-001-CASE-02"
+      ],
+      "clause": "critical/high resolved.",
+      "clause_id": "SEC-001-02",
+      "item_id": "SEC-001"
+    },
+    {
+      "case_ids": [
+        "PERF-001-CASE-01"
+      ],
+      "clause": "Same-fixture Java/Rust benchmark reports warm-up/repeats/variance for codec, handshake, sync, replay/storage, pending, VM, APIs and metrics",
+      "clause_id": "PERF-001-01",
+      "item_id": "PERF-001"
+    },
+    {
+      "case_ids": [
+        "PERF-001-CASE-02"
+      ],
+      "clause": "correctness aborts.",
+      "clause_id": "PERF-001-02",
+      "item_id": "PERF-001"
+    },
+    {
+      "case_ids": [
+        "PERF-002-CASE-01"
+      ],
+      "clause": "Bounded 1/2/8/30-peer soak records throughput, p50/p95/p99, memory/FD/queues/restarts and approved thresholds.",
+      "clause_id": "PERF-002-01",
+      "item_id": "PERF-002"
+    },
+    {
+      "case_ids": [
+        "LIC-001-CASE-01"
+      ],
+      "clause": "Acceptance hashes lock/manifests/build/native/vendored/submodule/salvage inputs, runs license/source/ban/advisory policy, emits package SBOM/notices and fails stale exact-package evidence.",
+      "clause_id": "LIC-001-01",
+      "item_id": "LIC-001"
+    },
+    {
+      "case_ids": [
+        "PKG-SOURCE-001-CASE-01"
+      ],
+      "clause": "`./tools/migration/validate-tracker --check-package-inputs --check-package-closure FRESH-001 --package-scope planning/package-scope.json` consumes the ORCL-004 filesystem inventory rather than deriving scope only from tracker declarations.",
+      "clause_id": "PKG-SOURCE-001-01",
+      "item_id": "PKG-SOURCE-001"
+    },
+    {
+      "case_ids": [
+        "PKG-SOURCE-001-CASE-02"
+      ],
+      "clause": "It proves each discovered Cargo workspace/crate manifest, lock/toolchain/build/codegen input, configuration/profile/include, Rust source or embedded asset, node composition/service/container member, native/vendored input, and transitively invoked root/operator/package script has exactly one backticked owner transitively upstream of FRESH-001 through this aggregate.",
+      "clause_id": "PKG-SOURCE-001-02",
+      "item_id": "PKG-SOURCE-001"
+    },
+    {
+      "case_ids": [
+        "PKG-SOURCE-001-CASE-03"
+      ],
+      "clause": "Every exclusion is a finite exact-path `non-packaged` record naming release profile, discovery edge, rationale and evidence proving the input is not copied, generated, linked, embedded, invoked, sourced, or required at build/package/runtime",
+      "clause_id": "PKG-SOURCE-001-03",
+      "item_id": "PKG-SOURCE-001"
+    },
+    {
+      "case_ids": [
+        "PKG-SOURCE-001-CASE-04"
+      ],
+      "clause": "unowned, multiply owned, unclassified, stale, or newly discovered inputs fail.",
+      "clause_id": "PKG-SOURCE-001-04",
+      "item_id": "PKG-SOURCE-001"
+    },
+    {
+      "case_ids": [
+        "FRESH-001-CASE-01"
+      ],
+      "clause": "Two-phase acquisition and empty offline runner reconstruct source/codegen/build and assemble the immutable package exactly once from the accepted package-input inventory, but only after PKG-SOURCE-001 proves closure over every packaged implementation, manifest, lock/toolchain/build input, configuration, node composition, role topology, operator binary/script/tool, keystore flow, rollback asset, service/container file, native/vendored input and package source owner",
+      "clause_id": "FRESH-001-01",
+      "item_id": "FRESH-001"
+    },
+    {
+      "case_ids": [
+        "FRESH-001-CASE-02"
+      ],
+      "clause": "it records the complete inventory and classification digest, packaged-member inventory, immutable package path/digest and package SBOM/notices, and exposes that digest as the only package input accepted by later gates.",
+      "clause_id": "FRESH-001-02",
+      "item_id": "FRESH-001"
+    },
+    {
+      "case_ids": [
+        "PKG-VERIFY-001-CASE-01"
+      ],
+      "clause": "`./tools/migration/package-replay --package-digest-from planning/evidence/FRESH-001/manifest.json` reruns full replay, nontrivial exact-genesis sync, P2P/gossip/API/operations/producer/SolidityNode scenarios and atomic valid/invalid/immutable configuration reload cases using only FRESH-001",
+      "clause_id": "PKG-VERIFY-001-01",
+      "item_id": "PKG-VERIFY-001"
+    },
+    {
+      "case_ids": [
+        "PKG-VERIFY-001-CASE-02"
+      ],
+      "clause": "every manifest must equal its digest and pre-package/other-binary evidence is rejected",
+      "clause_id": "PKG-VERIFY-001-02",
+      "item_id": "PKG-VERIFY-001"
+    },
+    {
+      "case_ids": [
+        "PKG-VERIFY-001-CASE-03"
+      ],
+      "clause": "named checkpoints compare full state digest and three cursors.",
+      "clause_id": "PKG-VERIFY-001-03",
+      "item_id": "PKG-VERIFY-001"
+    },
+    {
+      "case_ids": [
+        "GATE-000-CASE-01"
+      ],
+      "clause": "`./tools/migration/gate G0 --package <FRESH-001 path> --rerun-members` reruns package-applicable provenance/schema commands and rejects digest mismatch.",
+      "clause_id": "GATE-000-01",
+      "item_id": "GATE-000"
+    },
+    {
+      "case_ids": [
+        "GATE-001-CASE-01"
+      ],
+      "clause": "Same G1 command reruns wire/crypto/capsule commands against FRESH-001.",
+      "clause_id": "GATE-001-01",
+      "item_id": "GATE-001"
+    },
+    {
+      "case_ids": [
+        "GATE-002-CASE-01"
+      ],
+      "clause": "G2 reruns storage/session/genesis/trie/restart plus CONF-004 atomic dynamic-reload success, immutable-change rejection and prior-config retention against FRESH-001.",
+      "clause_id": "GATE-002-01",
+      "item_id": "GATE-002"
+    },
+    {
+      "case_ids": [
+        "GATE-003-CASE-01"
+      ],
+      "clause": "G3 consumes PKG-VERIFY-001 and reruns transaction/pending/actuator/TVM/state checks against its digest.",
+      "clause_id": "GATE-003-01",
+      "item_id": "GATE-003"
+    },
+    {
+      "case_ids": [
+        "GATE-004-CASE-01"
+      ],
+      "clause": "G4 reruns block/fork/DPoS/PBFT/producer topology against FRESH-001 and requires real ADV-002 broadcast.",
+      "clause_id": "GATE-004-01",
+      "item_id": "GATE-004"
+    },
+    {
+      "case_ids": [
+        "GATE-005-CASE-01"
+      ],
+      "clause": "G5 reruns handshake/discovery/sync/gossip/anti-abuse against FRESH-001.",
+      "clause_id": "GATE-005-01",
+      "item_id": "GATE-005"
+    },
+    {
+      "case_ids": [
+        "GATE-006-CASE-01"
+      ],
+      "clause": "G6 reruns every API/event/metrics/logging/SolidityNode scenario against FRESH-001.",
+      "clause_id": "GATE-006-01",
+      "item_id": "GATE-006"
+    },
+    {
+      "case_ids": [
+        "GATE-007-CASE-01"
+      ],
+      "clause": "G7 reruns package-applicable fuzz/security/key checks and rejects digest mismatch.",
+      "clause_id": "GATE-007-01",
+      "item_id": "GATE-007"
+    },
+    {
+      "case_ids": [
+        "GATE-008-CASE-01"
+      ],
+      "clause": "G8 reruns correctness-gated benchmark/soak against FRESH-001.",
+      "clause_id": "GATE-008-01",
+      "item_id": "GATE-008"
+    },
+    {
+      "case_ids": [
+        "GATE-009-CASE-01"
+      ],
+      "clause": "G9 reruns package/SBOM/backup/admin/keystore and mandatory R0 rollback against FRESH-001",
+      "clause_id": "GATE-009-01",
+      "item_id": "GATE-009"
+    },
+    {
+      "case_ids": [
+        "GATE-009-CASE-02"
+      ],
+      "clause": "R1 applies only for release 2+ with a qualified predecessor digest/schema range.",
+      "clause_id": "GATE-009-02",
+      "item_id": "GATE-009"
+    },
+    {
+      "case_ids": [
+        "GATE-009-CASE-03"
+      ],
+      "clause": "Signing and attestation verification are deliberately outside this pre-sign gate.",
+      "clause_id": "GATE-009-03",
+      "item_id": "GATE-009"
+    },
+    {
+      "case_ids": [
+        "GATE-ALL-001-CASE-01"
+      ],
+      "clause": "`./tools/migration/gate all --package <FRESH-001 path> --require G0,G1,G2,G3,G4,G5,G6,G7,G8,G9` accepts only one package digest and ten successful, current, non-duplicated gate manifests",
+      "clause_id": "GATE-ALL-001-01",
+      "item_id": "GATE-ALL-001"
+    },
+    {
+      "case_ids": [
+        "GATE-ALL-001-CASE-02"
+      ],
+      "clause": "any missing, failed, stale, differently packaged or extra gate fails the aggregate.",
+      "clause_id": "GATE-ALL-001-02",
+      "item_id": "GATE-ALL-001"
+    },
+    {
+      "case_ids": [
+        "REL-TOOL-001-CASE-01"
+      ],
+      "clause": "Only after GATE-ALL-001 proves G0..G9, package-scoped release-tool tests implement deterministic finite-set assembly, detached digest-only signing through the KEY-001 interface, independent clean-offline verification, pinned trust-root loading, rotation/revocation handling, and rejection of signature/verifier outputs as pre-sign inputs",
+      "clause_id": "REL-TOOL-001-01",
+      "item_id": "REL-TOOL-001"
+    },
+    {
+      "case_ids": [
+        "REL-TOOL-001-CASE-02"
+      ],
+      "clause": "this row implements tooling and trust material but creates no release candidate.",
+      "clause_id": "REL-TOOL-001-02",
+      "item_id": "REL-TOOL-001"
+    },
+    {
+      "case_ids": [
+        "LIC-002-CASE-01"
+      ],
+      "clause": "Post-implementation license/source/advisory scan hashes the exact REL-TOOL-001 assembly, signing, verifier and trust-root material, emits its SBOM/notices, and fails on unlicensed, stale, omitted or extra release-tool members.",
+      "clause_id": "LIC-002-01",
+      "item_id": "LIC-002"
+    },
+    {
+      "case_ids": [
+        "FRESH-002-CASE-01"
+      ],
+      "clause": "Deterministic assembly consumes GATE-ALL-001 and enumerates the finite canonical pre-sign set: FRESH-001 package/member inventory and digest, package and release-tool SBOM/notices (including LIC-002), all ten gate manifests, canonical supported-profile configuration, schema, release documentation/status, approved intentional differences, applicable rollback profile, and REL-TOOL-001/trust-root digests.",
+      "clause_id": "FRESH-002-01",
+      "item_id": "FRESH-002"
+    },
+    {
+      "case_ids": [
+        "FRESH-002-CASE-02"
+      ],
+      "clause": "It rejects stale/non-DONE/blocked/profile-invalid members, external or post-sign inputs, duplicate/path-ambiguous members and digest mismatch, then emits one canonical unsigned manifest and digest without reading any signature, publication or verifier output.",
+      "clause_id": "FRESH-002-02",
+      "item_id": "FRESH-002"
+    },
+    {
+      "case_ids": [
+        "SIGN-001-CASE-01"
+      ],
+      "clause": "`./tools/migration/release/sign/sign --manifest planning/evidence/FRESH-002/manifest.json`",
+      "clause_id": "SIGN-001-01",
+      "item_id": "SIGN-001"
+    },
+    {
+      "case_ids": [
+        "SIGN-001-CASE-02"
+      ],
+      "clause": "names the accountable release signer identity, uses the KEY-001-protected production attestation key, and signs exactly the canonical FRESH-002 pre-sign manifest digest once",
+      "clause_id": "SIGN-001-02",
+      "item_id": "SIGN-001"
+    },
+    {
+      "case_ids": [
+        "SIGN-001-CASE-03"
+      ],
+      "clause": "signing cannot add, remove, reorder or rewrite manifest members and emits only the detached signature/certificate chain plus signer metadata.",
+      "clause_id": "SIGN-001-03",
+      "item_id": "SIGN-001"
+    },
+    {
+      "case_ids": [
+        "SIGN-VERIFY-001-CASE-01"
+      ],
+      "clause": "`./tools/migration/release/verify/verify --manifest planning/evidence/FRESH-002/manifest.json --signature planning/evidence/SIGN-001/manifest.json --offline-clean-room` independently reconstructs the canonical pre-sign digest and verifies signature, complete digest set, certificate/key validity and the pre-sign-pinned signer/trust-root digest without network access",
+      "clause_id": "SIGN-VERIFY-001-01",
+      "item_id": "SIGN-VERIFY-001"
+    },
+    {
+      "case_ids": [
+        "SIGN-VERIFY-001-CASE-02"
+      ],
+      "clause": "authorized continuity-preserving rotation, offline backup/recovery and revocation are exercised, while altered/omitted/extra/reordered members, modified package, expired/revoked/unknown/wrong signer and altered trust root fail closed.",
+      "clause_id": "SIGN-VERIFY-001-02",
+      "item_id": "SIGN-VERIFY-001"
+    },
+    {
+      "case_ids": [
+        "RELEASE-001-CASE-01"
+      ],
+      "clause": "Publish/audit consumes only the SIGN-VERIFY-001-approved immutable package, canonical pre-sign manifest and detached signed attestation, copies them without mutation to the publication set, and verifies published digests offline",
+      "clause_id": "RELEASE-001-01",
+      "item_id": "RELEASE-001"
+    },
+    {
+      "case_ids": [
+        "RELEASE-001-CASE-02"
+      ],
+      "clause": "it creates or edits no canonical release configuration, documentation or status content and rejects unsigned, differently signed, substituted or post-verification-modified artifacts.",
+      "clause_id": "RELEASE-001-02",
+      "item_id": "RELEASE-001"
+    }
+  ],
+  "checklist_semantic_digest": "58e3ca4f14f90185a657b6b461db1de0f97385f917a83df253fc4495f12739e3",
   "clauses": [
     {
       "case_ids": [
@@ -14218,7 +16508,7 @@
           "zero"
         ]
       },
-      "clause": "`./tools/diff/self-test` creates and validates canonical versioned schemas and seeded paired fixtures using only system-Python standard-library code staged under `tools/diff/**`; its deliberately closed validator implements only the exact keyword vocabulary and local references published by the two ORCL-002 schemas, rejects unsupported schema keywords, and makes no general JSON Schema support claim. It rejects duplicate keys, NaN, infinities, non-JSON values, and invalid protobuf field numbers recursively (including zero, reserved 19000\u201319999, and values above 536870911); detects byte, protobuf-like field, disconnect/reason, ordered-list, and state-root mismatches; minimizes each seeded mismatch to one deterministic differing record using RFC 6901 JSON Pointer paths, typed protobuf field/index segments, and explicit closed presence/value operands; conditionally binds every comparator to exact top-level operand shapes, minimized kind, path grammar, structural segment positions, and minimized operand representation; matches Draft 2020-12 by applying `pattern` only to strings while explicit schema types enforce field numbers; includes actual-schema acceptance for repeated-field `/1/0` plus contradictory kind, shape, path, segment (including an integer-valued field segment), and presence records that the staged validator must reject; emits stable machine-readable case IDs, canonical input digests, comparator versions, expected/actual values, and minimized evidence; includes passing and mismatch controls so false positives and missed detections fail; and performs two isolated executions whose byte-identical output digest is proved. The explicit ORCL-002 bootstrap allowlist binds every validator source and reruns the exact staged self-test twice with system Python `-I -E`, a sealed input tree, empty private HOME/TMPDIR, and no site-package or import-path influence; it derives exit status, cardinalities, fixture/schema/output digests, validates comparator-specific minimized kinds, typed RFC 6901 paths and presence/value representations, and validates every staged mode/blob/SHA-256 binding rather than trusting static declarations. The accepted staged run records `12/12/12/0/0`, seven mismatches with comparator coverage `bytes/v1=1`, `protobuf-fields/v1=2`, `disconnect-reason/v1=2`, `ordered-list/v1=1`, `state-root/v1=1`, fixture SHA-256 `1d6147878adb84918f1cd9a18fb60754ad7ed564defad7b37a703a5e91bd11ec`, output SHA-256 `5814313cd83aa9994ee0b1ead3d20d9f5c0bb3aaecc8296428a282b0deb691f4`, two identical isolated output hashes `5814313cd83aa9994ee0b1ead3d20d9f5c0bb3aaecc8296428a282b0deb691f4`, and bootstrap manifest digest `88f5e762a176092cc9e3c2cd9cf0a3e8e90a7ed8e778c599cfece1cda494f817`.",
+      "clause": "`./tools/diff/self-test` creates and validates canonical versioned schemas and seeded paired fixtures using only system-Python standard-library code staged under `tools/diff/**`; its deliberately closed validator implements only the exact keyword vocabulary and local references published by the two ORCL-002 schemas, rejects unsupported schema keywords, and makes no general JSON Schema support claim. It rejects duplicate keys, NaN, infinities, non-JSON values, and invalid protobuf field numbers recursively (including zero, reserved 19000–19999, and values above 536870911); detects byte, protobuf-like field, disconnect/reason, ordered-list, and state-root mismatches; minimizes each seeded mismatch to one deterministic differing record using RFC 6901 JSON Pointer paths, typed protobuf field/index segments, and explicit closed presence/value operands; conditionally binds every comparator to exact top-level operand shapes, minimized kind, path grammar, structural segment positions, and minimized operand representation; matches Draft 2020-12 by applying `pattern` only to strings while explicit schema types enforce field numbers; includes actual-schema acceptance for repeated-field `/1/0` plus contradictory kind, shape, path, segment (including an integer-valued field segment), and presence records that the staged validator must reject; emits stable machine-readable case IDs, canonical input digests, comparator versions, expected/actual values, and minimized evidence; includes passing and mismatch controls so false positives and missed detections fail; and performs two isolated executions whose byte-identical output digest is proved. The explicit ORCL-002 bootstrap allowlist binds every validator source and reruns the exact staged self-test twice with system Python `-I -E`, a sealed input tree, empty private HOME/TMPDIR, and no site-package or import-path influence; it derives exit status, cardinalities, fixture/schema/output digests, validates comparator-specific minimized kinds, typed RFC 6901 paths and presence/value representations, and validates every staged mode/blob/SHA-256 binding rather than trusting static declarations. The accepted staged run records `12/12/12/0/0`, seven mismatches with comparator coverage `bytes/v1=1`, `protobuf-fields/v1=2`, `disconnect-reason/v1=2`, `ordered-list/v1=1`, `state-root/v1=1`, fixture SHA-256 `1d6147878adb84918f1cd9a18fb60754ad7ed564defad7b37a703a5e91bd11ec`, output SHA-256 `5814313cd83aa9994ee0b1ead3d20d9f5c0bb3aaecc8296428a282b0deb691f4`, two identical isolated output hashes `5814313cd83aa9994ee0b1ead3d20d9f5c0bb3aaecc8296428a282b0deb691f4`, and bootstrap manifest digest `88f5e762a176092cc9e3c2cd9cf0a3e8e90a7ed8e778c599cfece1cda494f817`.",
       "clause_id": "ORCL-002-C01",
       "entry_partition": {
         "excluded_paths": [
@@ -171196,7 +173486,7 @@
           "transaction"
         ]
       },
-      "clause": "C1 Block/Transaction serialization, IDs and signatures: \u22651 success, malformed rejection, empty/max boundary, post-roundtrip bytes",
+      "clause": "C1 Block/Transaction serialization, IDs and signatures: ≥1 success, malformed rejection, empty/max boundary, post-roundtrip bytes",
       "clause_id": "CAPS-001-02",
       "entry_partition": {
         "excluded_paths": [
@@ -173401,7 +175691,7 @@
           "zero"
         ]
       },
-      "clause": "C2 Account/Witness/Votes/Proposal/Exchange/result key formulas: each type \u22651 success, invalid-key rejection, zero/max boundary, post-state/value",
+      "clause": "C2 Account/Witness/Votes/Proposal/Exchange/result key formulas: each type ≥1 success, invalid-key rejection, zero/max boundary, post-state/value",
       "clause_id": "CAPS-001-03",
       "entry_partition": {
         "excluded_paths": [
@@ -175758,7 +178048,7 @@
           "type"
         ]
       },
-      "clause": "C3 special raw/non-proto capsules: each pinned type \u22651 golden and \u22651 malformed rejection.",
+      "clause": "C3 special raw/non-proto capsules: each pinned type ≥1 golden and ≥1 malformed rejection.",
       "clause_id": "CAPS-001-04",
       "entry_partition": {
         "excluded_paths": [
@@ -203773,7 +206063,7 @@
           "value"
         ]
       },
-      "clause": "S1 every pinned Java store has \u22651 key/value success and missing/malformed rejection",
+      "clause": "S1 every pinned Java store has ≥1 key/value success and missing/malformed rejection",
       "clause_id": "STORE-002-02",
       "entry_partition": {
         "excluded_paths": [
@@ -215440,7 +217730,7 @@
           "weak"
         ]
       },
-      "clause": "Ported Chainbase/Snapshot tests prove current\u2192previous\u2192root precedence, tombstones, union iteration, merge-ahead and weak/explicit ownership safety.",
+      "clause": "Ported Chainbase/Snapshot tests prove current→previous→root precedence, tombstones, union iteration, merge-ahead and weak/explicit ownership safety.",
       "clause_id": "SNAP-001-01",
       "entry_partition": {
         "excluded_paths": [
@@ -308030,7 +310320,7 @@
           "vm"
         ]
       },
-      "clause": "V5 internal transactions\u2014each family requires success, exact failure, activation/limit boundary and energy/result/state post-condition cases.",
+      "clause": "V5 internal transactions—each family requires success, exact failure, activation/limit boundary and energy/result/state post-condition cases.",
       "clause_id": "VM-004-06",
       "entry_partition": {
         "excluded_paths": [
@@ -330745,7 +333035,7 @@
           "valid"
         ]
       },
-      "clause": "B4 Merkle/shielded/account-root\u2014each has valid, exact rejection, limit boundary and no-mutation post-state cases.",
+      "clause": "B4 Merkle/shielded/account-root—each has valid, exact rejection, limit boundary and no-mutation post-state cases.",
       "clause_id": "BLK-001-05",
       "entry_partition": {
         "excluded_paths": [
@@ -401756,7 +404046,7 @@
           "x33"
         ]
       },
-      "clause": "Java\u2194Rust UDP Ping/Pong/FindNeighbours/Neighbours/Backup vectors and live fixture prove code `0x30..0x33`, endpoint validation and rate limits.",
+      "clause": "Java↔Rust UDP Ping/Pong/FindNeighbours/Neighbours/Backup vectors and live fixture prove code `0x30..0x33`, endpoint validation and rate limits.",
       "clause_id": "DISC-004-01",
       "entry_partition": {
         "excluded_paths": [
@@ -407188,7 +409478,7 @@
           "vectors"
         ]
       },
-      "clause": "Differential summary vectors cover sparse low\u2192high summaries, fork/Khaos IDs, sync begin, pending IDs and peer ahead/behind/equal.",
+      "clause": "Differential summary vectors cover sparse low→high summaries, fork/Khaos IDs, sync begin, pending IDs and peer ahead/behind/equal.",
       "clause_id": "SYNC-001-01",
       "entry_partition": {
         "excluded_paths": [
@@ -428584,7 +430874,7 @@
           "txpool"
         ]
       },
-      "clause": "Java\u2194Rust tests prove Inventory\u2192Fetch\u2192TRXS provenance, smart-contract queueing and admission into TXPOOL-001, backpressure, rebroadcast and cache behavior.",
+      "clause": "Java↔Rust tests prove Inventory→Fetch→TRXS provenance, smart-contract queueing and admission into TXPOOL-001, backpressure, rebroadcast and cache behavior.",
       "clause_id": "ADV-003-01",
       "entry_partition": {
         "excluded_paths": [
@@ -536026,7 +538316,7 @@
           "sync"
         ]
       },
-      "clause": "Development matrix covers Java\u2194Rust client/server, 2J+1R, 2R+1J, HELLO/Ping/rejects, Inventory\u2192Fetch\u2192Block and empty-Rust-DB exact-genesis sync through manifest-declared `N_sync` containing maintenance, competing fork/reorg and PBFT epoch",
+      "clause": "Development matrix covers Java↔Rust client/server, 2J+1R, 2R+1J, HELLO/Ping/rejects, Inventory→Fetch→Block and empty-Rust-DB exact-genesis sync through manifest-declared `N_sync` containing maintenance, competing fork/reorg and PBFT epoch",
       "clause_id": "VERIFY-003-01",
       "entry_partition": {
         "excluded_paths": [
@@ -630194,7 +632484,7 @@
       ]
     }
   ],
-  "coverage_digest": "8800219953e3dc4a6bf6b26acb80381a1b0f110f8928522eac49e7e416002c34",
+  "coverage_digest": "e076bd25134c3ae85c040a24608c5be9134337eb884717d9c247c635f20a3adc",
   "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
   "schema": "oracle-coverage-map/v2",
   "surface_digest": "37e3cc0788414ad4daf4d7bdc1855c4db596ee1a20fa4c463ab783ed1bc9bd24"
