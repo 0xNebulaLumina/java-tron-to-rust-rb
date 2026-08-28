@@ -121,11 +121,11 @@
       "sha256": "4b174a0ba7395dabfeb9e724631fbf4c39fdeb97788fba09e91a3616303880ba"
     },
     {
-      "git_blob": "fdf42469baa7337f9756769420b3615d9bfabf6c",
+      "git_blob": "d4af050fb8cc37b23fb60e65a13978dd52728361",
       "git_mode": "100755",
       "path": "tools/migration/tracker-validator/validator.py",
       "role": "input",
-      "sha256": "8e86a1c6eae6ee78bbc69cbe9f4b568a6c60390e44175b9e8ab71601448fdf5f"
+      "sha256": "11fb7bf033e752b20bdc79581ff557ab44487f9be304fb875796a4ca202e6d6b"
     },
     {
       "git_blob": "a7d3198dad3f2ad6f4a54b0b89f900d3ffd15ad2",
@@ -176,7 +176,7 @@
   "manifest_digest": {
     "algorithm": "sha256",
     "canonicalization": "UTF-8 JSON, sorted keys, separators comma/colon, manifest_digest omitted",
-    "value": "391203d3de7531314fc8ef3ad8b4f054c5b6a63efa7285bc4b71ab7af19022c6"
+    "value": "bc7f0a6e36439d695b19703071223b02162488a0a2572437ee28127997992e5b"
   },
   "package": {
     "ambient_dependencies": [],

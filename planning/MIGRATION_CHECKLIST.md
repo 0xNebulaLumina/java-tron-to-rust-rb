@@ -377,4 +377,4 @@ Each round-7 finding has exactly one traceable resolution below; all implementat
 
 | Finding | Resolution |
 |---|---|
-| EVIDENCE-BOOTSTRAP-CYCLE-001 | ORCL-004 remains controlled-reopened as `IN-PROGRESS` under maintainer `migration-governance` with [review-fix:generic-completion-frontier]. Prior accepted ORCL-004 evidence remains unchanged; re-evidence for the generic completion frontier is pending, so no new manifest digest or completion claim is made by this reopen. BASE-001, BASE-002, BASE-003, and ORCL-003 remain `TODO`. |
+| EVIDENCE-BOOTSTRAP-CYCLE-001 | ORCL-004 remains controlled-reopened as `IN-PROGRESS` under maintainer `migration-governance` with [review-fix:generic-completion-frontier]. Generic-completion-frontier re-evidence is recorded at manifest digest `bc7f0a6e36439d695b19703071223b02162488a0a2572437ee28127997992e5b` with cardinality `8/8/8/0/0` (expected/executed/passed/failed/skipped). Final ORCL-004 status remains pending; BASE-001, BASE-002, BASE-003, and ORCL-003 remain `TODO`. |
