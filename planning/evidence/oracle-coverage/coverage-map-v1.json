@@ -2291,7 +2291,7 @@
       "clause": "it creates or edits no canonical release configuration, documentation or status content and rejects unsigned, differently signed, substituted or post-verification-modified artifacts."
     }
   ],
-  "checklist_semantic_digest": "6ad3673c0a82b831a883438025b10a0d396876ca10a61cdcf9e12f43dda4b903",
+  "checklist_semantic_digest": "49846459885944eb06d771930de997b2536f5a36cc4929a44f06dab00e27d3e9",
   "clauses": [
     {
       "case_ids": [
@@ -632487,5 +632487,5 @@
   "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
   "schema": "oracle-coverage-map/v2",
   "surface_digest": "37e3cc0788414ad4daf4d7bdc1855c4db596ee1a20fa4c463ab783ed1bc9bd24",
-  "coverage_digest": "386fb7fd501419de15113e4d8ee0532b676be9c8afee730234b3fe166874fca1"
+  "coverage_digest": "53e9cab72d52881e1780ff4133cbd6aca266550aff5ac1b62b3c7c9a3be64f90"
 }

@@ -1826,11 +1826,11 @@
       "sha256": "d174cfcccade30b47344849a3ec836c4b16d6554740ce209419abc5c971a0447"
     },
     {
-      "git_blob": "245517f45f9fb8da0d484d5099fecf36f2bc9394",
+      "git_blob": "3dd7b0264ee48395ea408c1099866b804dd384da",
       "git_mode": "100644",
       "path": "planning/evidence/oracle-coverage/coverage-map-v1.json",
       "role": "input",
-      "sha256": "3499893512b91cd8507214bc286c9754459041ed85b90cedcb48c66ee8d02e3f"
+      "sha256": "0f71c83c3e8f098289f842446f4f7e221251304e27c5d211f3664357640e8aab"
     },
     {
       "git_blob": "248727506a7a95cd2ed81c1949beac1ec884c179",
@@ -1878,7 +1878,7 @@
   "manifest_digest": {
     "algorithm": "sha256",
     "canonicalization": "UTF-8 JSON, sorted keys, separators comma/colon, manifest_digest omitted",
-    "value": "79bbc9a94e974435b7f581cc774216c5b82d63f0b196de23619c3e4191f37002"
+    "value": "f84bb3899d25db51319c7fb2a434573023fd1529315ca232572dc027402b7b6c"
   },
   "package": {
     "ambient_dependencies": [],
