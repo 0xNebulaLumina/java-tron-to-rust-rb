@@ -1,0 +1,76 @@
+{
+  "acceptance_mapping": [
+    {
+      "case_ids": [
+        "CHECKOUT-EQUALITY",
+        "CHECKOUT-INITIALIZED",
+        "GITLINK-PIN",
+        "GITMODULES-CONFIG",
+        "REPOSITORY-CONTEXT"
+      ],
+      "clause_id": "BASELINE-PIN"
+    }
+  ],
+  "bindings": [
+    {
+      "git_blob": "4aa27da8d8cb66a5e61b0f6e2b19fae157f2d898",
+      "git_mode": "100644",
+      "path": ".gitmodules",
+      "role": "input",
+      "sha256": "e3c857c47b96eba5deb6128b911b355fec15125540fde72a82e12b4143950f6b"
+    },
+    {
+      "git_blob": "8567d7e11021abbcafc4f018e70b51df7c14df8c",
+      "git_mode": "100644",
+      "path": "planning/evidence/BASE-001/baseline.json",
+      "role": "output",
+      "sha256": "33eb875429af17ab0cc3cc6ced1c117c0fe26f24970295580b34c0604fff17fd"
+    },
+    {
+      "git_blob": "e2396930d07705d1119d573c6f8c2107e41fb6d8",
+      "git_mode": "100755",
+      "path": "tools/migration/baseline/verify-base-001",
+      "role": "implementation",
+      "sha256": "7b2744eb39c44f1c4e5c8b53da9f2aade4d3809e4fe842776d0c1b552a0a6e8c"
+    }
+  ],
+  "cardinality": {
+    "acceptance_clauses": 1,
+    "executed": 5,
+    "expected": 5,
+    "failed": 0,
+    "oracle_cases": 5,
+    "passed": 5,
+    "skipped": 0
+  },
+  "command": {
+    "argv": [
+      "./tools/migration/baseline/verify-base-001"
+    ],
+    "environment": {
+      "HOME": ".migration-home",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": ".migration-tmp"
+    },
+    "exit_status": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e4f4889e126843eb831a2091d16158b957d6c3d4f35536be09d4f670a7944f4e"
+  },
+  "decisions": [],
+  "item_id": "BASE-001",
+  "manifest_digest": {
+    "algorithm": "sha256",
+    "canonicalization": "UTF-8 JSON, sorted keys, separators comma/colon, manifest_digest omitted",
+    "value": "485aa4d67546c33df97f85ce2e699e0f15c081dfcf36f8384dd57c27c501508c"
+  },
+  "package": {
+    "ambient_dependencies": [],
+    "classification": "non-packaged",
+    "inventory_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result": "passed",
+  "schema": "migration-evidence/v1"
+}
