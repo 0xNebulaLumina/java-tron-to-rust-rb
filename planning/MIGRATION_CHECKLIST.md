@@ -377,4 +377,4 @@ Each round-7 finding has exactly one traceable resolution below; all implementat
 
 | Finding | Resolution |
 |---|---|
-| EVIDENCE-BOOTSTRAP-CYCLE-001 | ORCL-004 remains controlled-reopened as `IN-PROGRESS` under maintainer `migration-governance` with [review-fix:post-bootstrap-assignment-policy]. After the post-bootstrap-assignment-policy review fix, regenerated standard evidence has canonical digest `a5d0e750a931250a851c602a9c6eb3f223331c8f71a12434f7e23feca5a15a36` and expected/executed/passed/failed/skipped cardinalities `8/8/8/0/0`. Only final status completion remains. BASE-001 and ORCL-003 remain `TODO`. |
+| EVIDENCE-BOOTSTRAP-CYCLE-001 | ORCL-004 remains controlled-reopened as `IN-PROGRESS` under maintainer `migration-governance` with [review-fix:completion-frontier-advance-policy]. After the completion-frontier-advance policy review fix, regenerated standard evidence has canonical digest `391203d3de7531314fc8ef3ad8b4f054c5b6a63efa7285bc4b71ab7af19022c6` and expected/executed/passed/failed/skipped cardinalities `8/8/8/0/0`. Only the final status transition remains pending. BASE-001 and ORCL-003 remain `TODO`. |

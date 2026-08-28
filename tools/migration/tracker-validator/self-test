@@ -304,6 +304,70 @@ for dependent_status in ('DONE', 'IN-PROGRESS'):
     subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
     expect_path_error(repo, 'DONE/IN-PROGRESS transitive dependents')
 
+completion_rows = [
+    '| ORCL-004 | [ ] IN-PROGRESS | — | G | maintainer | `control/**`; `planning/MIGRATION_CHECKLIST.md` | accepted | none | none |',
+    '| BASE-001 | [ ] TODO | ORCL-004 | G | unassigned | `base/**` | pending | none | none |',
+    '| ORCL-003 | [ ] TODO | BASE-001 | G | unassigned | `oracle/**` | pending | none | none |',
+    '| BLOCKED-001 | [ ] TODO | ORCL-004,OTHER-001 | G | unassigned | `blocked/**` | pending | none | none |',
+    '| OTHER-001 | [ ] TODO | — | G | unassigned | `unrelated/**` | pending | none | none |',
+]
+
+def stage_completion(rows=completion_rows):
+    directory, path = transition_repo(rows)
+    path.write_text(path.read_text(encoding='utf-8').replace(
+        '| ORCL-004 | [ ] IN-PROGRESS | — | G | maintainer |',
+        '| ORCL-004 | [x] DONE | — | G | unassigned |',
+    ), encoding='utf-8')
+    return directory, path
+
+
+repo, tracker = stage_completion()
+tracker.write_text(tracker.read_text(encoding='utf-8').replace(
+    '| BASE-001 | [ ] TODO |', '| BASE-001 | [ ] READY |',
+), encoding='utf-8')
+subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+validator.check_paths(repo, validator.rows(repo))
+
+repo, tracker = stage_completion()
+tracker.write_text(tracker.read_text(encoding='utf-8').replace(
+    '| OTHER-001 | [ ] TODO |', '| OTHER-001 | [ ] READY |',
+), encoding='utf-8')
+subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+expect_path_error(repo, 'limited to transitive dependents')
+
+for item_id in ('ORCL-003', 'BLOCKED-001'):
+    repo, tracker = stage_completion()
+    tracker.write_text(tracker.read_text(encoding='utf-8').replace(
+        f'| {item_id} | [ ] TODO |', f'| {item_id} | [ ] READY |',
+    ), encoding='utf-8')
+    subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+    expect_path_error(repo, 'requires complete transitive dependencies')
+
+repo, tracker = stage_completion()
+tracker.write_text(tracker.read_text(encoding='utf-8').replace(
+    '| BASE-001 | [ ] TODO | ORCL-004 | G | unassigned |',
+    '| BASE-001 | [ ] READY | ORCL-004 | G | reassigned |',
+), encoding='utf-8')
+subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+expect_path_error(repo, 'must change only status')
+
+repo, tracker = transition_repo(completion_rows)
+tracker.write_text(tracker.read_text(encoding='utf-8').replace(
+    '| BASE-001 | [ ] TODO |', '| BASE-001 | [ ] READY |',
+), encoding='utf-8')
+subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+expect_path_error(repo, 'requires exactly one authorized control-row completion')
+
+noncontrol_rows = [row.replace(
+    '`control/**`; `planning/MIGRATION_CHECKLIST.md`', '`control/**`',
+) for row in completion_rows]
+repo, tracker = stage_completion(noncontrol_rows)
+tracker.write_text(tracker.read_text(encoding='utf-8').replace(
+    '| BASE-001 | [ ] TODO |', '| BASE-001 | [ ] READY |',
+), encoding='utf-8')
+subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+expect_path_error(repo, 'requires a checklist-owning control row completion')
+
 repo, tracker = transition_repo(base_rows)
 text = tracker.read_text().replace('| WORK-001 | [ ] READY | CTRL-001 | G | unassigned |', '| WORK-001 | [ ] IN-PROGRESS | CTRL-001 | G | worker-one |').replace('| WORK-002 | [ ] READY | CTRL-001 | G | unassigned |', '| WORK-002 | [ ] IN-PROGRESS | CTRL-001 | G | worker-two |')
 tracker.write_text(text, encoding='utf-8')

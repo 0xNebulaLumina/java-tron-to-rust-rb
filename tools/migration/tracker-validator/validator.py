@@ -323,6 +323,7 @@ def check_paths(root, records, *, validator_source_blob: str | None = None):
     assigning = set()
     reopening = set()
     readiness_rollbacks = set()
+    readiness_advances = set()
     for item, before in head_records.items():
         after = records[item]
         changed_fields = {key for key in before if before[key] != after[key]}
@@ -346,6 +347,10 @@ def check_paths(root, records, *, validator_source_blob: str | None = None):
             if changed_fields != allowed or after["owner"] == "unassigned" or not control_owner or not marker or not evidence_unchanged:
                 raise Error(f"{item}: DONE reopen requires a checklist-owning control row, named maintainer, unchanged prior evidence, and [review-fix:reason]")
             reopening.add(item)
+        elif transition == ("TODO", "READY"):
+            if changed_fields != {"status"} or before["owner"] != "unassigned" or after["owner"] != before["owner"]:
+                raise Error(f"{item}: completion-dependent READY advance must change only status with owner remaining unassigned")
+            readiness_advances.add(item)
         elif transition == ("READY", "TODO"):
             if changed_fields != {"status"} or before["owner"] != "unassigned" or after["owner"] != before["owner"]:
                 raise Error(f"{item}: reopen-dependent READY rollback must change only status with owner remaining unassigned")
@@ -361,6 +366,30 @@ def check_paths(root, records, *, validator_source_blob: str | None = None):
         raise Error(f"multiple control rows reopened: {sorted(reopening)}")
     if readiness_rollbacks and len(reopening) != 1:
         raise Error(f"READY rollback requires exactly one authorized control-row reopen: {sorted(readiness_rollbacks)}")
+    if readiness_advances and len(completing) != 1:
+        raise Error(f"READY advance requires exactly one authorized control-row completion: {sorted(readiness_advances)}")
+    if completing:
+        completed = next(iter(completing))
+        if readiness_advances and "planning/MIGRATION_CHECKLIST.md" not in head_records[completed]["paths"]:
+            raise Error(f"{completed}: READY advance requires a checklist-owning control row completion")
+        dependents = {completed}
+        changed = True
+        while changed:
+            expanded = dependents | {
+                item for item, row in head_records.items()
+                if any(dep in dependents for dep in row["deps"])
+            }
+            changed = expanded != dependents
+            dependents = expanded
+        unrelated = sorted(readiness_advances - (dependents - {completed}))
+        if unrelated:
+            raise Error(f"READY advance is limited to transitive dependents of completed {completed}: {unrelated}")
+        incomplete = sorted(
+            item for item in readiness_advances
+            if any(records[dep]["status"] != "DONE" for dep in dependency_closure(records, item))
+        )
+        if incomplete:
+            raise Error(f"READY advance requires complete transitive dependencies: {incomplete}")
     if reopening:
         reopened = next(iter(reopening))
         dependents = {reopened}
