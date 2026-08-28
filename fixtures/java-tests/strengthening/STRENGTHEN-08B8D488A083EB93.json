@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-08B8D488A083EB93-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-08B8D488A083EB93",
+  "input_context": {
+    "invocation": "Select invalidAccount from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob f756f3dd087f2ed3e9ea803bd29c59b0cec819d3; path java-tron/framework/src/test/java/org/tron/core/actuator/CreateAccountActuatorTest.java; quality finding weak-test.",
+    "seed": "e266c6e3b8889430417c6890c93a482cad50561d268730e1641995b1080131cd"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "f756f3dd087f2ed3e9ea803bd29c59b0cec819d3",
+    "git_mode": "100755",
+    "method_digest": "7199fd371e61353f5d77f0a9a430be15eb2d6b2a975a611150edf3420235399c",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/CreateAccountActuatorTest.java",
+    "size": 9334,
+    "test_method": "invalidAccount"
+  },
+  "expected_observable_assertion": {
+    "expected": "7199fd371e61353f5d77f0a9a430be15eb2d6b2a975a611150edf3420235399c",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "1f250863869a71ce7a4694ac14cafefddcff000e99a4436cf9bb96f91cba35b0"
+}

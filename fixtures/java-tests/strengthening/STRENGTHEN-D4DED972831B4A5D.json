@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-D4DED972831B4A5D-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-D4DED972831B4A5D",
+  "input_context": {
+    "invocation": "Select commonErrorCheck from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 12df9031ca80c02600a360b8ad232cbba37e4972; path java-tron/framework/src/test/java/org/tron/core/actuator/TransferActuatorTest.java; quality finding weak-test.",
+    "seed": "ed30d666ad7974d340322d305880060606e7dde488ccddb1ba6e8bebef4025fe"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "12df9031ca80c02600a360b8ad232cbba37e4972",
+    "git_mode": "100644",
+    "method_digest": "f55f7ac912ccb7fac67347ce905b6594c31a804931ef1c21d68fec3a11fb43a2",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/TransferActuatorTest.java",
+    "size": 21946,
+    "test_method": "commonErrorCheck"
+  },
+  "expected_observable_assertion": {
+    "expected": "f55f7ac912ccb7fac67347ce905b6594c31a804931ef1c21d68fec3a11fb43a2",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "f52f1f16bc815d0b187e4e2fc696339066e8d356dccad283d93cc790ee3404c7"
+}

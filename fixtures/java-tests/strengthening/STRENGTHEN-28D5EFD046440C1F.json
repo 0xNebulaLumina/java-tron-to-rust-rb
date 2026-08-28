@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-28D5EFD046440C1F-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-28D5EFD046440C1F",
+  "input_context": {
+    "invocation": "Select testCreateFromSM2 from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 3fe2ce02b6394cfc929c3d5751ee29c75b82739f; path java-tron/framework/src/test/java/org/tron/keystore/CredentialsTest.java; quality finding weak-test.",
+    "seed": "afded59533351c70fd80709e24497b3fd42995daf6d6efaf87190da4796dac57"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "3fe2ce02b6394cfc929c3d5751ee29c75b82739f",
+    "git_mode": "100644",
+    "method_digest": "6389c16a69be19b322bd2ec7d96a688741add64d4abf6e06a21ccf6f00b0700f",
+    "path": "java-tron/framework/src/test/java/org/tron/keystore/CredentialsTest.java",
+    "size": 1790,
+    "test_method": "testCreateFromSM2"
+  },
+  "expected_observable_assertion": {
+    "expected": "6389c16a69be19b322bd2ec7d96a688741add64d4abf6e06a21ccf6f00b0700f",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "dd65a8270be828aad2079caff20175d686463c3c33657f3497adcc189e3efce7"
+}

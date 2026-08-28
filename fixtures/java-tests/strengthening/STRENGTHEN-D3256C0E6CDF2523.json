@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-D3256C0E6CDF2523-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-D3256C0E6CDF2523",
+  "input_context": {
+    "invocation": "Select invalidOwnerAddress from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 69bac08c3e6009a674d72608a702f16f438abcb1; path java-tron/framework/src/test/java/org/tron/core/actuator/AccountPermissionUpdateActuatorTest.java; quality finding weak-test.",
+    "seed": "c805109105d231215f1f362ed2f4c90a7722aabaeaff55a9c75a656504ff0158"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "69bac08c3e6009a674d72608a702f16f438abcb1",
+    "git_mode": "100644",
+    "method_digest": "c677686ba2d9819a4ee394481cf3f7713176acbf6377e31af6e44f82b770e058",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/AccountPermissionUpdateActuatorTest.java",
+    "size": 44796,
+    "test_method": "invalidOwnerAddress"
+  },
+  "expected_observable_assertion": {
+    "expected": "c677686ba2d9819a4ee394481cf3f7713176acbf6377e31af6e44f82b770e058",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "98508b917c7e8353fb90adfe82a4b8593a00def2a51872d8200d9eaf7de185dc"
+}

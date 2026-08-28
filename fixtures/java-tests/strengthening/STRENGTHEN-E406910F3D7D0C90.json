@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-E406910F3D7D0C90-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-E406910F3D7D0C90",
+  "input_context": {
+    "invocation": "Select testCounterInc from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 74ff6821b463b1eac082cbbb4583fcbd0483678d; path java-tron/framework/src/test/java/org/tron/core/metrics/MetricsUtilTest.java; quality finding weak-test.",
+    "seed": "6e73d09155674cec16354984dddcf09e1295c463fef2b52a81f537ac107948a2"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "74ff6821b463b1eac082cbbb4583fcbd0483678d",
+    "git_mode": "100644",
+    "method_digest": "d0c4772b46eaad149a4fc078262a1534f439ecf1b9c2703260f679582bfcb187",
+    "path": "java-tron/framework/src/test/java/org/tron/core/metrics/MetricsUtilTest.java",
+    "size": 893,
+    "test_method": "testCounterInc"
+  },
+  "expected_observable_assertion": {
+    "expected": "d0c4772b46eaad149a4fc078262a1534f439ecf1b9c2703260f679582bfcb187",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "0ca92322dddfae3624d41e3feed51a20f641be732ff1f6508523dd5429793d0f"
+}

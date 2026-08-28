@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-098AA9AA0CE7088A-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-098AA9AA0CE7088A",
+  "input_context": {
+    "invocation": "Select testAccountVoteWitness from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob decdbff5e25e95313eab94c5198e5c4033baedb7; path java-tron/framework/src/test/java/org/tron/program/AccountVoteWitnessTest.java; quality finding weak-test.",
+    "seed": "c50476e7401f97bfcec62b9d9e468abdfa17d679018323e0d04089790a992879"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "decdbff5e25e95313eab94c5198e5c4033baedb7",
+    "git_mode": "100755",
+    "method_digest": "6c33b65aba0d7681c0bcbff29a99909ea0aebe6ff884eafd29bddf7480f58c8e",
+    "path": "java-tron/framework/src/test/java/org/tron/program/AccountVoteWitnessTest.java",
+    "size": 6377,
+    "test_method": "testAccountVoteWitness"
+  },
+  "expected_observable_assertion": {
+    "expected": "6c33b65aba0d7681c0bcbff29a99909ea0aebe6ff884eafd29bddf7480f58c8e",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "ce8fe8318661a8337a34a6b7d1f8fd64b96f84bee5b8b87a0ceef030d32fbc84"
+}

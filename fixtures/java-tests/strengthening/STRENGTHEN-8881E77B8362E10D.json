@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-8881E77B8362E10D-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-8881E77B8362E10D",
+  "input_context": {
+    "invocation": "Select testToolsWithRocksDB from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob e6910b1103a79b49cc632735183d6dc96d6afcee; path java-tron/plugins/src/test/java/org/tron/plugins/DbLiteRocksDbTest.java; quality finding weak-test.",
+    "seed": "91a5f3b9791cd5c6736b6695f29dac4dcf6a09311cb40ec1f1e0740092d28b25"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "e6910b1103a79b49cc632735183d6dc96d6afcee",
+    "git_mode": "100644",
+    "method_digest": "c73f76d67916b115ba8d672d16e11d89abeea28c163d14fc4f228796898734c4",
+    "path": "java-tron/plugins/src/test/java/org/tron/plugins/DbLiteRocksDbTest.java",
+    "size": 255,
+    "test_method": "testToolsWithRocksDB"
+  },
+  "expected_observable_assertion": {
+    "expected": "c73f76d67916b115ba8d672d16e11d89abeea28c163d14fc4f228796898734c4",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "da5a525f51569656fca9a6034a18c1961195ca8bf4d4f874f87665070d43cf02"
+}

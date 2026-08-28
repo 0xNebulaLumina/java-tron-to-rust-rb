@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-2CE925FBAEAEE22D-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-2CE925FBAEAEE22D",
+  "input_context": {
+    "invocation": "Select SameTokenNameCloseInvalidPrecision from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 77c24c287972ccd8506829e201c387aa8f982c1d; path java-tron/framework/src/test/java/org/tron/core/actuator/AssetIssueActuatorTest.java; quality finding weak-test.",
+    "seed": "6f76909b6a49d2775ccffde547fd17aaceabcfb58700992f9b555e8be6d3a8f9"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "77c24c287972ccd8506829e201c387aa8f982c1d",
+    "git_mode": "100755",
+    "method_digest": "7fd17e230d673bdf30804b56fcde3e877b2a75ca77525439956a6334643e2783",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/AssetIssueActuatorTest.java",
+    "size": 88894,
+    "test_method": "SameTokenNameCloseInvalidPrecision"
+  },
+  "expected_observable_assertion": {
+    "expected": "7fd17e230d673bdf30804b56fcde3e877b2a75ca77525439956a6334643e2783",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "601a5fac7ce784e6bcdcfb786601a2b764983348befc02da2bbce1761a8fa588"
+}

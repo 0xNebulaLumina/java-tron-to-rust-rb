@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-F609935A01F3DBFB-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-F609935A01F3DBFB",
+  "input_context": {
+    "invocation": "Select loopCallTest from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 5c38ed90a3cc9f0e32f635e7ba1e9b332afd1f8e; path java-tron/framework/src/test/java/org/tron/common/runtime/vm/RepositoryTest.java; quality finding ignored-test.",
+    "seed": "c78a3c7917deb17b3fd69dc014cc7c590728f1439357a3eb5e9d16db0e84d2d3"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "ignored-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "5c38ed90a3cc9f0e32f635e7ba1e9b332afd1f8e",
+    "git_mode": "100644",
+    "method_digest": "4cac05fc3df606bd45bdb4a42f4825775b3939d8db0ab395bdea90b0317982f1",
+    "path": "java-tron/framework/src/test/java/org/tron/common/runtime/vm/RepositoryTest.java",
+    "size": 21669,
+    "test_method": "loopCallTest"
+  },
+  "expected_observable_assertion": {
+    "expected": "4cac05fc3df606bd45bdb4a42f4825775b3939d8db0ab395bdea90b0317982f1",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "177cb1a15dd4f9292c047b4c32309a8562fe6a48a022d3c8373f9c6e31f80596"
+}

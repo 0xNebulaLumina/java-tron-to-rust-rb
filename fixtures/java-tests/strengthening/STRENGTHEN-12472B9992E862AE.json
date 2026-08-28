@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-12472B9992E862AE-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-12472B9992E862AE",
+  "input_context": {
+    "invocation": "Select programTraceListenerTest from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 089711219f84f686379aa9adb72c48b5ae885f93; path java-tron/framework/src/test/java/org/tron/core/actuator/vm/ProgramTraceListenerTest.java; quality finding weak-test.",
+    "seed": "e8117f6ffb429d8e8a93455c38bf4080e4fa7e6431c0a78c3b6a9c9dc2396706"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "089711219f84f686379aa9adb72c48b5ae885f93",
+    "git_mode": "100644",
+    "method_digest": "700ade80511b733d467d47f31cb5b865bfcb38f9f88752f210ef6f4db5e6d242",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/vm/ProgramTraceListenerTest.java",
+    "size": 6212,
+    "test_method": "programTraceListenerTest"
+  },
+  "expected_observable_assertion": {
+    "expected": "700ade80511b733d467d47f31cb5b865bfcb38f9f88752f210ef6f4db5e6d242",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "1ffa548772e6b84ce9860160d5543245f4a58d388c4275ff8a537d44b98271dd"
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-09C5C0EFE5481264-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-09C5C0EFE5481264",
+  "input_context": {
+    "invocation": "Select invalidContractType from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob d39706e06997c81ecb38ee3c953506fe05697bdd; path java-tron/framework/src/test/java/org/tron/core/actuator/ExchangeTransactionActuatorTest.java; quality finding weak-test.",
+    "seed": "84cdc1314a1e7cd506458e3895e0224195c4e1a9141d4f653f71a1c88ccf3a47"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "d39706e06997c81ecb38ee3c953506fe05697bdd",
+    "git_mode": "100644",
+    "method_digest": "d8209a9ab79b4b74234013170486603add7f72cf2328498adc63a78192c6dea5",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/ExchangeTransactionActuatorTest.java",
+    "size": 75541,
+    "test_method": "invalidContractType"
+  },
+  "expected_observable_assertion": {
+    "expected": "d8209a9ab79b4b74234013170486603add7f72cf2328498adc63a78192c6dea5",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "8622bfe088cedf6b1a75d2be512aa231dc9d2c00a280edcb8ff9efa36eeb5331"
+}

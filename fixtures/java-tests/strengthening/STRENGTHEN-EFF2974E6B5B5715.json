@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-EFF2974E6B5B5715-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-EFF2974E6B5B5715",
+  "input_context": {
+    "invocation": "Select <class> from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob f21987a58d82656ca89da3203e831adb72753550; path java-tron/framework/src/test/java/org/tron/core/services/http/solidity/mockito/HttpUrlStreamHandler.java; quality finding empty-test-class.",
+    "seed": "1008ff5c45f06f26488a3d2b12db974d413388f9d8fcb7485b59ff9699002b17"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "empty-test-class",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "f21987a58d82656ca89da3203e831adb72753550",
+    "git_mode": "100644",
+    "method_digest": "86a564b23e39781791c0cdcb007d0771596bd87a49b42c93e3965900004eea2e",
+    "path": "java-tron/framework/src/test/java/org/tron/core/services/http/solidity/mockito/HttpUrlStreamHandler.java",
+    "size": 698,
+    "test_method": "<class>"
+  },
+  "expected_observable_assertion": {
+    "expected": "86a564b23e39781791c0cdcb007d0771596bd87a49b42c93e3965900004eea2e",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "fe200aa848f0a684cc7bc6c8d6457a388efc70bc9275151082030344b70f04be"
+}

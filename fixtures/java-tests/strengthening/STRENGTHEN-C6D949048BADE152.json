@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-C6D949048BADE152-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-C6D949048BADE152",
+  "input_context": {
+    "invocation": "Select testPay from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 08848fc9da13329c34b8f4903b2a234fcf658b21; path java-tron/framework/src/test/java/org/tron/core/db/TransactionTraceTest.java; quality finding weak-test.",
+    "seed": "17e1c86582053c30327171cd6d6373c975602339f836b2b203a16fda7e161502"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "08848fc9da13329c34b8f4903b2a234fcf658b21",
+    "git_mode": "100644",
+    "method_digest": "b731b0e93084803f6f109fd10722d0edebebec7371cdd14cdec5c911107598b9",
+    "path": "java-tron/framework/src/test/java/org/tron/core/db/TransactionTraceTest.java",
+    "size": 25300,
+    "test_method": "testPay"
+  },
+  "expected_observable_assertion": {
+    "expected": "b731b0e93084803f6f109fd10722d0edebebec7371cdd14cdec5c911107598b9",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "91028775990a237f6dc296fe6913b98872108909ebfa2ad142b5a8c7e0ecedf0"
+}

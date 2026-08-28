@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-D47078FEB6D721C8-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-D47078FEB6D721C8",
+  "input_context": {
+    "invocation": "Select testAddPerformance from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 172e3f17f1b1bff9fff1dc15d9c39bfcb3ad4412; path java-tron/framework/src/test/java/org/tron/common/runtime/vm/DataWordTest.java; quality finding weak-test.",
+    "seed": "a1dd77ef053aa30128b73bc779e871213c4eed5a3917dccc5b8d4411e34b528f"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "172e3f17f1b1bff9fff1dc15d9c39bfcb3ad4412",
+    "git_mode": "100644",
+    "method_digest": "164c661aed134abd9fad84f30102f7f1da1d10a826aabd062de2683729733739",
+    "path": "java-tron/framework/src/test/java/org/tron/common/runtime/vm/DataWordTest.java",
+    "size": 23104,
+    "test_method": "testAddPerformance"
+  },
+  "expected_observable_assertion": {
+    "expected": "164c661aed134abd9fad84f30102f7f1da1d10a826aabd062de2683729733739",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "4bf5c805a213478428ec68786ccfbee2c0b58de55815a6fd0b1584174bf74750"
+}

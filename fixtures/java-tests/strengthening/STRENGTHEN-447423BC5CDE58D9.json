@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-447423BC5CDE58D9-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-447423BC5CDE58D9",
+  "input_context": {
+    "invocation": "Select long2Bytes from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob c0db8c4b4187567b0d39855393bd8f4bbaf6a7dc; path java-tron/framework/src/test/java/org/tron/common/utils/ByteArrayTest.java; quality finding weak-test.",
+    "seed": "1f1e55235d0c174091d0e61cdcf7836aa4072374d34a31844d998e17ab7f5eb3"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "c0db8c4b4187567b0d39855393bd8f4bbaf6a7dc",
+    "git_mode": "100644",
+    "method_digest": "e215420e9cab64dbfcd8b48b363d2de338dcc6cdc553a2b685189ed98782a38d",
+    "path": "java-tron/framework/src/test/java/org/tron/common/utils/ByteArrayTest.java",
+    "size": 4050,
+    "test_method": "long2Bytes"
+  },
+  "expected_observable_assertion": {
+    "expected": "e215420e9cab64dbfcd8b48b363d2de338dcc6cdc553a2b685189ed98782a38d",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "4ab503efb89203d233ba81af6e6147029244eaa4310279fab08440c80236ac14"
+}

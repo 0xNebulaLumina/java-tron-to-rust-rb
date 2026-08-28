@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-1B0EBEF485289093-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-1B0EBEF485289093",
+  "input_context": {
+    "invocation": "Select createShieldedContractParametersForBurn1 from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 2c97473b6c3d3bf642ba1033c40ef24c12d0f334; path java-tron/framework/src/test/java/org/tron/core/ShieldedTRC20BuilderTest.java; quality finding ignored-test.",
+    "seed": "52e86dbffd507189a79a14bc5a102e1e46846ff02de68df698865d2e02dc2dbc"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "ignored-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "2c97473b6c3d3bf642ba1033c40ef24c12d0f334",
+    "git_mode": "100644",
+    "method_digest": "d77317831c2b5175710fc929e5b75666b76dbc7705ecfc529ca2a117f64157ea",
+    "path": "java-tron/framework/src/test/java/org/tron/core/ShieldedTRC20BuilderTest.java",
+    "size": 122466,
+    "test_method": "createShieldedContractParametersForBurn1"
+  },
+  "expected_observable_assertion": {
+    "expected": "d77317831c2b5175710fc929e5b75666b76dbc7705ecfc529ca2a117f64157ea",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "49f1c28080a6da1e3f91d8f4c39a86acb9975f5ace4cd074dd7a64ee1c6939ed"
+}

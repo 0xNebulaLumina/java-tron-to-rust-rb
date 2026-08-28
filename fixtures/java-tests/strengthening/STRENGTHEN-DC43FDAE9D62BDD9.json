@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-DC43FDAE9D62BDD9-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-DC43FDAE9D62BDD9",
+  "input_context": {
+    "invocation": "Select <class> from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 63feab160d4c0da8b8df22668d3e3a9fa5eaab6c; path java-tron/framework/src/test/java/org/tron/common/utils/PublicMethod.java; quality finding empty-test-class.",
+    "seed": "3c4def489afd7c7cda1f747340244f59c1dd89a57bfb57402266bf9c71003623"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "empty-test-class",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "63feab160d4c0da8b8df22668d3e3a9fa5eaab6c",
+    "git_mode": "100644",
+    "method_digest": "4361e4b0839da4c6cb02f27e0ba57ed7afa0c94d46c6319585376d26b4d51385",
+    "path": "java-tron/framework/src/test/java/org/tron/common/utils/PublicMethod.java",
+    "size": 13167,
+    "test_method": "<class>"
+  },
+  "expected_observable_assertion": {
+    "expected": "4361e4b0839da4c6cb02f27e0ba57ed7afa0c94d46c6319585376d26b4d51385",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "ea09c90e76b13546b0e3e3e085087e64be19021425999225d66c19c934adef34"
+}

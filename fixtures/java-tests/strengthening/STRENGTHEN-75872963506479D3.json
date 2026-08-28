@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-75872963506479D3-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-75872963506479D3",
+  "input_context": {
+    "invocation": "Select timeBenchmark from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 8104a689cfafb63a3a5503dcf414483019e4f7f4; path java-tron/framework/src/test/java/org/tron/common/runtime/vm/TimeBenchmarkTest.java; quality finding ignored-test.",
+    "seed": "567095820624e573d9882e331d513f0d56f9c4e661e967663e35277a16612669"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "ignored-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "8104a689cfafb63a3a5503dcf414483019e4f7f4",
+    "git_mode": "100644",
+    "method_digest": "c73986daded61bfe210354810a9cc4a3978576e6b70a5444e8f776ee181df51b",
+    "path": "java-tron/framework/src/test/java/org/tron/common/runtime/vm/TimeBenchmarkTest.java",
+    "size": 5855,
+    "test_method": "timeBenchmark"
+  },
+  "expected_observable_assertion": {
+    "expected": "c73986daded61bfe210354810a9cc4a3978576e6b70a5444e8f776ee181df51b",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "9c03ca53c7549dd156c1bfb23c207276325b8d3e8f027cfbc6fd9ac35a651050"
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-59F4CCF2C791BD5A-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-59F4CCF2C791BD5A",
+  "input_context": {
+    "invocation": "Select testPostSolidityFilter from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 364b86c82b456a2af8ddaaf46f60f609ebfaea4a; path java-tron/framework/src/test/java/org/tron/core/db/ManagerMockTest.java; quality finding weak-test.",
+    "seed": "1f1e69078895d8b0f7f7781c3a5cee08d889af421e34dbdcd1195bd4a81a499a"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "364b86c82b456a2af8ddaaf46f60f609ebfaea4a",
+    "git_mode": "100644",
+    "method_digest": "822c79bb5fe651bd8fc347efe6395f16d1e6ad67b9ec067126d0c8c7e3466128",
+    "path": "java-tron/framework/src/test/java/org/tron/core/db/ManagerMockTest.java",
+    "size": 17288,
+    "test_method": "testPostSolidityFilter"
+  },
+  "expected_observable_assertion": {
+    "expected": "822c79bb5fe651bd8fc347efe6395f16d1e6ad67b9ec067126d0c8c7e3466128",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "20535c96d72771af8e9982c0d8ea23f5b060d3a83278d0c8088eea7b7b94c6dc"
+}

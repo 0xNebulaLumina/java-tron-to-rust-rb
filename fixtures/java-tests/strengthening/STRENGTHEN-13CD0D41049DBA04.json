@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-13CD0D41049DBA04-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-13CD0D41049DBA04",
+  "input_context": {
+    "invocation": "Select testFreezeEnergyToCaller from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob e1459637e1987302da96b6ce0b6e434d01afc1d2; path java-tron/framework/src/test/java/org/tron/common/runtime/vm/FreezeTest.java; quality finding weak-test.",
+    "seed": "f87d09b20f41f2d7cf11a1e6e96a770adf370b05ce11ecd091cb974bc128bc37"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "e1459637e1987302da96b6ce0b6e434d01afc1d2",
+    "git_mode": "100644",
+    "method_digest": "94bbe8299a34f1ba7c1553de60f2d4c9a0ba6117294b40d4afb7e1336627b878",
+    "path": "java-tron/framework/src/test/java/org/tron/common/runtime/vm/FreezeTest.java",
+    "size": 51686,
+    "test_method": "testFreezeEnergyToCaller"
+  },
+  "expected_observable_assertion": {
+    "expected": "94bbe8299a34f1ba7c1553de60f2d4c9a0ba6117294b40d4afb7e1336627b878",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "ec1e287b9438611b346b4e659ffbe853e39079db8ab98542bbbc91a93987305d"
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-A0A6D3B0F05409CB-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-A0A6D3B0F05409CB",
+  "input_context": {
+    "invocation": "Select shuffle from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 4de441d940dfacc8dcf29c44c1c9e2cc85a00ff4; path java-tron/framework/src/test/java/org/tron/common/utils/RandomGeneratorTest.java; quality finding ignored-test.",
+    "seed": "dead733d28e8b37799c7e20b5cbc3e40eb2df1a549476fbd7f129fae361f299d"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "ignored-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "4de441d940dfacc8dcf29c44c1c9e2cc85a00ff4",
+    "git_mode": "100644",
+    "method_digest": "f122ff2131358fe952168565ea4270267e256cb0330e14d00dd9ad03488a2574",
+    "path": "java-tron/framework/src/test/java/org/tron/common/utils/RandomGeneratorTest.java",
+    "size": 2585,
+    "test_method": "shuffle"
+  },
+  "expected_observable_assertion": {
+    "expected": "f122ff2131358fe952168565ea4270267e256cb0330e14d00dd9ad03488a2574",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "d44c0a225eab60ca2d15aa00af95302a0627ec2b29d1046a36031264dfd90994"
+}

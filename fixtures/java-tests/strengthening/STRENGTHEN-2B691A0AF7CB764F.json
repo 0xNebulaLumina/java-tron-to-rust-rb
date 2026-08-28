@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-2B691A0AF7CB764F-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-2B691A0AF7CB764F",
+  "input_context": {
+    "invocation": "Select calBenchmarkCreateSaplingOutPut from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 049fb2528b16a72fc17f709c6704ccc029ca4d22; path java-tron/framework/src/test/java/org/tron/core/zksnark/LibrustzcashTest.java; quality finding weak-test.",
+    "seed": "ec79cff188811942047c6d441510f1b08b56d40947638447a9b75a479463cb62"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "049fb2528b16a72fc17f709c6704ccc029ca4d22",
+    "git_mode": "100644",
+    "method_digest": "afb935e1562062ce44155c7a639c4f58c618121acbefff0b29c5ccb386e82b40",
+    "path": "java-tron/framework/src/test/java/org/tron/core/zksnark/LibrustzcashTest.java",
+    "size": 24567,
+    "test_method": "calBenchmarkCreateSaplingOutPut"
+  },
+  "expected_observable_assertion": {
+    "expected": "afb935e1562062ce44155c7a639c4f58c618121acbefff0b29c5ccb386e82b40",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "f28b4b422878d0256738797301a3cf5888dc661a45546174bee0ccd909e97d00"
+}

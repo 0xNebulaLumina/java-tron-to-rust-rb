@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-43A286B600E12443-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-43A286B600E12443",
+  "input_context": {
+    "invocation": "Select testInitException from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 80b1abdc35da3a30bcab5cdc7453447ab75ff893; path java-tron/framework/src/test/java/org/tron/core/net/peer/PeerStatusCheckMockTest.java; quality finding weak-test.",
+    "seed": "89413092f8ed1c83c61f5195e1262dba1f65e248098cf2ad693839c029fd731d"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "80b1abdc35da3a30bcab5cdc7453447ab75ff893",
+    "git_mode": "100644",
+    "method_digest": "07ecb17c8d678d6d2902740b3e1f27dfcd67dba850bf2753741b4ce154239b8c",
+    "path": "java-tron/framework/src/test/java/org/tron/core/net/peer/PeerStatusCheckMockTest.java",
+    "size": 662,
+    "test_method": "testInitException"
+  },
+  "expected_observable_assertion": {
+    "expected": "07ecb17c8d678d6d2902740b3e1f27dfcd67dba850bf2753741b4ce154239b8c",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "160967c0bfe5a2dd8cad8565c0f8f3ccc09c32a2b44f98721e988842f41aa5fc"
+}

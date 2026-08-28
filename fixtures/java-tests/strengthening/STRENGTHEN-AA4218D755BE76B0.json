@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-AA4218D755BE76B0-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-AA4218D755BE76B0",
+  "input_context": {
+    "invocation": "Select doGetTest from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob dfd4c569e3e3d05fd768edbfb40022b6008f2923; path java-tron/framework/src/test/java/org/tron/core/services/http/HttpServletTest.java; quality finding weak-test.",
+    "seed": "1e0d4d6a3edf56a72623bf3ab766250fee1fe8cb9e018145b36f736ff29ec461"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "dfd4c569e3e3d05fd768edbfb40022b6008f2923",
+    "git_mode": "100644",
+    "method_digest": "cd1254ea31f26cb39e49d9b1af56b57e014df4ca919dd00f41c27093fa586172",
+    "path": "java-tron/framework/src/test/java/org/tron/core/services/http/HttpServletTest.java",
+    "size": 30877,
+    "test_method": "doGetTest"
+  },
+  "expected_observable_assertion": {
+    "expected": "cd1254ea31f26cb39e49d9b1af56b57e014df4ca919dd00f41c27093fa586172",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "5a7e49fa21cc4bfbc2736ee89e0c2a75b2d177224f2c7cc7052c5a34a2d6a896"
+}

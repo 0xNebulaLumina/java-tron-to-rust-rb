@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-7C37293DD5A33613-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-7C37293DD5A33613",
+  "input_context": {
+    "invocation": "Select <class> from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 139485e4e2bd8292b0f656929c7efd2c34fca8dd; path java-tron/framework/src/test/java/org/tron/common/utils/client/GrpcClient.java; quality finding empty-test-class.",
+    "seed": "4f485497bf68d4b80a786d92692ab0cd9922ef8c432b36c92d7f339f857706f8"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "empty-test-class",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "139485e4e2bd8292b0f656929c7efd2c34fca8dd",
+    "git_mode": "100644",
+    "method_digest": "50017d5b02d636dd4800df4900f91989caef2d083d4149b8885d666cda757920",
+    "path": "java-tron/framework/src/test/java/org/tron/common/utils/client/GrpcClient.java",
+    "size": 13691,
+    "test_method": "<class>"
+  },
+  "expected_observable_assertion": {
+    "expected": "50017d5b02d636dd4800df4900f91989caef2d083d4149b8885d666cda757920",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "7fb6543bd682a901a317028a6a1374e20e18cae14ac2b67c6c4e1abe01fe5413"
+}

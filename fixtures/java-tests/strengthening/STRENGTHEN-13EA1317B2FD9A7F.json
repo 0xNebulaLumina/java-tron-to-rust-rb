@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-13EA1317B2FD9A7F-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-13EA1317B2FD9A7F",
+  "input_context": {
+    "invocation": "Select sumWeightLessThanThreshold from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 69bac08c3e6009a674d72608a702f16f438abcb1; path java-tron/framework/src/test/java/org/tron/core/actuator/AccountPermissionUpdateActuatorTest.java; quality finding weak-test.",
+    "seed": "c6769bb75b54843b2a1cbf2560b9279eec3f49c3b02fca10edc8e2fd6d61dc06"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "69bac08c3e6009a674d72608a702f16f438abcb1",
+    "git_mode": "100644",
+    "method_digest": "2100ca45f8f527a149992108e479d86b8ef5f414b834c27b33544da2798882dc",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/AccountPermissionUpdateActuatorTest.java",
+    "size": 44796,
+    "test_method": "sumWeightLessThanThreshold"
+  },
+  "expected_observable_assertion": {
+    "expected": "2100ca45f8f527a149992108e479d86b8ef5f414b834c27b33544da2798882dc",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "02a56dec116b629b3d9032dd8f4b0987ed928241d2d5ee73e36759b543ba07da"
+}

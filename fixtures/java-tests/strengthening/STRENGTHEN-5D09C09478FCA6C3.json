@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-5D09C09478FCA6C3-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-5D09C09478FCA6C3",
+  "input_context": {
+    "invocation": "Select <class> from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 0ac9b93f2dc7be4c9fa489650f089cba1fbd6199; path java-tron/framework/src/test/java/org/tron/core/services/stop/BlockSyncCountStopTest.java; quality finding empty-test-class.",
+    "seed": "4c907d65d923fdfdfab696973e9baeec7958b11966de4822a80fb6962aa9f981"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "empty-test-class",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "0ac9b93f2dc7be4c9fa489650f089cba1fbd6199",
+    "git_mode": "100644",
+    "method_digest": "0a13f3178fef1841fe6e5eeeee9f99c0b390c284083963c589fec15172db8331",
+    "path": "java-tron/framework/src/test/java/org/tron/core/services/stop/BlockSyncCountStopTest.java",
+    "size": 566,
+    "test_method": "<class>"
+  },
+  "expected_observable_assertion": {
+    "expected": "0a13f3178fef1841fe6e5eeeee9f99c0b390c284083963c589fec15172db8331",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "588ba04ee155f8e630e93aa56bfd2a01b0504b371fad878f969f2c30e3887d0a"
+}

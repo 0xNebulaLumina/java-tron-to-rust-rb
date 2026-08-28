@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-852062F3ACC010E8-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-852062F3ACC010E8",
+  "input_context": {
+    "invocation": "Select testReOrgLogsFilter from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 364b86c82b456a2af8ddaaf46f60f609ebfaea4a; path java-tron/framework/src/test/java/org/tron/core/db/ManagerMockTest.java; quality finding weak-test.",
+    "seed": "2addbab9ecf00b1df1eb14eed4fae81ff52f1af8ba631a9c62eb6ba6e308394d"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "364b86c82b456a2af8ddaaf46f60f609ebfaea4a",
+    "git_mode": "100644",
+    "method_digest": "12691ddd39edddab2797e11fd4e401fd730c1a4590c26c1db1d7a5c66b36a201",
+    "path": "java-tron/framework/src/test/java/org/tron/core/db/ManagerMockTest.java",
+    "size": 17288,
+    "test_method": "testReOrgLogsFilter"
+  },
+  "expected_observable_assertion": {
+    "expected": "12691ddd39edddab2797e11fd4e401fd730c1a4590c26c1db1d7a5c66b36a201",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "9f12558e2e5bf0dcdb238b65bb9c2cb8c035d5594612f6a384e893d361d7fb2d"
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-D1B4698AC5248FD9-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-D1B4698AC5248FD9",
+  "input_context": {
+    "invocation": "Select TestCreateMultipleTxAtTheSameTime from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 7746066abfa9786759d3e1c92d81c58e03a9a61b; path java-tron/framework/src/test/java/org/tron/core/zksnark/SendCoinShieldTest.java; quality finding weak-test.",
+    "seed": "8b14974914ccc0c722f2db8b086657a21faa4a9c8909f760c95641d7baae1e1e"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "7746066abfa9786759d3e1c92d81c58e03a9a61b",
+    "git_mode": "100644",
+    "method_digest": "ada3ebe5295c234554ea62deefa97343226bc9784518922efbf0c87e7dec6613",
+    "path": "java-tron/framework/src/test/java/org/tron/core/zksnark/SendCoinShieldTest.java",
+    "size": 84447,
+    "test_method": "TestCreateMultipleTxAtTheSameTime"
+  },
+  "expected_observable_assertion": {
+    "expected": "ada3ebe5295c234554ea62deefa97343226bc9784518922efbf0c87e7dec6613",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "5b2b9f7e10b7b8c0b7451d6edeff66e71a7cddd4e06ba9bc98b0f60b6e6503b9"
+}

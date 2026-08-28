@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-81E35EE47AE13B52-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-81E35EE47AE13B52",
+  "input_context": {
+    "invocation": "Select testProcessMessage from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 0864c872bc3d598a289d4ff957ab89e4409752cd; path java-tron/framework/src/test/java/org/tron/core/net/messagehandler/InventoryMsgHandlerTest.java; quality finding weak-test.",
+    "seed": "c4757a9151aa16fe5d2c83bf7b955a3707fa6be353e150cff226cc0d6ff98fef"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "0864c872bc3d598a289d4ff957ab89e4409752cd",
+    "git_mode": "100644",
+    "method_digest": "5fb80eefbafab52e15f4bfa06f273edf26973f892c40a395c102b1c19500f2f3",
+    "path": "java-tron/framework/src/test/java/org/tron/core/net/messagehandler/InventoryMsgHandlerTest.java",
+    "size": 2258,
+    "test_method": "testProcessMessage"
+  },
+  "expected_observable_assertion": {
+    "expected": "5fb80eefbafab52e15f4bfa06f273edf26973f892c40a395c102b1c19500f2f3",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "effa0d6ac4df71edc8fc235389a5d280a398bfdf7350e63b329f634a3eccafc2"
+}

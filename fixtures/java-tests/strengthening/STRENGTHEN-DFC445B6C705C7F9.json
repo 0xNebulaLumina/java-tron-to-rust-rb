@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-DFC445B6C705C7F9-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-DFC445B6C705C7F9",
+  "input_context": {
+    "invocation": "Select <class> from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 5d0de50c0b8ae9af3f44a23e53e61744a8f88681; path java-tron/framework/src/test/java/org/tron/common/utils/client/utils/ShieldAddressInfo.java; quality finding empty-test-class.",
+    "seed": "d8baae0f04ad1e42ac514ddaab7fea5ded482d554b313c112127b41ec64cac68"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "empty-test-class",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "5d0de50c0b8ae9af3f44a23e53e61744a8f88681",
+    "git_mode": "100644",
+    "method_digest": "c48be425e6b7679dedc55669837c71a896ec312fcc2f922b1b23d725e1e87898",
+    "path": "java-tron/framework/src/test/java/org/tron/common/utils/client/utils/ShieldAddressInfo.java",
+    "size": 4235,
+    "test_method": "<class>"
+  },
+  "expected_observable_assertion": {
+    "expected": "c48be425e6b7679dedc55669837c71a896ec312fcc2f922b1b23d725e1e87898",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "adc28f6c20eaab2d4ad20a0eb7d3ff27de95c343051faef9ac28d700bc126079"
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-A1D62DF171557C32-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-A1D62DF171557C32",
+  "input_context": {
+    "invocation": "Select twiceUpdateAccountSuccess from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 0e385347836eefe09f0e59dfff89eb21bdef1048; path java-tron/framework/src/test/java/org/tron/core/actuator/UpdateAccountActuatorTest.java; quality finding weak-test.",
+    "seed": "633c0d7a360209f7a85f2a80af63f7981a43dff2cfe70fc8e3da5d15acd46756"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "0e385347836eefe09f0e59dfff89eb21bdef1048",
+    "git_mode": "100755",
+    "method_digest": "a13cae8af199b1027bec351a32f464f15882d168eeabe298e3c3565b64b66a73",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/UpdateAccountActuatorTest.java",
+    "size": 14180,
+    "test_method": "twiceUpdateAccountSuccess"
+  },
+  "expected_observable_assertion": {
+    "expected": "a13cae8af199b1027bec351a32f464f15882d168eeabe298e3c3565b64b66a73",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "3c57aa4b3739729c8106d2e82c20a6e9c9b4228bc893d17b9b7bd52c7e05b5ce"
+}

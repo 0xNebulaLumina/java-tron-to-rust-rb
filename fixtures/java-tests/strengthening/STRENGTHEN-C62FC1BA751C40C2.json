@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-C62FC1BA751C40C2-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-C62FC1BA751C40C2",
+  "input_context": {
+    "invocation": "Select <class> from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 48355f137f4c3afadfc084d4fcc720938deb16b9; path java-tron/framework/src/test/java/org/tron/common/runtime/vm/BytecodeCompiler.java; quality finding empty-test-class.",
+    "seed": "3a2484e6600230d8dd484e0d1e34e444ea9618085fb759ee7be6b98a17b4468c"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "empty-test-class",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "48355f137f4c3afadfc084d4fcc720938deb16b9",
+    "git_mode": "100644",
+    "method_digest": "81e1127617a1df11d870320c1a272f2a745ef936623ea5143226242698d32a69",
+    "path": "java-tron/framework/src/test/java/org/tron/common/runtime/vm/BytecodeCompiler.java",
+    "size": 1160,
+    "test_method": "<class>"
+  },
+  "expected_observable_assertion": {
+    "expected": "81e1127617a1df11d870320c1a272f2a745ef936623ea5143226242698d32a69",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "a9d79e590bcfaecd552687fc4b26b8b2169d00eb7631a500ab23e99b1ffe049a"
+}

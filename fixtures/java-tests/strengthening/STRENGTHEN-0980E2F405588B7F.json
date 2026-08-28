@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-0980E2F405588B7F-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-0980E2F405588B7F",
+  "input_context": {
+    "invocation": "Select nullTransationResult from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 0e385347836eefe09f0e59dfff89eb21bdef1048; path java-tron/framework/src/test/java/org/tron/core/actuator/UpdateAccountActuatorTest.java; quality finding weak-test.",
+    "seed": "cd0abaa8479bb2d94ff1331a6e6f5e4d961249bce74a9a1a336ef29b23eaaac8"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "0e385347836eefe09f0e59dfff89eb21bdef1048",
+    "git_mode": "100755",
+    "method_digest": "dfedacfafbf8e2a7f80e0137de52b148c3fbbb0751772922f527e532e2a1b040",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/UpdateAccountActuatorTest.java",
+    "size": 14180,
+    "test_method": "nullTransationResult"
+  },
+  "expected_observable_assertion": {
+    "expected": "dfedacfafbf8e2a7f80e0137de52b148c3fbbb0751772922f527e532e2a1b040",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "afdb553370676c1a58f4062d06153f7077e800cf3a9d67edaee79e19f7e7ed08"
+}

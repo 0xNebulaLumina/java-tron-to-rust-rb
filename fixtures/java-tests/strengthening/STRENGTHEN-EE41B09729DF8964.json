@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-EE41B09729DF8964-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-EE41B09729DF8964",
+  "input_context": {
+    "invocation": "Select frozenListSizeTest from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 77c24c287972ccd8506829e201c387aa8f982c1d; path java-tron/framework/src/test/java/org/tron/core/actuator/AssetIssueActuatorTest.java; quality finding weak-test.",
+    "seed": "06a769a62dabe02659c6ddb8b10ff20cbb674d003966819c0fb4440682d1a95d"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "77c24c287972ccd8506829e201c387aa8f982c1d",
+    "git_mode": "100755",
+    "method_digest": "e521aabc32f988968f45283ca72104a734ec916bce3c191301b332384c8b235c",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/AssetIssueActuatorTest.java",
+    "size": 88894,
+    "test_method": "frozenListSizeTest"
+  },
+  "expected_observable_assertion": {
+    "expected": "e521aabc32f988968f45283ca72104a734ec916bce3c191301b332384c8b235c",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "bf1bd3cec8e1d7c92f30f2d766ab89a6048538cbcd1db84dac6db1d214b348b4"
+}

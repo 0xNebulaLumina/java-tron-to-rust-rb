@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-0CCDEA96037C663C-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-0CCDEA96037C663C",
+  "input_context": {
+    "invocation": "Select testConcurrent from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob df84433726e25b4acd908b36d4e8296a200e83cf; path java-tron/framework/src/test/java/org/tron/core/capsule/utils/MerkleTreeTest.java; quality finding ignored-test.",
+    "seed": "9a650566445d2ea200703476f508c637042a2c2661c0b952eac28d27e716addd"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "ignored-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "df84433726e25b4acd908b36d4e8296a200e83cf",
+    "git_mode": "100644",
+    "method_digest": "241cbdfd014ef528096d4017e7723f50f1bec52ff41b743666f9ca0b3f02e7c1",
+    "path": "java-tron/framework/src/test/java/org/tron/core/capsule/utils/MerkleTreeTest.java",
+    "size": 7305,
+    "test_method": "testConcurrent"
+  },
+  "expected_observable_assertion": {
+    "expected": "241cbdfd014ef528096d4017e7723f50f1bec52ff41b743666f9ca0b3f02e7c1",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "604499dd1160ac911014e992ce126ff21542afd03f60e39589bf29c61fb94434"
+}

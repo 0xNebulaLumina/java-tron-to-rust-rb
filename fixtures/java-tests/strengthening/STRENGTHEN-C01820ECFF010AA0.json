@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-C01820ECFF010AA0-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-C01820ECFF010AA0",
+  "input_context": {
+    "invocation": "Select testRewardAlgorithmNo2 from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob d6493ed8018eb27f5f03493c153d42a42c905d4a; path java-tron/framework/src/test/java/org/tron/common/runtime/vm/VoteTest.java; quality finding weak-test.",
+    "seed": "c2bd24afb7fa25a2fca9d982a948913058f6fd09334bbe0c9b69cc26aed7fe9d"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "d6493ed8018eb27f5f03493c153d42a42c905d4a",
+    "git_mode": "100644",
+    "method_digest": "99451eeadc9b718a9b2785ab7cf0039d1d2dbadcf80b6e2455c63e39b362fe75",
+    "path": "java-tron/framework/src/test/java/org/tron/common/runtime/vm/VoteTest.java",
+    "size": 37686,
+    "test_method": "testRewardAlgorithmNo2"
+  },
+  "expected_observable_assertion": {
+    "expected": "99451eeadc9b718a9b2785ab7cf0039d1d2dbadcf80b6e2455c63e39b362fe75",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "5c0ea1e516d200f45b0b73b92490861c8ac165db720090672b5f20da49d1ea9a"
+}

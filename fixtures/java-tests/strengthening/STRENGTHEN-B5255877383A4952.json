@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-B5255877383A4952-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-B5255877383A4952",
+  "input_context": {
+    "invocation": "Select testToolsWithLevelDBV2 from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob ae48e1d66e9beaffba5a3f37505c9166d96e9c3d; path java-tron/plugins/src/test/java/org/tron/plugins/DbLiteLevelDbV2Test.java; quality finding weak-test.",
+    "seed": "ba73b69971261c8a6db9d332f72fc5e797ca1870c858c0da93d86209343ab25f"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "ae48e1d66e9beaffba5a3f37505c9166d96e9c3d",
+    "git_mode": "100644",
+    "method_digest": "194f8734d9f84327ca45d660846e5143e55e668d29d372aaf1877ff06cac4d21",
+    "path": "java-tron/plugins/src/test/java/org/tron/plugins/DbLiteLevelDbV2Test.java",
+    "size": 259,
+    "test_method": "testToolsWithLevelDBV2"
+  },
+  "expected_observable_assertion": {
+    "expected": "194f8734d9f84327ca45d660846e5143e55e668d29d372aaf1877ff06cac4d21",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "34cf704879560ab0de8478ac26a0d4817c53f3d6aeecf595bbef658723497bfa"
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-5DEF265C47FF50BD-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-5DEF265C47FF50BD",
+  "input_context": {
+    "invocation": "Select calBenchmarkVerifySpend from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 94d7f38cd8a290867cfb4ba20ac47d3387da3050; path java-tron/framework/src/test/java/org/tron/core/zksnark/ShieldedReceiveTest.java; quality finding weak-test.",
+    "seed": "a5f7667a4b69dddd689f8229e9eec501894749cd1d0e75e0bc9766765a162bf2"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "94d7f38cd8a290867cfb4ba20ac47d3387da3050",
+    "git_mode": "100755",
+    "method_digest": "55afdcfa985d44af6b0950c57405201e62c2c7eb7c5f496382815330cdb054e8",
+    "path": "java-tron/framework/src/test/java/org/tron/core/zksnark/ShieldedReceiveTest.java",
+    "size": 108603,
+    "test_method": "calBenchmarkVerifySpend"
+  },
+  "expected_observable_assertion": {
+    "expected": "55afdcfa985d44af6b0950c57405201e62c2c7eb7c5f496382815330cdb054e8",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "cf740d7f89e838271d3689cdade43a4aaf8f737883b8427da80b69d603a32db6"
+}

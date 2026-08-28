@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-B1C1A94D2E2DAB45-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-B1C1A94D2E2DAB45",
+  "input_context": {
+    "invocation": "Select testProcessTransaction from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 364b86c82b456a2af8ddaaf46f60f609ebfaea4a; path java-tron/framework/src/test/java/org/tron/core/db/ManagerMockTest.java; quality finding weak-test.",
+    "seed": "055c23f8ff999e3f32160afa20a8348d93e80b545e16b6cc91b795e7a7d279af"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "364b86c82b456a2af8ddaaf46f60f609ebfaea4a",
+    "git_mode": "100644",
+    "method_digest": "e8d594dbfafb95e7e226c517eb9686de49fe2406230aa3c49d052d0feb1b5a25",
+    "path": "java-tron/framework/src/test/java/org/tron/core/db/ManagerMockTest.java",
+    "size": 17288,
+    "test_method": "testProcessTransaction"
+  },
+  "expected_observable_assertion": {
+    "expected": "e8d594dbfafb95e7e226c517eb9686de49fe2406230aa3c49d052d0feb1b5a25",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "e53e933eff0725129aae5e4113a89a3aaae1aeaeab3e512c22cd9d8c582ae8c8"
+}

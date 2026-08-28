@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-C9F5C5279C273FF4-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-C9F5C5279C273FF4",
+  "input_context": {
+    "invocation": "Select testContractSuicideToBlackHole from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob e1459637e1987302da96b6ce0b6e434d01afc1d2; path java-tron/framework/src/test/java/org/tron/common/runtime/vm/FreezeTest.java; quality finding weak-test.",
+    "seed": "fcfaf6973573f2b63dbc28d5ae184b2eae979a5cddf8abb48405ad94659ce882"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "e1459637e1987302da96b6ce0b6e434d01afc1d2",
+    "git_mode": "100644",
+    "method_digest": "47ff9596c0628bb7d09459073b0723e5bfa5ad7440878cb1706a03835b31332e",
+    "path": "java-tron/framework/src/test/java/org/tron/common/runtime/vm/FreezeTest.java",
+    "size": 51686,
+    "test_method": "testContractSuicideToBlackHole"
+  },
+  "expected_observable_assertion": {
+    "expected": "47ff9596c0628bb7d09459073b0723e5bfa5ad7440878cb1706a03835b31332e",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "15987426d5e10fcdb7b0e261222606c88465bb488d8ba41750b321c440136b0f"
+}

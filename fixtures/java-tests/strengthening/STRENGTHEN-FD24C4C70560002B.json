@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-FD24C4C70560002B-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-FD24C4C70560002B",
+  "input_context": {
+    "invocation": "Select testContractSuicideToExistNormalAccount from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob e1459637e1987302da96b6ce0b6e434d01afc1d2; path java-tron/framework/src/test/java/org/tron/common/runtime/vm/FreezeTest.java; quality finding weak-test.",
+    "seed": "cef7a70539fdfbf49f2edbb9857dbf26fc5611f360cebe82814836839b0bc62f"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "e1459637e1987302da96b6ce0b6e434d01afc1d2",
+    "git_mode": "100644",
+    "method_digest": "ffc3da4919bf826fc3bcb613076fb839681f80c025d9f074646c2ddb9f110495",
+    "path": "java-tron/framework/src/test/java/org/tron/common/runtime/vm/FreezeTest.java",
+    "size": 51686,
+    "test_method": "testContractSuicideToExistNormalAccount"
+  },
+  "expected_observable_assertion": {
+    "expected": "ffc3da4919bf826fc3bcb613076fb839681f80c025d9f074646c2ddb9f110495",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "bbfa90dc91b5cdd39056fe914fbaec0cbbc00135e90203f7afced25c2a7ce675"
+}

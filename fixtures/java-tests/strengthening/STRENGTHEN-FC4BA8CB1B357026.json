@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-FC4BA8CB1B357026-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-FC4BA8CB1B357026",
+  "input_context": {
+    "invocation": "Select TestGeneratesProofWithWrongAlpha from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 7746066abfa9786759d3e1c92d81c58e03a9a61b; path java-tron/framework/src/test/java/org/tron/core/zksnark/SendCoinShieldTest.java; quality finding weak-test.",
+    "seed": "0de3d2acd06e929f428a8e6b84208a34b2f030b065f6fabfcb3eab41e01380ab"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "7746066abfa9786759d3e1c92d81c58e03a9a61b",
+    "git_mode": "100644",
+    "method_digest": "d14f8639820b1e94ddd91e31151b064da1324a9b020f236713379ec0408007f7",
+    "path": "java-tron/framework/src/test/java/org/tron/core/zksnark/SendCoinShieldTest.java",
+    "size": 84447,
+    "test_method": "TestGeneratesProofWithWrongAlpha"
+  },
+  "expected_observable_assertion": {
+    "expected": "d14f8639820b1e94ddd91e31151b064da1324a9b020f236713379ec0408007f7",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "22cfcf95ceab0df20fde9fce637d41b8449e97d539156897ee1658d05941e0f6"
+}

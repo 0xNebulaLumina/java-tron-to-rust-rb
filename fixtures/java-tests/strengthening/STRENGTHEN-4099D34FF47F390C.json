@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-4099D34FF47F390C-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-4099D34FF47F390C",
+  "input_context": {
+    "invocation": "Select testServicesInit from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 0f2214c5c9c76c39ed8ec183db6027559c18744e; path java-tron/framework/src/test/java/org/tron/core/jsonrpc/JsonrpcServiceTest.java; quality finding weak-test.",
+    "seed": "3c576cb343fce0ff95a054ad54507714ecbe841dd82d43c6156df7898ba3562e"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "0f2214c5c9c76c39ed8ec183db6027559c18744e",
+    "git_mode": "100644",
+    "method_digest": "4c4978cef24795e65e1d30552fce07d7f6902b7d89419b25fe4ca70d036103a0",
+    "path": "java-tron/framework/src/test/java/org/tron/core/jsonrpc/JsonrpcServiceTest.java",
+    "size": 34390,
+    "test_method": "testServicesInit"
+  },
+  "expected_observable_assertion": {
+    "expected": "4c4978cef24795e65e1d30552fce07d7f6902b7d89419b25fe4ca70d036103a0",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "fa4c410396b050651d55f9da0c128a75fc07605d80fd77cd3efdc923e837f1cb"
+}

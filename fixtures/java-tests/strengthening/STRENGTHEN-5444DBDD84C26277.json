@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-5444DBDD84C26277-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-5444DBDD84C26277",
+  "input_context": {
+    "invocation": "Select testGrpcApiThrowStatusRuntimeException from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 84869ea0750e34694a9040f85c405a98dbac9ec4; path java-tron/framework/src/test/java/org/tron/core/services/filter/LiteFnQueryGrpcInterceptorTest.java; quality finding weak-test.",
+    "seed": "d64d1f04ad2f585b149eb0332430eb8bf9212f242e1ecd93c2b2b1d326f91aa8"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "84869ea0750e34694a9040f85c405a98dbac9ec4",
+    "git_mode": "100644",
+    "method_digest": "4a5c23d61d0910805e474af78271931d77a628c59cda73528702ff7491275384",
+    "path": "java-tron/framework/src/test/java/org/tron/core/services/filter/LiteFnQueryGrpcInterceptorTest.java",
+    "size": 5638,
+    "test_method": "testGrpcApiThrowStatusRuntimeException"
+  },
+  "expected_observable_assertion": {
+    "expected": "4a5c23d61d0910805e474af78271931d77a628c59cda73528702ff7491275384",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "db6f8b79164d5b7b91319338ed18e6079943a04ce0333452e313fa09b53deace"
+}

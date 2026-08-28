@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-ED7F89C98352BCB8-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-ED7F89C98352BCB8",
+  "input_context": {
+    "invocation": "Select testPrefixQueryForRocksdb from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob ee9813be633281df71b1bb351086119f96d8532a; path java-tron/framework/src/test/java/org/tron/core/db2/ChainbaseTest.java; quality finding weak-test.",
+    "seed": "c0edeb553f3ed4ddb38bce99f62d840077eea696806ec5648adaa4fd4add6d64"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "ee9813be633281df71b1bb351086119f96d8532a",
+    "git_mode": "100644",
+    "method_digest": "8ef9ce60f65cd8ffe99aac86207aac63e03bc25a0eb32db65584b9b7b53f86fe",
+    "path": "java-tron/framework/src/test/java/org/tron/core/db2/ChainbaseTest.java",
+    "size": 6090,
+    "test_method": "testPrefixQueryForRocksdb"
+  },
+  "expected_observable_assertion": {
+    "expected": "8ef9ce60f65cd8ffe99aac86207aac63e03bc25a0eb32db65584b9b7b53f86fe",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "1b525af379ac5fd40a6f6a6c15e575d3cd9417a3c8c77b28b776e66a050b40ff"
+}

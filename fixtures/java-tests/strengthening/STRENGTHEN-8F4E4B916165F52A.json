@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-8F4E4B916165F52A-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-8F4E4B916165F52A",
+  "input_context": {
+    "invocation": "Select testUseFee from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 08848fc9da13329c34b8f4903b2a234fcf658b21; path java-tron/framework/src/test/java/org/tron/core/db/TransactionTraceTest.java; quality finding weak-test.",
+    "seed": "fe3ebc4fc021880a56ec7afd4ae9257e0e91e4ded1e4c26e9c65bd2d7aeab5eb"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "08848fc9da13329c34b8f4903b2a234fcf658b21",
+    "git_mode": "100644",
+    "method_digest": "128aa1f5c1f54163c025a9a636fe0a4620de72dee4c3429255cf30accd5ebc0f",
+    "path": "java-tron/framework/src/test/java/org/tron/core/db/TransactionTraceTest.java",
+    "size": 25300,
+    "test_method": "testUseFee"
+  },
+  "expected_observable_assertion": {
+    "expected": "128aa1f5c1f54163c025a9a636fe0a4620de72dee4c3429255cf30accd5ebc0f",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "153ec1357b9b6b33c60a4fb79be15febe9814fc7e32d509e5e4920375775040b"
+}

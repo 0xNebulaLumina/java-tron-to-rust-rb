@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-9A4D69CF0318EC7E-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-9A4D69CF0318EC7E",
+  "input_context": {
+    "invocation": "Select invalidAddress from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob dfd34cb620e56278400ccfde772f2c4b3564228d; path java-tron/framework/src/test/java/org/tron/core/actuator/ProposalDeleteActuatorTest.java; quality finding weak-test.",
+    "seed": "9fd73fee1c4a9a638a4b42882a8fcaa1cf06cf0e3de288b13e02174c70e4b579"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "dfd34cb620e56278400ccfde772f2c4b3564228d",
+    "git_mode": "100644",
+    "method_digest": "9d8478b00e5917aed81d482e42f3b68fa19dac7c8bfe281d60fc9c2a03448131",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/ProposalDeleteActuatorTest.java",
+    "size": 13709,
+    "test_method": "invalidAddress"
+  },
+  "expected_observable_assertion": {
+    "expected": "9d8478b00e5917aed81d482e42f3b68fa19dac7c8bfe281d60fc9c2a03448131",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "3f80e0d5050ba0bc1f25ad7a7087036313634d274ea6a1f0221ce044c448ce9e"
+}

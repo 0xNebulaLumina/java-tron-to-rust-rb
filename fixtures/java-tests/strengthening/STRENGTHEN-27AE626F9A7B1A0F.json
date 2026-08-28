@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-27AE626F9A7B1A0F-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-27AE626F9A7B1A0F",
+  "input_context": {
+    "invocation": "Select testLogger from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 249eae31123a4c26d3ab001bb776376e334d6aa5; path java-tron/framework/src/test/java/org/tron/common/utils/LoggerTest.java; quality finding weak-test.",
+    "seed": "02666fd8a09fad4d565b78b373dd945f52e13e02b43c8aa2cc99502b0520baaa"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "249eae31123a4c26d3ab001bb776376e334d6aa5",
+    "git_mode": "100644",
+    "method_digest": "43a574b5af267debb12f24a7fff8785d7ba1ca1758a7b47093ce85586c15ac6d",
+    "path": "java-tron/framework/src/test/java/org/tron/common/utils/LoggerTest.java",
+    "size": 1030,
+    "test_method": "testLogger"
+  },
+  "expected_observable_assertion": {
+    "expected": "43a574b5af267debb12f24a7fff8785d7ba1ca1758a7b47093ce85586c15ac6d",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "37e62d96b943729f8815e443e3a6e49f3d994dcad096caa6ef7c4284a4809e47"
+}

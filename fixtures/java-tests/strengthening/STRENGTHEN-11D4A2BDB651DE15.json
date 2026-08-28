@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-11D4A2BDB651DE15-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-11D4A2BDB651DE15",
+  "input_context": {
+    "invocation": "Select SameTokenNameCloseInvalidOwnerAddress from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 77c24c287972ccd8506829e201c387aa8f982c1d; path java-tron/framework/src/test/java/org/tron/core/actuator/AssetIssueActuatorTest.java; quality finding weak-test.",
+    "seed": "a3c2ed6111f8eed0eca41d0a00d3cdafdc238b1df8664ff6b5ca7c79c0d2a7a5"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "77c24c287972ccd8506829e201c387aa8f982c1d",
+    "git_mode": "100755",
+    "method_digest": "4df6f2a34d456b82468004708d0f501810ffd8e89da6461b6b45dce2b480245b",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/AssetIssueActuatorTest.java",
+    "size": 88894,
+    "test_method": "SameTokenNameCloseInvalidOwnerAddress"
+  },
+  "expected_observable_assertion": {
+    "expected": "4df6f2a34d456b82468004708d0f501810ffd8e89da6461b6b45dce2b480245b",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "71fe255265ce2cd06e744bedf7276271c832f8c39cfead7d224e04cf5281edb7"
+}

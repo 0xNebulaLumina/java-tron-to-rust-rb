@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-5F74F50A4D1CFFB9-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-5F74F50A4D1CFFB9",
+  "input_context": {
+    "invocation": "Select <class> from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 9d9a68da49df9ba96a9af063b9fb408fa19c226b; path java-tron/framework/src/test/java/org/tron/common/utils/client/WalletClient.java; quality finding empty-test-class.",
+    "seed": "f98f83cb7741f8da453111625e61f50b205e06851e1d1484fe42197460679703"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "empty-test-class",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "9d9a68da49df9ba96a9af063b9fb408fa19c226b",
+    "git_mode": "100644",
+    "method_digest": "9db63b9a2576f0c4955edcca83f2b6f15da83f4fdb2dc7cab0fcfda5c29d5b85",
+    "path": "java-tron/framework/src/test/java/org/tron/common/utils/client/WalletClient.java",
+    "size": 27524,
+    "test_method": "<class>"
+  },
+  "expected_observable_assertion": {
+    "expected": "9db63b9a2576f0c4955edcca83f2b6f15da83f4fdb2dc7cab0fcfda5c29d5b85",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "f00849aa611ed4988c2d0c81c1a90b8ecd83dfda60041d165217d46f58c4fe77"
+}

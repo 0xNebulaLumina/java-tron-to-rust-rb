@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-E403D14C1F3BAEC7-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-E403D14C1F3BAEC7",
+  "input_context": {
+    "invocation": "Select <class> from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob bab667dedf1fb93c874047ad98fb0f9184a616d4; path java-tron/framework/src/test/java/org/tron/common/utils/client/utils/JSONObjectWarp.java; quality finding empty-test-class.",
+    "seed": "33faf2a30783d069da504fe9bb5fcf21626414061ec1f289900dc34dba0120fb"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "empty-test-class",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "bab667dedf1fb93c874047ad98fb0f9184a616d4",
+    "git_mode": "100644",
+    "method_digest": "3ae4790ec5933017b63c0d3fc94fc924412978b711165c8d96a7eef3acbc3615",
+    "path": "java-tron/framework/src/test/java/org/tron/common/utils/client/utils/JSONObjectWarp.java",
+    "size": 242,
+    "test_method": "<class>"
+  },
+  "expected_observable_assertion": {
+    "expected": "3ae4790ec5933017b63c0d3fc94fc924412978b711165c8d96a7eef3acbc3615",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "80df53d81a56dcc5c67e9927b0f0feb5ee21572460bdb2cf44ffd86b4d7dcecd"
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-12D63F59B49010EE-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-12D63F59B49010EE",
+  "input_context": {
+    "invocation": "Select testCreateTransactionCapsuleWithoutValidateWithTimeout from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 098ba9aee6166747244583a4f954b0565666bc10; path java-tron/framework/src/test/java/org/tron/core/WalletMockTest.java; quality finding weak-test.",
+    "seed": "90998f4b17a8395de071446f6d3cbefd713585923a228bf09713c0ad90cf9fe7"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "098ba9aee6166747244583a4f954b0565666bc10",
+    "git_mode": "100644",
+    "method_digest": "6f2048520d9ed4045c9855e6f2b81f187ea7f5131c726f5a2c7673e3f509457e",
+    "path": "java-tron/framework/src/test/java/org/tron/core/WalletMockTest.java",
+    "size": 52910,
+    "test_method": "testCreateTransactionCapsuleWithoutValidateWithTimeout"
+  },
+  "expected_observable_assertion": {
+    "expected": "6f2048520d9ed4045c9855e6f2b81f187ea7f5131c726f5a2c7673e3f509457e",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "6bede31f29cd4a03a3ceb06541114be74c41a0a45bac9c86a749f18558e3f042"
+}

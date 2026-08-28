@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-6A6DF0F6FE2E197B-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-6A6DF0F6FE2E197B",
+  "input_context": {
+    "invocation": "Select testPrefixQueryForLeveldb from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob ee9813be633281df71b1bb351086119f96d8532a; path java-tron/framework/src/test/java/org/tron/core/db2/ChainbaseTest.java; quality finding weak-test.",
+    "seed": "1cc4c9673ea97773f91fc930529f3bcfa123d26a72abca43d248d26a0bf34588"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "ee9813be633281df71b1bb351086119f96d8532a",
+    "git_mode": "100644",
+    "method_digest": "3dd0aa60a896c0bdc86e165d495c208dc7b1652b5e17edb904163e26d3250509",
+    "path": "java-tron/framework/src/test/java/org/tron/core/db2/ChainbaseTest.java",
+    "size": 6090,
+    "test_method": "testPrefixQueryForLeveldb"
+  },
+  "expected_observable_assertion": {
+    "expected": "3dd0aa60a896c0bdc86e165d495c208dc7b1652b5e17edb904163e26d3250509",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "9556b795f9001459da7837c2aecad90207e9c435a81584ac5705da0b16be05a0"
+}

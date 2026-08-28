@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-1DC0E9357681E462-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-1DC0E9357681E462",
+  "input_context": {
+    "invocation": "Select testPbftSrMessage from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 33a4651698808c16670f7124409573cc5076b2e4; path java-tron/framework/src/test/java/org/tron/core/pbft/PbftTest.java; quality finding weak-test.",
+    "seed": "680b57f7b440b9471169f971839a492687f85022cd89d5edf5f32b92dcb5c1bf"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "33a4651698808c16670f7124409573cc5076b2e4",
+    "git_mode": "100644",
+    "method_digest": "d47b15487911628d1df8b16aa29e1d257e5637c1eb94010fc210e68c2ab71f27",
+    "path": "java-tron/framework/src/test/java/org/tron/core/pbft/PbftTest.java",
+    "size": 1332,
+    "test_method": "testPbftSrMessage"
+  },
+  "expected_observable_assertion": {
+    "expected": "d47b15487911628d1df8b16aa29e1d257e5637c1eb94010fc210e68c2ab71f27",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "87b09de02b8e4b71e23a8df108e216501383e6cce9457efd0c205e1e43ecb146"
+}

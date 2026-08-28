@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-705859C4EEE60979-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-705859C4EEE60979",
+  "input_context": {
+    "invocation": "Select frozenSupplyMoreThanTotalSupplyTest from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 77c24c287972ccd8506829e201c387aa8f982c1d; path java-tron/framework/src/test/java/org/tron/core/actuator/AssetIssueActuatorTest.java; quality finding weak-test.",
+    "seed": "f28c72f22f098f62158b7b521bef22467e86959370439c6d27c324c0eab6d0b3"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "77c24c287972ccd8506829e201c387aa8f982c1d",
+    "git_mode": "100755",
+    "method_digest": "e9e90221a08a26b305a9d597e9f99d83a97865171bbf9c31a66527c15b7cca03",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/AssetIssueActuatorTest.java",
+    "size": 88894,
+    "test_method": "frozenSupplyMoreThanTotalSupplyTest"
+  },
+  "expected_observable_assertion": {
+    "expected": "e9e90221a08a26b305a9d597e9f99d83a97865171bbf9c31a66527c15b7cca03",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "46292d1fa7d68fd50328c68efc0a7d106d16b41a844ba0e2cd36d60a713e7b36"
+}

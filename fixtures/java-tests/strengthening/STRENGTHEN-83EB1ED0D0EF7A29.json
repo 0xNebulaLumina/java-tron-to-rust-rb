@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-83EB1ED0D0EF7A29-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-83EB1ED0D0EF7A29",
+  "input_context": {
+    "invocation": "Select invalidPermissionParent from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 69bac08c3e6009a674d72608a702f16f438abcb1; path java-tron/framework/src/test/java/org/tron/core/actuator/AccountPermissionUpdateActuatorTest.java; quality finding weak-test.",
+    "seed": "411de0b0a089997508216a065ff210a2adccc5231b915202ad590856f61a06ce"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "69bac08c3e6009a674d72608a702f16f438abcb1",
+    "git_mode": "100644",
+    "method_digest": "7f9a923d677a05a06a15501a354a988bd9d9899cf58136c1436ad9b6d3843f34",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/AccountPermissionUpdateActuatorTest.java",
+    "size": 44796,
+    "test_method": "invalidPermissionParent"
+  },
+  "expected_observable_assertion": {
+    "expected": "7f9a923d677a05a06a15501a354a988bd9d9899cf58136c1436ad9b6d3843f34",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "dcb454ccece9c612ee45573e7c38de38583bf83d9ca28598fd81546a85c5fca0"
+}

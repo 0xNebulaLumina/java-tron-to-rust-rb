@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-29BE7FB6FAF5C72B-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-29BE7FB6FAF5C72B",
+  "input_context": {
+    "invocation": "Select noContract from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 60f52b541b99372430630e6a793e5cf2323f1dc6; path java-tron/framework/src/test/java/org/tron/core/actuator/UpdateEnergyLimitContractActuatorTest.java; quality finding weak-test.",
+    "seed": "d4c5d2eab94dd33d6d402790828751df98607070bffb9533c1837b2e27f001d2"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "60f52b541b99372430630e6a793e5cf2323f1dc6",
+    "git_mode": "100644",
+    "method_digest": "3d1679b54dc5f41c9ab076dcb83a49cd1d7a7446f8c31694a78643dd4b1af6a0",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/UpdateEnergyLimitContractActuatorTest.java",
+    "size": 13362,
+    "test_method": "noContract"
+  },
+  "expected_observable_assertion": {
+    "expected": "3d1679b54dc5f41c9ab076dcb83a49cd1d7a7446f8c31694a78643dd4b1af6a0",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "6e14bea7b33c3b9cf41f88fb0072fabce812b90c25b2289002e42fd4f29cea28"
+}

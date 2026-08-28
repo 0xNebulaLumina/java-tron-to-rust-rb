@@ -1,0 +1,29 @@
+{
+  "case_id": "STRENGTHEN-176BA0264ABD6733-FIXTURE",
+  "clause_id": "ORCL-003-03-STRENGTHENING",
+  "fixture_id": "STRENGTHEN-176BA0264ABD6733",
+  "input_context": {
+    "invocation": "Select commonErrorCheck from the pinned source blob and evaluate the bound method-body identity without ambient filesystem, clock, network, or random input.",
+    "preconditions": "Java commit 72e31d9156408ed452a82ce602d816b8df6afc60; blob 95577f46e509396b8732d91266fd37dc4fd0dfa5; path java-tron/framework/src/test/java/org/tron/core/actuator/DelegateResourceActuatorTest.java; quality finding weak-test.",
+    "seed": "96a6027ef24773b6d574f7aa823a6eb322011da5f9ca80898651a5705761c447"
+  },
+  "item_id": "ORCL-003",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "quality": "weak-test",
+  "schema": "java-test-strengthening-fixture/v1",
+  "source": {
+    "git_blob": "95577f46e509396b8732d91266fd37dc4fd0dfa5",
+    "git_mode": "100644",
+    "method_digest": "e92ab346e44e1b825f3ced9c3fe649f165a89faf21760f5e17a9a56f9d75061a",
+    "path": "java-tron/framework/src/test/java/org/tron/core/actuator/DelegateResourceActuatorTest.java",
+    "size": 38277,
+    "test_method": "commonErrorCheck"
+  },
+  "expected_observable_assertion": {
+    "expected": "e92ab346e44e1b825f3ced9c3fe649f165a89faf21760f5e17a9a56f9d75061a",
+    "observable": "SHA-256 of the comment/literal-masked pinned test method body, or the complete pinned source blob for <class>.",
+    "operator": "equals"
+  },
+  "failure_condition": "Fail if the selected pinned blob, method identity, method-body digest, deterministic context, or expected observable differs; no fallback or alternate test may satisfy this fixture.",
+  "fixture_digest": "fbb7e6aa59f33a6985c680c85713fa416a1326c119b3215542598be24740c3e6"
+}
