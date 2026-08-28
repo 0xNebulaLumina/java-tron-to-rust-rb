@@ -1,0 +1,102 @@
+{
+  "ancestry": {
+    "ancestor": "ff15a08f6754e68ce20885add11e6ad0d82ca8bc",
+    "command": [
+      "git",
+      "--git-dir=<resolved-metadata>",
+      "merge-base",
+      "--is-ancestor",
+      "ff15a08f6754e68ce20885add11e6ad0d82ca8bc",
+      "abb8e7fb63bf4cea6f6690451b04963acfdbbe3b"
+    ],
+    "descendant": "abb8e7fb63bf4cea6f6690451b04963acfdbbe3b",
+    "is_ancestor": true
+  },
+  "item_id": "BASE-002",
+  "negative_fixture": {
+    "case": "multiple alternate object stores",
+    "expected": "rejected",
+    "result": "rejected"
+  },
+  "refs": {
+    "former_baseline": {
+      "commit": "ff15a08f6754e68ce20885add11e6ad0d82ca8bc",
+      "object_type": "commit",
+      "ref": "refs/remotes/origin/master",
+      "tree": "c4b9ee6b037af15deda3584ce38e223035302aba"
+    },
+    "recovery": {
+      "commit": "abb8e7fb63bf4cea6f6690451b04963acfdbbe3b",
+      "object_type": "commit",
+      "ref": "refs/heads/recovery/rust-tron-abb8e7",
+      "tree": "4190e4c8919d27184d17105a382d134b5e17de7f"
+    }
+  },
+  "repository": {
+    "alternates_command": [
+      "git",
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-path",
+      "objects/info/alternates"
+    ],
+    "common_dir_command": [
+      "git",
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-common-dir"
+    ],
+    "metadata_source": "alternate",
+    "object_dir_command": [
+      "git",
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-path",
+      "objects"
+    ],
+    "object_format": "sha1",
+    "relative_alternates_base": "object-directory",
+    "worktree": "."
+  },
+  "resolution_commands": [
+    [
+      "git",
+      "--git-dir=<resolved-metadata>",
+      "rev-parse",
+      "--verify",
+      "refs/heads/recovery/rust-tron-abb8e7^{commit}"
+    ],
+    [
+      "git",
+      "--git-dir=<resolved-metadata>",
+      "rev-parse",
+      "--verify",
+      "refs/remotes/origin/master^{commit}"
+    ],
+    [
+      "git",
+      "cat-file",
+      "-t",
+      "abb8e7fb63bf4cea6f6690451b04963acfdbbe3b"
+    ],
+    [
+      "git",
+      "cat-file",
+      "-t",
+      "ff15a08f6754e68ce20885add11e6ad0d82ca8bc"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "--verify",
+      "abb8e7fb63bf4cea6f6690451b04963acfdbbe3b^{tree}"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "--verify",
+      "ff15a08f6754e68ce20885add11e6ad0d82ca8bc^{tree}"
+    ]
+  ],
+  "schema": "base-002-baseline/v1"
+}
