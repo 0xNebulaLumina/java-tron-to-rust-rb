@@ -38,6 +38,8 @@ import inspect
 import types
 import pathlib
 import sys
+import subprocess
+import tempfile
 staged = pathlib.Path(sys.argv[1])
 temporary = pathlib.Path(sys.argv[2])
 path = staged / 'tools/migration/tracker-validator/validator.py'
@@ -221,6 +223,105 @@ except validator.Error as error:
     require(str(error).startswith('dependency cycle: '), f'dependency-cycle diagnostic was unexpected: {error}')
 else:
     raise SystemExit('dependency cycle was accepted')
+
+def transition_repo(rows):
+    directory = pathlib.Path(tempfile.mkdtemp(dir=temporary.parent))
+    (directory / 'planning').mkdir()
+    tracker = directory / 'planning/MIGRATION_CHECKLIST.md'
+    tracker.write_text('| ID | Status | Deps | Group | Owner | Owned paths | Acceptance command/evidence | Blocker | Defer |\n|---|---|---|---|---|---|---|---|---|\n' + '\n'.join(rows) + '\n', encoding='utf-8')
+    subprocess.run(['git', 'init', '-q'], cwd=directory, check=True)
+    subprocess.run(['git', 'add', 'planning/MIGRATION_CHECKLIST.md'], cwd=directory, check=True)
+    subprocess.run(['git', '-c', 'user.name=self-test', '-c', 'user.email=self-test.invalid', 'commit', '-qm', 'fixture'], cwd=directory, check=True)
+    return directory, tracker
+
+
+def expect_path_error(directory, diagnostic):
+    try:
+        validator.check_paths(directory, validator.rows(directory))
+    except validator.Error as error:
+        require(diagnostic in str(error), f'expected {diagnostic!r}, got: {error}')
+    else:
+        raise SystemExit(f'expected path governance rejection containing {diagnostic!r}')
+
+
+base_rows = [
+    '| CTRL-001 | [x] DONE | — | G | unassigned | `control/**`; `planning/MIGRATION_CHECKLIST.md` | accepted | none | none |',
+    '| WORK-001 | [ ] READY | CTRL-001 | G | unassigned | `work/**` | pending | none | none |',
+    '| WORK-002 | [ ] READY | CTRL-001 | G | unassigned | `other/**` | pending | none | none |',
+]
+
+repo, tracker = transition_repo(base_rows)
+tracker.write_text(tracker.read_text().replace('[x] DONE', '[ ] IN-PROGRESS').replace('| unassigned | `control/**`', '| maintainer | `control/**`'), encoding='utf-8')
+subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+expect_path_error(repo, 'DONE reopen requires')
+
+reopen_rows = [
+    '| ORCL-004 | [x] DONE | — | G | unassigned | `control/**`; `planning/MIGRATION_CHECKLIST.md` | accepted | none | none |',
+    '| BASE-001 | [ ] READY | ORCL-004 | G | unassigned | `base/**` | pending | none | none |',
+    '| ORCL-003 | [ ] READY | BASE-001 | G | unassigned | `oracle/**` | pending | none | none |',
+    '| OTHER-001 | [ ] READY | — | G | unassigned | `unrelated/**` | pending | none | none |',
+]
+
+def stage_reopen(rows=reopen_rows):
+    directory, path = transition_repo(rows)
+    text = path.read_text(encoding='utf-8')
+    text = text.replace(
+        '| ORCL-004 | [x] DONE | — | G | unassigned |',
+        '| ORCL-004 | [ ] IN-PROGRESS | — | G | maintainer |',
+    ).replace('| accepted | none | none |', '| accepted [review-fix:dependency-policy] | none | none |')
+    path.write_text(text, encoding='utf-8')
+    return directory, path
+
+repo, tracker = stage_reopen()
+text = tracker.read_text(encoding='utf-8').replace(
+    '| BASE-001 | [ ] READY |', '| BASE-001 | [ ] TODO |',
+).replace('| ORCL-003 | [ ] READY |', '| ORCL-003 | [ ] TODO |')
+tracker.write_text(text, encoding='utf-8')
+subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+validator.check_paths(repo, validator.rows(repo))
+
+repo, tracker = stage_reopen()
+tracker.write_text(tracker.read_text(encoding='utf-8').replace('| OTHER-001 | [ ] READY |', '| OTHER-001 | [ ] TODO |'), encoding='utf-8')
+subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+expect_path_error(repo, 'limited to transitive dependents')
+
+repo, tracker = stage_reopen()
+tracker.write_text(tracker.read_text(encoding='utf-8').replace(
+    '| BASE-001 | [ ] READY | ORCL-004 | G | unassigned |',
+    '| BASE-001 | [ ] TODO | ORCL-004 | G | reassigned |',
+), encoding='utf-8')
+subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+expect_path_error(repo, 'must change only status')
+
+for dependent_status in ('DONE', 'IN-PROGRESS'):
+    owner = 'unassigned' if dependent_status == 'DONE' else 'worker'
+    checked = 'x' if dependent_status == 'DONE' else ' '
+    rows = [row.replace(
+        '| BASE-001 | [ ] READY | ORCL-004 | G | unassigned |',
+        f'| BASE-001 | [{checked}] {dependent_status} | ORCL-004 | G | {owner} |',
+    ) for row in reopen_rows]
+    repo, tracker = stage_reopen(rows)
+    subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+    expect_path_error(repo, 'DONE/IN-PROGRESS transitive dependents')
+
+repo, tracker = transition_repo(base_rows)
+text = tracker.read_text().replace('| WORK-001 | [ ] READY | CTRL-001 | G | unassigned |', '| WORK-001 | [ ] IN-PROGRESS | CTRL-001 | G | worker-one |').replace('| WORK-002 | [ ] READY | CTRL-001 | G | unassigned |', '| WORK-002 | [ ] IN-PROGRESS | CTRL-001 | G | worker-two |')
+tracker.write_text(text, encoding='utf-8')
+subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+expect_path_error(repo, 'multiple atomic assignments')
+
+repo, tracker = transition_repo(base_rows)
+tracker.write_text(tracker.read_text().replace('| WORK-001 | [ ] READY | CTRL-001 | G | unassigned |', '| WORK-001 | [ ] IN-PROGRESS | CTRL-001 | G | worker |'), encoding='utf-8')
+(repo / 'work').mkdir()
+(repo / 'work/code.rs').write_text('implementation\n', encoding='utf-8')
+subprocess.run(['git', 'add', 'planning/MIGRATION_CHECKLIST.md', 'work/code.rs'], cwd=repo, check=True)
+expect_path_error(repo, 'assignment commit may not stage implementation paths')
+
+nonready_rows = [row.replace('| WORK-001 | [ ] READY |', '| WORK-001 | [ ] TODO |') for row in base_rows]
+repo, tracker = transition_repo(nonready_rows)
+tracker.write_text(tracker.read_text().replace('| WORK-001 | [ ] TODO | CTRL-001 | G | unassigned |', '| WORK-001 | [ ] IN-PROGRESS | CTRL-001 | G | worker |'), encoding='utf-8')
+subprocess.run(['git', 'add', str(tracker.relative_to(repo))], cwd=repo, check=True)
+expect_path_error(repo, 'unauthorized status transition')
 PY
 
 LAUNCHER_REPO="$TMP/launcher-repo"

@@ -316,25 +316,88 @@ def check_paths(root, records, *, validator_source_blob: str | None = None):
         head_records = rows(root, "HEAD", input_source_blob=head_blob, validator_source_blob=validator_source_blob, source_git_dir=head_git_dir, source_label="prior revision HEAD")
     else:
         head_records = records
-    transitioning = set()
+    if set(head_records) != set(records):
+        raise Error("tracker rows may not be added or removed during an ownership transition")
+
+    completing = set()
+    assigning = set()
+    reopening = set()
+    readiness_rollbacks = set()
     for item, before in head_records.items():
-        after = records.get(item)
-        if before["status"] == "IN-PROGRESS" and after and after["status"] == "DONE":
-            changed_fields = {key for key in before if before[key] != after[key]}
+        after = records[item]
+        changed_fields = {key for key in before if before[key] != after[key]}
+        transition = (before["status"], after["status"])
+        if transition == ("IN-PROGRESS", "DONE"):
             if changed_fields != {"checked", "status", "owner"} or after["owner"] != "unassigned":
                 raise Error(f"{item}: DONE transition must atomically change only checkbox, status, and owner")
-            transitioning.add(item)
-    if len(transitioning) > 1:
-        raise Error(f"multiple atomic DONE transitions staged: {sorted(transitioning)}")
-    authorized = active | transitioning
+            completing.add(item)
+        elif transition == ("READY", "IN-PROGRESS"):
+            allowed = {"status", "owner", "paths", "acceptance"}
+            if not changed_fields <= allowed or not {"status", "owner"} <= changed_fields or before["owner"] != "unassigned" or after["owner"] == "unassigned":
+                raise Error(f"{item}: assignment must atomically change one READY row to IN-PROGRESS with a named owner")
+            assigning.add(item)
+        elif transition == ("DONE", "IN-PROGRESS"):
+            allowed = {"checked", "status", "owner", "acceptance"}
+            marker = re.search(r"\[review-fix:([a-z0-9]+(?:-[a-z0-9]+)*)\]", after["acceptance"])
+            control_owner = "planning/MIGRATION_CHECKLIST.md" in before["paths"]
+            evidence_prefix = f"planning/evidence/{item}/"
+            staged = git(root, ["diff", "--cached", "--name-only", "--diff-filter=ACMRD"], text=True).splitlines()
+            evidence_unchanged = not any(path == evidence_prefix[:-1] or path.startswith(evidence_prefix) for path in staged)
+            if changed_fields != allowed or after["owner"] == "unassigned" or not control_owner or not marker or not evidence_unchanged:
+                raise Error(f"{item}: DONE reopen requires a checklist-owning control row, named maintainer, unchanged prior evidence, and [review-fix:reason]")
+            reopening.add(item)
+        elif transition == ("READY", "TODO"):
+            if changed_fields != {"status"} or before["owner"] != "unassigned" or after["owner"] != before["owner"]:
+                raise Error(f"{item}: reopen-dependent READY rollback must change only status with owner remaining unassigned")
+            readiness_rollbacks.add(item)
+        elif before["status"] != after["status"]:
+            raise Error(f"{item}: unauthorized status transition {before['status']} -> {after['status']}")
+
+    if len(completing) > 1:
+        raise Error(f"multiple atomic DONE transitions staged: {sorted(completing)}")
+    if len(assigning) > 1:
+        raise Error(f"multiple atomic assignments staged: {sorted(assigning)}")
+    if len(reopening) > 1:
+        raise Error(f"multiple control rows reopened: {sorted(reopening)}")
+    if readiness_rollbacks and len(reopening) != 1:
+        raise Error(f"READY rollback requires exactly one authorized control-row reopen: {sorted(readiness_rollbacks)}")
+    if reopening:
+        reopened = next(iter(reopening))
+        dependents = {reopened}
+        changed = True
+        while changed:
+            expanded = dependents | {
+                item for item, row in head_records.items()
+                if any(dep in dependents for dep in row["deps"])
+            }
+            changed = expanded != dependents
+            dependents = expanded
+        invalid_dependents = sorted(
+            item for item in dependents - {reopened}
+            if head_records[item]["status"] in {"DONE", "IN-PROGRESS"}
+        )
+        if invalid_dependents:
+            raise Error(f"cannot reopen {reopened} with DONE/IN-PROGRESS transitive dependents: {invalid_dependents}")
+        unrelated = sorted(readiness_rollbacks - (dependents - {reopened}))
+        if unrelated:
+            raise Error(f"READY rollback is limited to transitive dependents of reopened {reopened}: {unrelated}")
+    if sum(bool(group) for group in (completing, assigning, reopening)) > 1:
+        raise Error("assignment, completion, and review-fix transitions may not be mixed")
+
     changed = git(root, ["diff", "--cached", "--name-only", "--diff-filter=ACMRD"], text=True).splitlines()
+    if assigning:
+        assigned = next(iter(assigning))
+        mixed = [path for path in changed if path != "planning/MIGRATION_CHECKLIST.md" and assigned in match_owner(path, records)]
+        if mixed:
+            raise Error(f"{assigned}: assignment commit may not stage implementation paths: {mixed}")
+    authorized = active | completing | assigning | reopening
     for path in changed:
         if python_cache(path):
             raise Error(f"staged generated Python bytecode is forbidden: {path}")
         owners = match_owner(path, records)
         active_owners = sorted(set(owners) & authorized)
-        if path == "planning/MIGRATION_CHECKLIST.md" and len(transitioning) == 1:
-            active_owners = sorted(transitioning)
+        if path == "planning/MIGRATION_CHECKLIST.md" and len(completing | assigning | reopening) == 1:
+            active_owners = sorted(completing | assigning | reopening)
         if len(active_owners) != 1:
             raise Error(f"staged changed path {path} is not owned by exactly one active/transitioning row: {active_owners}")
 
