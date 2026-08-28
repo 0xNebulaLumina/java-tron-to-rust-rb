@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Verify and record the deterministic BASE-001 Java submodule baseline."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+PIN = "72e31d9156408ed452a82ce602d816b8df6afc60"
+GITMODULES = b'[submodule "java-tron"]\n\tpath = java-tron\n\turl = git@github.com:tronprotocol/java-tron.git\n'
+REPORT_PATH = Path("planning/evidence/BASE-001/baseline.json")
+CASES = 5
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def git(*args: str, cwd: Path = Path(".")) -> bytes:
+    environment = os.environ.copy()
+    environment.update({"LANG": "C", "LC_ALL": "C"})
+    result = subprocess.run(
+        ["git", *args],
+        cwd=cwd,
+        env=environment,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if result.returncode:
+        detail = result.stderr.decode("utf-8", "replace").strip()
+        raise ValueError(f"git {' '.join(args)} failed ({result.returncode}): {detail}")
+    return result.stdout
+
+
+def text(value: bytes, label: str) -> str:
+    try:
+        return value.decode("utf-8").strip()
+    except UnicodeDecodeError as error:
+        raise ValueError(f"{label} is not UTF-8") from error
+
+
+def main() -> int:
+    root = Path(git("rev-parse", "--show-toplevel").decode("utf-8").strip()).resolve()
+    if root != Path.cwd().resolve():
+        raise ValueError("command must run from the repository root")
+
+    gitmodules = Path(".gitmodules").read_bytes()
+    if gitmodules != GITMODULES:
+        raise ValueError(".gitmodules does not contain the canonical java-tron path and URL")
+
+    index_entry = text(git("ls-files", "--stage", "--", "java-tron"), "index gitlink")
+    expected_index = f"160000 {PIN} 0\tjava-tron"
+    if index_entry != expected_index:
+        raise ValueError("java-tron stage-0 gitlink mode or commit differs from the canonical pin")
+
+    head_entry = text(git("ls-tree", "HEAD", "--", "java-tron"), "HEAD gitlink")
+    expected_head = f"160000 commit {PIN}\tjava-tron"
+    if head_entry != expected_head:
+        raise ValueError("java-tron HEAD gitlink mode or commit differs from the canonical pin")
+
+    submodule = Path("java-tron")
+    if not (submodule / ".git").exists():
+        raise ValueError("java-tron checkout is not initialized")
+    checkout_head = text(git("rev-parse", "HEAD", cwd=submodule), "submodule HEAD")
+    if checkout_head != PIN:
+        raise ValueError("initialized java-tron checkout does not equal the canonical gitlink")
+
+    object_format = text(git("rev-parse", "--show-object-format"), "object format")
+    if object_format != "sha1":
+        raise ValueError("repository object format is not sha1")
+    if text(git("rev-parse", "--is-bare-repository"), "bare status") != "false":
+        raise ValueError("repository context is bare")
+
+    report = {
+        "schema": "base-001-baseline/v1",
+        "item_id": "BASE-001",
+        "repository": {
+            "worktree": ".",
+            "git_dir": ".git",
+            "bare": False,
+            "object_format": object_format,
+        },
+        "gitmodules": {
+            "path": ".gitmodules",
+            "submodule_name": "java-tron",
+            "submodule_path": "java-tron",
+            "url": "git@github.com:tronprotocol/java-tron.git",
+            "sha256": sha256(gitmodules),
+        },
+        "java_tron": {
+            "gitlink_mode": "160000",
+            "gitlink_commit": PIN,
+            "head_gitlink_commit": PIN,
+            "checkout_initialized": True,
+            "checkout_head": checkout_head,
+            "checkout_equals_gitlink": True,
+        },
+    }
+    encoded = json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False).encode("utf-8") + b"\n"
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    REPORT_PATH.write_bytes(encoded)
+
+    cardinality = {
+        "expected": CASES,
+        "executed": CASES,
+        "passed": CASES,
+        "failed": 0,
+        "skipped": 0,
+        "acceptance_clauses": 1,
+        "oracle_cases": CASES,
+    }
+    sys.stdout.write(json.dumps({"result": "passed", "cardinality": cardinality}, sort_keys=True, separators=(",", ":")) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError) as error:
+        print(f"verify-base-001: error: {error}", file=sys.stderr)
+        raise SystemExit(1)

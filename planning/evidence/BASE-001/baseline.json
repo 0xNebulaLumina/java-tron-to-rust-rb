@@ -1,0 +1,25 @@
+{
+  "gitmodules": {
+    "path": ".gitmodules",
+    "sha256": "e3c857c47b96eba5deb6128b911b355fec15125540fde72a82e12b4143950f6b",
+    "submodule_name": "java-tron",
+    "submodule_path": "java-tron",
+    "url": "git@github.com:tronprotocol/java-tron.git"
+  },
+  "item_id": "BASE-001",
+  "java_tron": {
+    "checkout_equals_gitlink": true,
+    "checkout_head": "72e31d9156408ed452a82ce602d816b8df6afc60",
+    "checkout_initialized": true,
+    "gitlink_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+    "gitlink_mode": "160000",
+    "head_gitlink_commit": "72e31d9156408ed452a82ce602d816b8df6afc60"
+  },
+  "repository": {
+    "bare": false,
+    "git_dir": ".git",
+    "object_format": "sha1",
+    "worktree": "."
+  },
+  "schema": "base-001-baseline/v1"
+}
