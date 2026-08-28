@@ -1,0 +1,3831 @@
+{
+  "cases": [
+    {
+      "case_id": "CHECKOUT-EQUALITY",
+      "clause_id": "BASELINE-PIN",
+      "item_id": "BASE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CHECKOUT-INITIALIZED",
+      "clause_id": "BASELINE-PIN",
+      "item_id": "BASE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GITLINK-PIN",
+      "clause_id": "BASELINE-PIN",
+      "item_id": "BASE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GITMODULES-CONFIG",
+      "clause_id": "BASELINE-PIN",
+      "item_id": "BASE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "REPOSITORY-CONTEXT",
+      "clause_id": "BASELINE-PIN",
+      "item_id": "BASE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "BASE-002-CASE-01",
+      "clause_id": "BASE-002-01",
+      "item_id": "BASE-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "BASE-003-CASE-01",
+      "clause_id": "BASE-003-01",
+      "item_id": "BASE-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "BASE-004-CASE-01",
+      "clause_id": "BASE-004-01",
+      "item_id": "BASE-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "BASE-005-CASE-01",
+      "clause_id": "BASE-005-01",
+      "item_id": "BASE-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "BASE-005-CASE-02",
+      "clause_id": "BASE-005-02",
+      "item_id": "BASE-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-001-RUN-1",
+      "clause_id": "ORCL-001-C01",
+      "item_id": "ORCL-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-001-RUN-2",
+      "clause_id": "ORCL-001-C01",
+      "item_id": "ORCL-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-002-CASE-01",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-002-CASE-02",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-002-CASE-03",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-002-CASE-04",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-002-CASE-05",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-002-CASE-06",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-002-CASE-07",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-002-CASE-08",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-002-CASE-09",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-002-CASE-10",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-002-CASE-11",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-002-CASE-12",
+      "clause_id": "ORCL-002-C01",
+      "item_id": "ORCL-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-003-COVERAGE",
+      "clause_id": "ORCL-003-01-COVERAGE",
+      "item_id": "ORCL-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-003-QUALITY",
+      "clause_id": "ORCL-003-02-QUALITY",
+      "item_id": "ORCL-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-003-STRENGTHENING",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "item_id": "ORCL-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-003-GROWTH-GATE",
+      "clause_id": "ORCL-003-04-GROWTH-GATE",
+      "item_id": "ORCL-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-004-STATUS",
+      "clause_id": "ORCL-004-01-STATUS",
+      "item_id": "ORCL-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-004-DEPS-FRONTIER",
+      "clause_id": "ORCL-004-02-DEPS-FRONTIER",
+      "item_id": "ORCL-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-004-PATHS-TRANSITION-OWNERSHIP",
+      "clause_id": "ORCL-004-03-PATHS-TRANSITION-OWNERSHIP",
+      "item_id": "ORCL-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-004-PINS",
+      "clause_id": "ORCL-004-04-PINS",
+      "item_id": "ORCL-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-004-MANIFESTS-BOOTSTRAP-MIGRATION",
+      "clause_id": "ORCL-004-05-MANIFESTS-BOOTSTRAP-MIGRATION",
+      "item_id": "ORCL-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-004-DECISIONS-MAPPING",
+      "clause_id": "ORCL-004-06-DECISIONS-MAPPING",
+      "item_id": "ORCL-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-004-PACKAGE-INPUTS",
+      "clause_id": "ORCL-004-07-PACKAGE-INPUTS",
+      "item_id": "ORCL-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ORCL-004-PACKAGE-CLOSURE",
+      "clause_id": "ORCL-004-08-PACKAGE-CLOSURE",
+      "item_id": "ORCL-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ARCH-001-CASE-01",
+      "clause_id": "ARCH-001-01",
+      "item_id": "ARCH-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ARCH-001-CASE-02",
+      "clause_id": "ARCH-001-02",
+      "item_id": "ARCH-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-CRYPTO-001-CASE-01",
+      "clause_id": "DEC-CRYPTO-001-01",
+      "item_id": "DEC-CRYPTO-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-CRYPTO-001-CASE-02",
+      "clause_id": "DEC-CRYPTO-001-02",
+      "item_id": "DEC-CRYPTO-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-CRYPTO-001-CASE-03",
+      "clause_id": "DEC-CRYPTO-001-03",
+      "item_id": "DEC-CRYPTO-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-CRYPTO-001-CASE-04",
+      "clause_id": "DEC-CRYPTO-001-04",
+      "item_id": "DEC-CRYPTO-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-STORAGE-001-CASE-01",
+      "clause_id": "DEC-STORAGE-001-01",
+      "item_id": "DEC-STORAGE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-STORAGE-001-CASE-02",
+      "clause_id": "DEC-STORAGE-001-02",
+      "item_id": "DEC-STORAGE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-STORAGE-001-CASE-03",
+      "clause_id": "DEC-STORAGE-001-03",
+      "item_id": "DEC-STORAGE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-STORAGE-001-CASE-04",
+      "clause_id": "DEC-STORAGE-001-04",
+      "item_id": "DEC-STORAGE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-RPC-001-CASE-01",
+      "clause_id": "DEC-RPC-001-01",
+      "item_id": "DEC-RPC-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-RPC-001-CASE-02",
+      "clause_id": "DEC-RPC-001-02",
+      "item_id": "DEC-RPC-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-RPC-001-CASE-03",
+      "clause_id": "DEC-RPC-001-03",
+      "item_id": "DEC-RPC-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-RPC-001-CASE-04",
+      "clause_id": "DEC-RPC-001-04",
+      "item_id": "DEC-RPC-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-PLUGIN-001-CASE-01",
+      "clause_id": "DEC-PLUGIN-001-01",
+      "item_id": "DEC-PLUGIN-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-PLUGIN-001-CASE-02",
+      "clause_id": "DEC-PLUGIN-001-02",
+      "item_id": "DEC-PLUGIN-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-PLUGIN-001-CASE-03",
+      "clause_id": "DEC-PLUGIN-001-03",
+      "item_id": "DEC-PLUGIN-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-PLUGIN-001-CASE-04",
+      "clause_id": "DEC-PLUGIN-001-04",
+      "item_id": "DEC-PLUGIN-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-VM-001-CASE-01",
+      "clause_id": "DEC-VM-001-01",
+      "item_id": "DEC-VM-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-VM-001-CASE-02",
+      "clause_id": "DEC-VM-001-02",
+      "item_id": "DEC-VM-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-VM-001-CASE-03",
+      "clause_id": "DEC-VM-001-03",
+      "item_id": "DEC-VM-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DEC-VM-001-CASE-04",
+      "clause_id": "DEC-VM-001-04",
+      "item_id": "DEC-VM-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MAN-CRYPTO-001-CASE-01",
+      "clause_id": "MAN-CRYPTO-001-01",
+      "item_id": "MAN-CRYPTO-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MAN-STORAGE-001-CASE-01",
+      "clause_id": "MAN-STORAGE-001-01",
+      "item_id": "MAN-STORAGE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MAN-RPC-001-CASE-01",
+      "clause_id": "MAN-RPC-001-01",
+      "item_id": "MAN-RPC-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MAN-VM-001-CASE-01",
+      "clause_id": "MAN-VM-001-01",
+      "item_id": "MAN-VM-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MAN-EVENT-001-CASE-01",
+      "clause_id": "MAN-EVENT-001-01",
+      "item_id": "MAN-EVENT-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PROTO-001-CASE-01",
+      "clause_id": "PROTO-001-01",
+      "item_id": "PROTO-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PROTO-002-CASE-01",
+      "clause_id": "PROTO-002-01",
+      "item_id": "PROTO-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PROTO-002-CASE-02",
+      "clause_id": "PROTO-002-02",
+      "item_id": "PROTO-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PROTO-003-CASE-01",
+      "clause_id": "PROTO-003-01",
+      "item_id": "PROTO-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PROTO-003-CASE-02",
+      "clause_id": "PROTO-003-02",
+      "item_id": "PROTO-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PROTO-004-CASE-01",
+      "clause_id": "PROTO-004-01",
+      "item_id": "PROTO-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "WIRE-001-CASE-01",
+      "clause_id": "WIRE-001-01",
+      "item_id": "WIRE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "WIRE-002-CASE-01",
+      "clause_id": "WIRE-002-01",
+      "item_id": "WIRE-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "WIRE-002-CASE-02",
+      "clause_id": "WIRE-002-02",
+      "item_id": "WIRE-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "WIRE-003-CASE-01",
+      "clause_id": "WIRE-003-01",
+      "item_id": "WIRE-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "WIRE-004-CASE-01",
+      "clause_id": "WIRE-004-01",
+      "item_id": "WIRE-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CRYP-001-CASE-01",
+      "clause_id": "CRYP-001-01",
+      "item_id": "CRYP-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CRYP-002-CASE-01",
+      "clause_id": "CRYP-002-01",
+      "item_id": "CRYP-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CRYP-003-CASE-01",
+      "clause_id": "CRYP-003-01",
+      "item_id": "CRYP-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PRIM-001-CASE-01",
+      "clause_id": "PRIM-001-01",
+      "item_id": "PRIM-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PRIM-001-CASE-02",
+      "clause_id": "PRIM-001-02",
+      "item_id": "PRIM-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PRIM-002-CASE-01",
+      "clause_id": "PRIM-002-01",
+      "item_id": "PRIM-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CAPS-001-CASE-01",
+      "clause_id": "CAPS-001-01",
+      "item_id": "CAPS-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CAPS-001-CASE-02",
+      "clause_id": "CAPS-001-02",
+      "item_id": "CAPS-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CAPS-001-CASE-03",
+      "clause_id": "CAPS-001-03",
+      "item_id": "CAPS-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CAPS-001-CASE-04",
+      "clause_id": "CAPS-001-04",
+      "item_id": "CAPS-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CONF-001-CASE-01",
+      "clause_id": "CONF-001-01",
+      "item_id": "CONF-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CONF-002-CASE-01",
+      "clause_id": "CONF-002-01",
+      "item_id": "CONF-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CONF-002-CASE-02",
+      "clause_id": "CONF-002-02",
+      "item_id": "CONF-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CONF-003-CASE-01",
+      "clause_id": "CONF-003-01",
+      "item_id": "CONF-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CONF-003-CASE-02",
+      "clause_id": "CONF-003-02",
+      "item_id": "CONF-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CONF-003-CASE-03",
+      "clause_id": "CONF-003-03",
+      "item_id": "CONF-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CONF-004-CASE-01",
+      "clause_id": "CONF-004-01",
+      "item_id": "CONF-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GEN-001-CASE-01",
+      "clause_id": "GEN-001-01",
+      "item_id": "GEN-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GEN-002-CASE-01",
+      "clause_id": "GEN-002-01",
+      "item_id": "GEN-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GEN-002-CASE-02",
+      "clause_id": "GEN-002-02",
+      "item_id": "GEN-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "STORE-001-CASE-01",
+      "clause_id": "STORE-001-01",
+      "item_id": "STORE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "STORE-002-CASE-01",
+      "clause_id": "STORE-002-01",
+      "item_id": "STORE-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "STORE-002-CASE-02",
+      "clause_id": "STORE-002-02",
+      "item_id": "STORE-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "STORE-002-CASE-03",
+      "clause_id": "STORE-002-03",
+      "item_id": "STORE-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "STORE-002-CASE-04",
+      "clause_id": "STORE-002-04",
+      "item_id": "STORE-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "STORE-002-CASE-05",
+      "clause_id": "STORE-002-05",
+      "item_id": "STORE-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "STORE-003-CASE-01",
+      "clause_id": "STORE-003-01",
+      "item_id": "STORE-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SNAP-001-CASE-01",
+      "clause_id": "SNAP-001-01",
+      "item_id": "SNAP-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SNAP-002-CASE-01",
+      "clause_id": "SNAP-002-01",
+      "item_id": "SNAP-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SNAP-002-CASE-02",
+      "clause_id": "SNAP-002-02",
+      "item_id": "SNAP-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SNAP-003-CASE-01",
+      "clause_id": "SNAP-003-01",
+      "item_id": "SNAP-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CURS-001-CASE-01",
+      "clause_id": "CURS-001-01",
+      "item_id": "CURS-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CURS-001-CASE-02",
+      "clause_id": "CURS-001-02",
+      "item_id": "CURS-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DYN-001-CASE-01",
+      "clause_id": "DYN-001-01",
+      "item_id": "DYN-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "TRIE-001-CASE-01",
+      "clause_id": "TRIE-001-01",
+      "item_id": "TRIE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "TRIE-002-CASE-01",
+      "clause_id": "TRIE-002-01",
+      "item_id": "TRIE-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "TX-001-CASE-01",
+      "clause_id": "TX-001-01",
+      "item_id": "TX-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "TXPOOL-001-CASE-01",
+      "clause_id": "TXPOOL-001-01",
+      "item_id": "TXPOOL-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "TXPOOL-001-CASE-02",
+      "clause_id": "TXPOOL-001-02",
+      "item_id": "TXPOOL-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "TXPOOL-001-CASE-03",
+      "clause_id": "TXPOOL-001-03",
+      "item_id": "TXPOOL-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "TXPOOL-001-CASE-04",
+      "clause_id": "TXPOOL-001-04",
+      "item_id": "TXPOOL-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "TXPOOL-001-CASE-05",
+      "clause_id": "TXPOOL-001-05",
+      "item_id": "TXPOOL-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "TXPOOL-001-CASE-06",
+      "clause_id": "TXPOOL-001-06",
+      "item_id": "TXPOOL-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "TX-002-CASE-01",
+      "clause_id": "TX-002-01",
+      "item_id": "TX-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "RES-001-CASE-01",
+      "clause_id": "RES-001-01",
+      "item_id": "RES-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "RES-002-CASE-01",
+      "clause_id": "RES-002-01",
+      "item_id": "RES-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "RES-003-CASE-01",
+      "clause_id": "RES-003-01",
+      "item_id": "RES-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-001-CASE-01",
+      "clause_id": "ACT-001-01",
+      "item_id": "ACT-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-001-CASE-02",
+      "clause_id": "ACT-001-02",
+      "item_id": "ACT-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-002-CASE-01",
+      "clause_id": "ACT-002-01",
+      "item_id": "ACT-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-002-CASE-02",
+      "clause_id": "ACT-002-02",
+      "item_id": "ACT-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-003-CASE-01",
+      "clause_id": "ACT-003-01",
+      "item_id": "ACT-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-003-CASE-02",
+      "clause_id": "ACT-003-02",
+      "item_id": "ACT-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-004-CASE-01",
+      "clause_id": "ACT-004-01",
+      "item_id": "ACT-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-004-CASE-02",
+      "clause_id": "ACT-004-02",
+      "item_id": "ACT-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-005-CASE-01",
+      "clause_id": "ACT-005-01",
+      "item_id": "ACT-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-005-CASE-02",
+      "clause_id": "ACT-005-02",
+      "item_id": "ACT-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-006-CASE-01",
+      "clause_id": "ACT-006-01",
+      "item_id": "ACT-006",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-006-CASE-02",
+      "clause_id": "ACT-006-02",
+      "item_id": "ACT-006",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-007-CASE-01",
+      "clause_id": "ACT-007-01",
+      "item_id": "ACT-007",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ACT-007-CASE-02",
+      "clause_id": "ACT-007-02",
+      "item_id": "ACT-007",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VM-001-CASE-01",
+      "clause_id": "VM-001-01",
+      "item_id": "VM-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VM-002-CASE-01",
+      "clause_id": "VM-002-01",
+      "item_id": "VM-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VM-003-CASE-01",
+      "clause_id": "VM-003-01",
+      "item_id": "VM-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VM-004-CASE-01",
+      "clause_id": "VM-004-01",
+      "item_id": "VM-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VM-004-CASE-02",
+      "clause_id": "VM-004-02",
+      "item_id": "VM-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VM-004-CASE-03",
+      "clause_id": "VM-004-03",
+      "item_id": "VM-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VM-004-CASE-04",
+      "clause_id": "VM-004-04",
+      "item_id": "VM-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VM-004-CASE-05",
+      "clause_id": "VM-004-05",
+      "item_id": "VM-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VM-004-CASE-06",
+      "clause_id": "VM-004-06",
+      "item_id": "VM-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VM-005-CASE-01",
+      "clause_id": "VM-005-01",
+      "item_id": "VM-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VM-006-CASE-01",
+      "clause_id": "VM-006-01",
+      "item_id": "VM-006",
+      "kind": "differential"
+    },
+    {
+      "case_id": "FORK-001-CASE-01",
+      "clause_id": "FORK-001-01",
+      "item_id": "FORK-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VM-007-CASE-01",
+      "clause_id": "VM-007-01",
+      "item_id": "VM-007",
+      "kind": "differential"
+    },
+    {
+      "case_id": "BLK-001-CASE-01",
+      "clause_id": "BLK-001-01",
+      "item_id": "BLK-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "BLK-001-CASE-02",
+      "clause_id": "BLK-001-02",
+      "item_id": "BLK-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "BLK-001-CASE-03",
+      "clause_id": "BLK-001-03",
+      "item_id": "BLK-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "BLK-001-CASE-04",
+      "clause_id": "BLK-001-04",
+      "item_id": "BLK-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "BLK-001-CASE-05",
+      "clause_id": "BLK-001-05",
+      "item_id": "BLK-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "BLK-002-CASE-01",
+      "clause_id": "BLK-002-01",
+      "item_id": "BLK-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "KH-001-CASE-01",
+      "clause_id": "KH-001-01",
+      "item_id": "KH-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "KH-002-CASE-01",
+      "clause_id": "KH-002-01",
+      "item_id": "KH-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "KH-002-CASE-02",
+      "clause_id": "KH-002-02",
+      "item_id": "KH-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DPOS-001-CASE-01",
+      "clause_id": "DPOS-001-01",
+      "item_id": "DPOS-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DPOS-002-CASE-01",
+      "clause_id": "DPOS-002-01",
+      "item_id": "DPOS-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DPOS-003-CASE-01",
+      "clause_id": "DPOS-003-01",
+      "item_id": "DPOS-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DPOS-003-CASE-02",
+      "clause_id": "DPOS-003-02",
+      "item_id": "DPOS-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DPOS-004-CASE-01",
+      "clause_id": "DPOS-004-01",
+      "item_id": "DPOS-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PBFT-001-CASE-01",
+      "clause_id": "PBFT-001-01",
+      "item_id": "PBFT-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PBFT-002-CASE-01",
+      "clause_id": "PBFT-002-01",
+      "item_id": "PBFT-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PBFT-002-CASE-02",
+      "clause_id": "PBFT-002-02",
+      "item_id": "PBFT-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PBFT-003-CASE-01",
+      "clause_id": "PBFT-003-01",
+      "item_id": "PBFT-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CHAIN-INT-001-CASE-01",
+      "clause_id": "CHAIN-INT-001-01",
+      "item_id": "CHAIN-INT-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CHAIN-INT-001-CASE-02",
+      "clause_id": "CHAIN-INT-001-02",
+      "item_id": "CHAIN-INT-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CHAIN-INT-001-CASE-03",
+      "clause_id": "CHAIN-INT-001-03",
+      "item_id": "CHAIN-INT-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "CHAIN-INT-001-CASE-04",
+      "clause_id": "CHAIN-INT-001-04",
+      "item_id": "CHAIN-INT-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PROD-001-CASE-01",
+      "clause_id": "PROD-001-01",
+      "item_id": "PROD-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PROD-001-CASE-02",
+      "clause_id": "PROD-001-02",
+      "item_id": "PROD-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "KEY-001-CASE-01",
+      "clause_id": "KEY-001-01",
+      "item_id": "KEY-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "KEY-001-CASE-02",
+      "clause_id": "KEY-001-02",
+      "item_id": "KEY-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "NET-001-CASE-01",
+      "clause_id": "NET-001-01",
+      "item_id": "NET-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "NET-001-CASE-02",
+      "clause_id": "NET-001-02",
+      "item_id": "NET-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "NET-002-CASE-01",
+      "clause_id": "NET-002-01",
+      "item_id": "NET-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "NET-002-CASE-02",
+      "clause_id": "NET-002-02",
+      "item_id": "NET-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "NET-003-CASE-01",
+      "clause_id": "NET-003-01",
+      "item_id": "NET-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "NET-004-CASE-01",
+      "clause_id": "NET-004-01",
+      "item_id": "NET-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DISC-001-CASE-01",
+      "clause_id": "DISC-001-01",
+      "item_id": "DISC-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DISC-001-CASE-02",
+      "clause_id": "DISC-001-02",
+      "item_id": "DISC-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DISC-002-CASE-01",
+      "clause_id": "DISC-002-01",
+      "item_id": "DISC-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DISC-003-CASE-01",
+      "clause_id": "DISC-003-01",
+      "item_id": "DISC-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "DISC-004-CASE-01",
+      "clause_id": "DISC-004-01",
+      "item_id": "DISC-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "NET-005-CASE-01",
+      "clause_id": "NET-005-01",
+      "item_id": "NET-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "NET-005-CASE-02",
+      "clause_id": "NET-005-02",
+      "item_id": "NET-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SYNC-001-CASE-01",
+      "clause_id": "SYNC-001-01",
+      "item_id": "SYNC-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SYNC-002-CASE-01",
+      "clause_id": "SYNC-002-01",
+      "item_id": "SYNC-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SYNC-002-CASE-02",
+      "clause_id": "SYNC-002-02",
+      "item_id": "SYNC-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SYNC-003-CASE-01",
+      "clause_id": "SYNC-003-01",
+      "item_id": "SYNC-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SYNC-004-CASE-01",
+      "clause_id": "SYNC-004-01",
+      "item_id": "SYNC-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SYNC-005-CASE-01",
+      "clause_id": "SYNC-005-01",
+      "item_id": "SYNC-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SYNC-006-CASE-01",
+      "clause_id": "SYNC-006-01",
+      "item_id": "SYNC-006",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SYNC-006-CASE-02",
+      "clause_id": "SYNC-006-02",
+      "item_id": "SYNC-006",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ADV-001-CASE-01",
+      "clause_id": "ADV-001-01",
+      "item_id": "ADV-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ADV-002-CASE-01",
+      "clause_id": "ADV-002-01",
+      "item_id": "ADV-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ADV-003-CASE-01",
+      "clause_id": "ADV-003-01",
+      "item_id": "ADV-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ABUSE-001-CASE-01",
+      "clause_id": "ABUSE-001-01",
+      "item_id": "ABUSE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ABUSE-001-CASE-02",
+      "clause_id": "ABUSE-001-02",
+      "item_id": "ABUSE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "API-001-CASE-01",
+      "clause_id": "API-001-01",
+      "item_id": "API-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "API-002-CASE-01",
+      "clause_id": "API-002-01",
+      "item_id": "API-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "API-003-CASE-01",
+      "clause_id": "API-003-01",
+      "item_id": "API-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "API-004-CASE-01",
+      "clause_id": "API-004-01",
+      "item_id": "API-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "API-005-CASE-01",
+      "clause_id": "API-005-01",
+      "item_id": "API-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "API-006-CASE-01",
+      "clause_id": "API-006-01",
+      "item_id": "API-006",
+      "kind": "differential"
+    },
+    {
+      "case_id": "API-007-CASE-01",
+      "clause_id": "API-007-01",
+      "item_id": "API-007",
+      "kind": "differential"
+    },
+    {
+      "case_id": "API-008-CASE-01",
+      "clause_id": "API-008-01",
+      "item_id": "API-008",
+      "kind": "differential"
+    },
+    {
+      "case_id": "API-009-CASE-01",
+      "clause_id": "API-009-01",
+      "item_id": "API-009",
+      "kind": "differential"
+    },
+    {
+      "case_id": "API-010-CASE-01",
+      "clause_id": "API-010-01",
+      "item_id": "API-010",
+      "kind": "differential"
+    },
+    {
+      "case_id": "API-010-CASE-02",
+      "clause_id": "API-010-02",
+      "item_id": "API-010",
+      "kind": "differential"
+    },
+    {
+      "case_id": "EVT-001-CASE-01",
+      "clause_id": "EVT-001-01",
+      "item_id": "EVT-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "EVT-002-CASE-01",
+      "clause_id": "EVT-002-01",
+      "item_id": "EVT-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "EVT-003-CASE-01",
+      "clause_id": "EVT-003-01",
+      "item_id": "EVT-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "EVT-004-CASE-01",
+      "clause_id": "EVT-004-01",
+      "item_id": "EVT-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MET-001-CASE-01",
+      "clause_id": "MET-001-01",
+      "item_id": "MET-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MET-001-CASE-02",
+      "clause_id": "MET-001-02",
+      "item_id": "MET-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MET-002-CASE-01",
+      "clause_id": "MET-002-01",
+      "item_id": "MET-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MET-002-CASE-02",
+      "clause_id": "MET-002-02",
+      "item_id": "MET-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MET-003-CASE-01",
+      "clause_id": "MET-003-01",
+      "item_id": "MET-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MET-003-CASE-02",
+      "clause_id": "MET-003-02",
+      "item_id": "MET-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MET-004-CASE-01",
+      "clause_id": "MET-004-01",
+      "item_id": "MET-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "MET-004-CASE-02",
+      "clause_id": "MET-004-02",
+      "item_id": "MET-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "LOG-001-CASE-01",
+      "clause_id": "LOG-001-01",
+      "item_id": "LOG-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "LOG-001-CASE-02",
+      "clause_id": "LOG-001-02",
+      "item_id": "LOG-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "LOG-001-CASE-03",
+      "clause_id": "LOG-001-03",
+      "item_id": "LOG-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-001-CASE-01",
+      "clause_id": "OPS-001-01",
+      "item_id": "OPS-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-002-CASE-01",
+      "clause_id": "OPS-002-01",
+      "item_id": "OPS-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-003-CASE-01",
+      "clause_id": "OPS-003-01",
+      "item_id": "OPS-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-004-CASE-01",
+      "clause_id": "OPS-004-01",
+      "item_id": "OPS-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-005-CASE-01",
+      "clause_id": "OPS-005-01",
+      "item_id": "OPS-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-005-CASE-02",
+      "clause_id": "OPS-005-02",
+      "item_id": "OPS-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-006-CASE-01",
+      "clause_id": "OPS-006-01",
+      "item_id": "OPS-006",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-006-CASE-02",
+      "clause_id": "OPS-006-02",
+      "item_id": "OPS-006",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-007-CASE-01",
+      "clause_id": "OPS-007-01",
+      "item_id": "OPS-007",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-008-CASE-01",
+      "clause_id": "OPS-008-01",
+      "item_id": "OPS-008",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-008-CASE-02",
+      "clause_id": "OPS-008-02",
+      "item_id": "OPS-008",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-008-CASE-03",
+      "clause_id": "OPS-008-03",
+      "item_id": "OPS-008",
+      "kind": "differential"
+    },
+    {
+      "case_id": "OPS-008-CASE-04",
+      "clause_id": "OPS-008-04",
+      "item_id": "OPS-008",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SOLNODE-001-CASE-01",
+      "clause_id": "SOLNODE-001-01",
+      "item_id": "SOLNODE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SOLNODE-001-CASE-02",
+      "clause_id": "SOLNODE-001-02",
+      "item_id": "SOLNODE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SOLNODE-001-CASE-03",
+      "clause_id": "SOLNODE-001-03",
+      "item_id": "SOLNODE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SOLNODE-001-CASE-04",
+      "clause_id": "SOLNODE-001-04",
+      "item_id": "SOLNODE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SOLNODE-001-CASE-05",
+      "clause_id": "SOLNODE-001-05",
+      "item_id": "SOLNODE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SOLNODE-001-CASE-06",
+      "clause_id": "SOLNODE-001-06",
+      "item_id": "SOLNODE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SOLNODE-001-CASE-07",
+      "clause_id": "SOLNODE-001-07",
+      "item_id": "SOLNODE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VERIFY-001-CASE-01",
+      "clause_id": "VERIFY-001-01",
+      "item_id": "VERIFY-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VERIFY-001-CASE-02",
+      "clause_id": "VERIFY-001-02",
+      "item_id": "VERIFY-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VERIFY-002-CASE-01",
+      "clause_id": "VERIFY-002-01",
+      "item_id": "VERIFY-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VERIFY-003-CASE-01",
+      "clause_id": "VERIFY-003-01",
+      "item_id": "VERIFY-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VERIFY-003-CASE-02",
+      "clause_id": "VERIFY-003-02",
+      "item_id": "VERIFY-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VERIFY-004-CASE-01",
+      "clause_id": "VERIFY-004-01",
+      "item_id": "VERIFY-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VERIFY-005-CASE-01",
+      "clause_id": "VERIFY-005-01",
+      "item_id": "VERIFY-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VERIFY-006-CASE-01",
+      "clause_id": "VERIFY-006-01",
+      "item_id": "VERIFY-006",
+      "kind": "differential"
+    },
+    {
+      "case_id": "VERIFY-007-CASE-01",
+      "clause_id": "VERIFY-007-01",
+      "item_id": "VERIFY-007",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ROBUST-001-CASE-01",
+      "clause_id": "ROBUST-001-01",
+      "item_id": "ROBUST-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ROBUST-001-CASE-02",
+      "clause_id": "ROBUST-001-02",
+      "item_id": "ROBUST-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ROBUST-001-CASE-03",
+      "clause_id": "ROBUST-001-03",
+      "item_id": "ROBUST-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "ROBUST-002-CASE-01",
+      "clause_id": "ROBUST-002-01",
+      "item_id": "ROBUST-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SEC-001-CASE-01",
+      "clause_id": "SEC-001-01",
+      "item_id": "SEC-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SEC-001-CASE-02",
+      "clause_id": "SEC-001-02",
+      "item_id": "SEC-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PERF-001-CASE-01",
+      "clause_id": "PERF-001-01",
+      "item_id": "PERF-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PERF-001-CASE-02",
+      "clause_id": "PERF-001-02",
+      "item_id": "PERF-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PERF-002-CASE-01",
+      "clause_id": "PERF-002-01",
+      "item_id": "PERF-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "LIC-001-CASE-01",
+      "clause_id": "LIC-001-01",
+      "item_id": "LIC-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PKG-SOURCE-001-CASE-01",
+      "clause_id": "PKG-SOURCE-001-01",
+      "item_id": "PKG-SOURCE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PKG-SOURCE-001-CASE-02",
+      "clause_id": "PKG-SOURCE-001-02",
+      "item_id": "PKG-SOURCE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PKG-SOURCE-001-CASE-03",
+      "clause_id": "PKG-SOURCE-001-03",
+      "item_id": "PKG-SOURCE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PKG-SOURCE-001-CASE-04",
+      "clause_id": "PKG-SOURCE-001-04",
+      "item_id": "PKG-SOURCE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "FRESH-001-CASE-01",
+      "clause_id": "FRESH-001-01",
+      "item_id": "FRESH-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "FRESH-001-CASE-02",
+      "clause_id": "FRESH-001-02",
+      "item_id": "FRESH-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PKG-VERIFY-001-CASE-01",
+      "clause_id": "PKG-VERIFY-001-01",
+      "item_id": "PKG-VERIFY-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PKG-VERIFY-001-CASE-02",
+      "clause_id": "PKG-VERIFY-001-02",
+      "item_id": "PKG-VERIFY-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "PKG-VERIFY-001-CASE-03",
+      "clause_id": "PKG-VERIFY-001-03",
+      "item_id": "PKG-VERIFY-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-000-CASE-01",
+      "clause_id": "GATE-000-01",
+      "item_id": "GATE-000",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-001-CASE-01",
+      "clause_id": "GATE-001-01",
+      "item_id": "GATE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-002-CASE-01",
+      "clause_id": "GATE-002-01",
+      "item_id": "GATE-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-003-CASE-01",
+      "clause_id": "GATE-003-01",
+      "item_id": "GATE-003",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-004-CASE-01",
+      "clause_id": "GATE-004-01",
+      "item_id": "GATE-004",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-005-CASE-01",
+      "clause_id": "GATE-005-01",
+      "item_id": "GATE-005",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-006-CASE-01",
+      "clause_id": "GATE-006-01",
+      "item_id": "GATE-006",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-007-CASE-01",
+      "clause_id": "GATE-007-01",
+      "item_id": "GATE-007",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-008-CASE-01",
+      "clause_id": "GATE-008-01",
+      "item_id": "GATE-008",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-009-CASE-01",
+      "clause_id": "GATE-009-01",
+      "item_id": "GATE-009",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-009-CASE-02",
+      "clause_id": "GATE-009-02",
+      "item_id": "GATE-009",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-009-CASE-03",
+      "clause_id": "GATE-009-03",
+      "item_id": "GATE-009",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-ALL-001-CASE-01",
+      "clause_id": "GATE-ALL-001-01",
+      "item_id": "GATE-ALL-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "GATE-ALL-001-CASE-02",
+      "clause_id": "GATE-ALL-001-02",
+      "item_id": "GATE-ALL-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "REL-TOOL-001-CASE-01",
+      "clause_id": "REL-TOOL-001-01",
+      "item_id": "REL-TOOL-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "REL-TOOL-001-CASE-02",
+      "clause_id": "REL-TOOL-001-02",
+      "item_id": "REL-TOOL-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "LIC-002-CASE-01",
+      "clause_id": "LIC-002-01",
+      "item_id": "LIC-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "FRESH-002-CASE-01",
+      "clause_id": "FRESH-002-01",
+      "item_id": "FRESH-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "FRESH-002-CASE-02",
+      "clause_id": "FRESH-002-02",
+      "item_id": "FRESH-002",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SIGN-001-CASE-01",
+      "clause_id": "SIGN-001-01",
+      "item_id": "SIGN-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SIGN-001-CASE-02",
+      "clause_id": "SIGN-001-02",
+      "item_id": "SIGN-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SIGN-001-CASE-03",
+      "clause_id": "SIGN-001-03",
+      "item_id": "SIGN-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SIGN-VERIFY-001-CASE-01",
+      "clause_id": "SIGN-VERIFY-001-01",
+      "item_id": "SIGN-VERIFY-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "SIGN-VERIFY-001-CASE-02",
+      "clause_id": "SIGN-VERIFY-001-02",
+      "item_id": "SIGN-VERIFY-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "RELEASE-001-CASE-01",
+      "clause_id": "RELEASE-001-01",
+      "item_id": "RELEASE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "RELEASE-001-CASE-02",
+      "clause_id": "RELEASE-001-02",
+      "item_id": "RELEASE-001",
+      "kind": "differential"
+    },
+    {
+      "case_id": "STRENGTHEN-9DFBD75D89960156-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-9DFBD75D89960156.json",
+      "fixture_sha256": "7f9db420474a5266daf52521381b48d58fab4259b3b5b4483570a2ebb2fc5ff3",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-3A93E2FCA8EEC363-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-3A93E2FCA8EEC363.json",
+      "fixture_sha256": "bae3bc34b2959dea6aa1cec949869e83a9dff6bd13371c4bcf848a638a38ad86",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-6EE8AE8D62EBEE84-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-6EE8AE8D62EBEE84.json",
+      "fixture_sha256": "d968e1b92856ba2670bbae97f8796cf34c1bece95d4b77e8e55872416c976888",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-2210E94D18F88F3F-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-2210E94D18F88F3F.json",
+      "fixture_sha256": "5f3239d608b057d4cfad6d7494a321e0d2ebb3a39d8e166a5435d55f3e9aec0c",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-947EDEBFE7641614-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-947EDEBFE7641614.json",
+      "fixture_sha256": "9cfa3af23ae1bf9c0824ca9aac7a96962a61e4a91ef8c4ac67ed6d49986c1693",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-87749CBD34F40051-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-87749CBD34F40051.json",
+      "fixture_sha256": "e5a1a96be427f1cb19d2b9f723ae537730dc9c64b82a70c04564db5a4ca02601",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-1A39CB73FDEB9D62-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-1A39CB73FDEB9D62.json",
+      "fixture_sha256": "325d7c2b8030d21b0ccc7d1fb93d98d5deadda1ffd28a4b6f16cc963bf28d2aa",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-8EAFF12FB9CAEEC4-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-8EAFF12FB9CAEEC4.json",
+      "fixture_sha256": "0f61d379520523342134bbe366c19c57c2d718108ecc311027ec9acaa8acf897",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-C62FC1BA751C40C2-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-C62FC1BA751C40C2.json",
+      "fixture_sha256": "79a727d19248be820472637d477f593330b05176e899ffb56a769e8d06110d1a",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-D47078FEB6D721C8-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-D47078FEB6D721C8.json",
+      "fixture_sha256": "05490c17f6c998a1147c1c9dba1ee69d68cfe4266d495ee8c568dc4509af05aa",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-CFA342BCD77818C8-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-CFA342BCD77818C8.json",
+      "fixture_sha256": "257f88e4416cc7426321b7be9e3a5e8a6e71b73c98d8532dff160e89602d34dd",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-45AD0B1AFD7AABDD-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-45AD0B1AFD7AABDD.json",
+      "fixture_sha256": "c3f5fca479209dc961fa255b477e28c463e3fc7069920d5cba57f371b8a15410",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-D1B74EAE95ECF76C-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-D1B74EAE95ECF76C.json",
+      "fixture_sha256": "6c7aef3ad535cf016128156335b5d185deb52e373adbabff51f4dbd72c0aec79",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-270BE515C0F42DA4-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-270BE515C0F42DA4.json",
+      "fixture_sha256": "dec9f63d5d7338dcecbfe46d8469172df953e1da4567fd1d6bc9e680f3696bfe",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-C3E955144CC49D57-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-C3E955144CC49D57.json",
+      "fixture_sha256": "3fb70bc27cf4382b893aaf9936f844bad21479cbc3abf297056c1aa38313373d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-7690E49A646E53D7-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-7690E49A646E53D7.json",
+      "fixture_sha256": "108946fc935544b3235a449b4d9a9cf3b56db318c68125735e0a7e3b931048ad",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-2C72142CF68268DD-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-2C72142CF68268DD.json",
+      "fixture_sha256": "f2469642cded920231b1b64272ae16cb41dc270eafbd1032ed02dc51237b45a0",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-C9F5C5279C273FF4-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-C9F5C5279C273FF4.json",
+      "fixture_sha256": "187706ca8ca2eca5da864ecadab3dd455a95477e4160b5b26fab2fd99b705db4",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-221E53E842F2FA0A-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-221E53E842F2FA0A.json",
+      "fixture_sha256": "223c31c2ff84cb5368ec36fafbb36b34744fc10b91bd1f6a421deacccd32657e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-FD24C4C70560002B-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-FD24C4C70560002B.json",
+      "fixture_sha256": "20f6909621c3a1d9d19ed5a60b776e6e5cb84985601977d380817b0ed57a6f49",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-F8AFFCBC45F8F4D1-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-F8AFFCBC45F8F4D1.json",
+      "fixture_sha256": "0a7802810e65244fc2b9f04d3a7f8a408e91a9d4c86ea58178fc8d2db09bcfc4",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-13CD0D41049DBA04-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-13CD0D41049DBA04.json",
+      "fixture_sha256": "2067a80e3b56ed3c7f8ebf33606ea68557e497ea4e194bb0703ffa840c91e893",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-3BA29E98C8EF4CD5-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-3BA29E98C8EF4CD5.json",
+      "fixture_sha256": "dd83904aaf12b7455d720227d86bad5a712d291ed0cdb297b9e07ca87dd9186f",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-72D912FDC3E4BD89-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-72D912FDC3E4BD89.json",
+      "fixture_sha256": "1421889812fb8394d6ec6103d885c4a4ee6309b73e3a57e987225bdf6fe6023a",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-4A215255610FC33A-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-4A215255610FC33A.json",
+      "fixture_sha256": "028ccc6b3e76005e44ab7dee8c2eac2409776e53c2e1ae00aab96e2de67b1201",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-5AFBBEB16FB3B55D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-5AFBBEB16FB3B55D.json",
+      "fixture_sha256": "1f281e8bd43d4f2518aa03af22504c90d4370c73fcccd5f1e9ef13725e0a0e2f",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-6D4E72D5F44BD3B5-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-6D4E72D5F44BD3B5.json",
+      "fixture_sha256": "8820799a5fa90350433c9437e9547d0e8d8d2aaea017b5feb0c0fd0a8d44ba06",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-A72AF343B4197D50-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-A72AF343B4197D50.json",
+      "fixture_sha256": "b48f271063312cbb90cf9cfd8350c0278d9fadf8ca12a139152186dfa7e9e2de",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-3D43A52D6007570C-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-3D43A52D6007570C.json",
+      "fixture_sha256": "efe4025a583bc2051a7d0eff584322ca3b11121b7e13183455d6cf009981dfb4",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-F099D8D9E69252D7-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-F099D8D9E69252D7.json",
+      "fixture_sha256": "bad43b979803ed3d3f67d324c221ceaa2f965191b9914bd81fff44befa6b4a2e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-72FD411A1EDA5975-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-72FD411A1EDA5975.json",
+      "fixture_sha256": "7551e48eb1bce1816373cc0cdc90e92462bf11241b7c9b8237a42051933b4f7c",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-18212509200108F7-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-18212509200108F7.json",
+      "fixture_sha256": "2fb5c5c07c26b54057c7a9eef4fa50e60335d43974e8e922ba5c299bc325cc17",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-36D1DDB7CD7204A3-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-36D1DDB7CD7204A3.json",
+      "fixture_sha256": "605599878463741ce0b941b770fe3801eccd52cf53c08a4b1d48112399b65270",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-F609935A01F3DBFB-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-F609935A01F3DBFB.json",
+      "fixture_sha256": "b35cf1a8e7403b27b93bde9afb6da83913eba53cfc946154c6ec5933eda67225",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-86119FAFB3BAB5CF-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-86119FAFB3BAB5CF.json",
+      "fixture_sha256": "d0c60ffae52ab5e06a5066b0e5f3291f6ac498c8950220607644d04125c9c5ab",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-75872963506479D3-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-75872963506479D3.json",
+      "fixture_sha256": "2c7a11a053130f0265ac07aeb3270fce20c4439b30f2fa0caf2d1311c05a7f97",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-FC2597224ADE0214-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-FC2597224ADE0214.json",
+      "fixture_sha256": "b062524f26d96de8df0a021c182fd59004a8d68a34b44a408f2bae5e5c492c95",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-3C06063059CBF4E6-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-3C06063059CBF4E6.json",
+      "fixture_sha256": "44d3d49358a7f207d468d1c799592ec12a44a5ebfa7276e7fb45e19d4ff1ab1b",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-8AB4FC41002009C4-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-8AB4FC41002009C4.json",
+      "fixture_sha256": "52f345cc162d0a352efde17006ba1d995a02d0dbf8c27bc931d2739d1cbbd530",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-627977E3B36BB1D1-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-627977E3B36BB1D1.json",
+      "fixture_sha256": "349cd4b5b7d84a13c78a22d312613ee19ffd6b7fa38cda02c68522a505afe678",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-C01820ECFF010AA0-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-C01820ECFF010AA0.json",
+      "fixture_sha256": "1fb1deaa05fca7f4b7a959aff49a6fb2e1c313529263cc9510329df44af243fc",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-2C008F9CBA2703E7-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-2C008F9CBA2703E7.json",
+      "fixture_sha256": "84276fa9e3f2d132badf2fd3775d4db54b9c50583df03247f032a1ce6add7d8e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-447423BC5CDE58D9-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-447423BC5CDE58D9.json",
+      "fixture_sha256": "d597eaeea678726aff34c8ac14cf3c5f8da66a66888e158622ea9b2101e31f3e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-27AE626F9A7B1A0F-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-27AE626F9A7B1A0F.json",
+      "fixture_sha256": "56f37b98d6b77fc91f8ce83653292bc83cd7feca499e7a18bb859408b57faf3f",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-DC43FDAE9D62BDD9-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-DC43FDAE9D62BDD9.json",
+      "fixture_sha256": "c1a5198a98dab2152fc46b5acc7fcffe88d014ddf3b8044093b9277d80eabed7",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-A0A6D3B0F05409CB-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-A0A6D3B0F05409CB.json",
+      "fixture_sha256": "048cccf60de52bef8a61c64c2def4cad5318d21d0c3d9b55a377765a15d86680",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-BB11109ED8A53E1C-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-BB11109ED8A53E1C.json",
+      "fixture_sha256": "d25db95c16c44eebee6a1e796f3a43ae12699fa5016146f4815a6330ad73b81f",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-47B5D5D377E25E73-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-47B5D5D377E25E73.json",
+      "fixture_sha256": "aee1675dd77dd1028f9b9176d88f20f93982f93fdc327abab91455a365c41d74",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-7C37293DD5A33613-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-7C37293DD5A33613.json",
+      "fixture_sha256": "e6e95cfbff0f7242c4d56a7136f489b2b95c600f37f0639c9dc32e8969b06f23",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B4A89EBC4B7C06B4-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B4A89EBC4B7C06B4.json",
+      "fixture_sha256": "d810d1402ca8647a40b050026a8af2536e515fd66e7a812225bee31726ced6ed",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-5F74F50A4D1CFFB9-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-5F74F50A4D1CFFB9.json",
+      "fixture_sha256": "d019b9242d5b5f3b7c5996daa1cd70cb4e8ad048d3ad60ce4b8a081d560477af",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-F1E444F7C931725A-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-F1E444F7C931725A.json",
+      "fixture_sha256": "d4f591640c2b8e0851ae617f5971f38fe6ae13ff89113d442f0d8b0bb2fd1456",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-27421B077900EF0C-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-27421B077900EF0C.json",
+      "fixture_sha256": "7c7b74a7c119e1d22cc09929910f92acab190c9550fe4c73bd7a40069e9af099",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-94DFD75F529FC4E1-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-94DFD75F529FC4E1.json",
+      "fixture_sha256": "dd9015e577dfdfa812c195a9ae811fcd2bff16d4eeffc4ea89d5d77c83c738bd",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-2D72F907A0405F48-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-2D72F907A0405F48.json",
+      "fixture_sha256": "4b76df58bf93a8c1a42453804285979d13115734d6dfe04133cf3f9c924319de",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-BFFEDC486DE05B2E-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-BFFEDC486DE05B2E.json",
+      "fixture_sha256": "702708b3db48151691bfb476678f439da3d216444a0c002614bee6d1a9dfaefd",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-8FD77D9BA8DE5ABD-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-8FD77D9BA8DE5ABD.json",
+      "fixture_sha256": "f87b27474abd9319e990b483eb581c25b98bd39ca991c7500ab85c2bf9e6bc3e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-E403D14C1F3BAEC7-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-E403D14C1F3BAEC7.json",
+      "fixture_sha256": "2825f33772027be8f984f87b68aab7c56b8a3f29d5e276f9636227c2960e8381",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-EDB6F44BB6A343DA-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-EDB6F44BB6A343DA.json",
+      "fixture_sha256": "7b73f141bbbb12f2ac53900a3dbdb97456669c8cb12717d45c29b029b9ad0a77",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-DFC445B6C705C7F9-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-DFC445B6C705C7F9.json",
+      "fixture_sha256": "4c962bce10727443b6c2494ac076b4b3868db9e0aff17d5152bf1fca1cb61cf8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-79AF4BB7673E9324-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-79AF4BB7673E9324.json",
+      "fixture_sha256": "b8367340ffdcc2f14d270fb9c560aa174413aa2a0d63547d95d07d8970c3e877",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-EC8139AD19B3CFD5-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-EC8139AD19B3CFD5.json",
+      "fixture_sha256": "f93b37a82584e1b76cb708ea0b8b1c1a116dfc2547c80a64ef224d6381e4d71f",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-4974103F85A9FFAF-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-4974103F85A9FFAF.json",
+      "fixture_sha256": "0c9c01ac97e04f7052d8ade8669e9dd3d9bb3f77899f9b3d20478b8f9c695f85",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-D7130211DBC99741-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-D7130211DBC99741.json",
+      "fixture_sha256": "086a62644d06b39b82429247108e9862888764403ff08592c5c57b176611293e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-752400FFCA417C05-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-752400FFCA417C05.json",
+      "fixture_sha256": "13c3b403a7e148613905566f430fd02901fd437008cb7a634ab6ea1f28e07f23",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-3C02B94D2D5C2713-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-3C02B94D2D5C2713.json",
+      "fixture_sha256": "e3f0a6d5a2e039a27e353fc2a8e32e0430ff3bdd3c7249623e31afb258f3ca9a",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-846A3802A78B6EDB-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-846A3802A78B6EDB.json",
+      "fixture_sha256": "2d35549ff52d89a1816ba2239a71c250e68e73cd200b197a12f6f3c60272f3d4",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-DA53E257C5D2FBB1-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-DA53E257C5D2FBB1.json",
+      "fixture_sha256": "109efb95c24862fb89e54fc46bfd57a641319d37d4695121ef2c3f80621e2ec9",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-1B0EBEF485289093-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-1B0EBEF485289093.json",
+      "fixture_sha256": "25bc28f68f91c61a9cf89fd16a730cfbc30ae90f5d34be8a635a8a84778de871",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-AE67F47C16A36385-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-AE67F47C16A36385.json",
+      "fixture_sha256": "f9fc649e5b16b2e4af992d7665d0ae4632d2fef7001d58f99f8fd4518b5b3a6c",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-9EFF45EE38F6BF82-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-9EFF45EE38F6BF82.json",
+      "fixture_sha256": "038db6319bbbb15f220e822df77b2cc7ecf2b4d4f4894dc5b8aee8a390f7ae20",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-8189127C05BAD1F3-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-8189127C05BAD1F3.json",
+      "fixture_sha256": "90ebbf21822a675e1ff516fda5f2d155d5eab1ec9a2d9476531425bfe829b08b",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-1E33E98BBAEAF5ED-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-1E33E98BBAEAF5ED.json",
+      "fixture_sha256": "c97db917dd8b771a9b4e5282e8ca66dfef8cdbd7ec2aea306f45ad81a4c7b477",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B7F126F5A66862D9-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B7F126F5A66862D9.json",
+      "fixture_sha256": "6cd19e32012b19f7f57d43fa81820e0e361b9f17fe6c95a708a0e01d1396fa3a",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-D0531A1A1C23B788-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-D0531A1A1C23B788.json",
+      "fixture_sha256": "d995093c95aacba98d7d3dc8a7fc0679a59cc754ca0df11d28ba8afa38ec8984",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-7A2FF2251C1604F7-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-7A2FF2251C1604F7.json",
+      "fixture_sha256": "a85f1e30022dd8229159af2b99b90f5a2cde25bf2caa66ab34e7f80c2e4120cb",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-85429D9A5A76BC51-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-85429D9A5A76BC51.json",
+      "fixture_sha256": "98130dcd857a6b88b8f79416c28ab07190c29227072709ebd31a4ed8bb087be4",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-092FBF467C0AADC7-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-092FBF467C0AADC7.json",
+      "fixture_sha256": "107ff72c7d4e0016e53770969df9b83f790674ad45cd291906514e51b72e618a",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-46BB66E9080A4867-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-46BB66E9080A4867.json",
+      "fixture_sha256": "3db3331094b8f2c1e868bf4ecc2d9a72634518ded763e3d7f024fb1139d0a7db",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-C35B363AD977AC4C-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-C35B363AD977AC4C.json",
+      "fixture_sha256": "da80d42dbbd9f42a4e6084f5342999afc335deeb93acad74ad5f09b3c915da99",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-22C4F423BA3460F2-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-22C4F423BA3460F2.json",
+      "fixture_sha256": "8d0f6abfbb3f7e5e08a851555ed2bf4d265d30e5ae0776fe34691e947aa22d20",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-6FCEADE5E03529B9-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-6FCEADE5E03529B9.json",
+      "fixture_sha256": "dbdd318c9f0ebfadb83944a154765d921ed49b1cf7ae8f724e088d7af691b0f9",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-12D63F59B49010EE-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-12D63F59B49010EE.json",
+      "fixture_sha256": "eb46b909831ce0de3b695d9ec877b9ab7bbd99d3e4b0b7900b9736508db532a3",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-15F2C9EFE47F0B61-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-15F2C9EFE47F0B61.json",
+      "fixture_sha256": "c5ad5cf56b3456ff73da125541fb41925a544da1cead2fbb8a9b4e63f712953d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-E8ED51C4BC3170D8-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-E8ED51C4BC3170D8.json",
+      "fixture_sha256": "9f4860e367564f6965b79eb5d32dfe1969878f547d9576a45016f0ff1fb5f348",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-8F1C2321726BBACD-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-8F1C2321726BBACD.json",
+      "fixture_sha256": "af47ca949b08e13975ee38d2f78d319a37f165f86adea9f9d2e2e4c3c3ef8786",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-FE322D5E4695E11F-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-FE322D5E4695E11F.json",
+      "fixture_sha256": "3ea722e5bdf84c7582705c879c4493e7c4d21ed196d89f7b9a07cf180a77faf9",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-760FBE9B00BCB295-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-760FBE9B00BCB295.json",
+      "fixture_sha256": "432ccd681cf334dc3ed6c6b87355b65a57212c7fc258e710c6b57265a66e66d0",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-AE88FA9F6EBB591C-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-AE88FA9F6EBB591C.json",
+      "fixture_sha256": "24197ec2b3d7d35f508927e9b4dd290c8538a4282c4479c7f5a10369cca235f6",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-09459293C88C7C21-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-09459293C88C7C21.json",
+      "fixture_sha256": "dfb2abeca28da5f43837a56e7704a0b8f5c5273ee3cf301b53cdd2f20b58b323",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-D3256C0E6CDF2523-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-D3256C0E6CDF2523.json",
+      "fixture_sha256": "9cd5509c7e46416bfe0d04d215c28bd931b5a1b2e42667c1f536de9420629ab8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-8D751D042FDFF849-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-8D751D042FDFF849.json",
+      "fixture_sha256": "12c2d92985a63959f7d3eb9d5b8ad97a0ce6bf9a985d69536617b77ee83f1dc0",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-DBA415076C6086A9-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-DBA415076C6086A9.json",
+      "fixture_sha256": "1b5eb18b96bba6b7745b43962b72376e4e5d8ddebc0a0e93227ec9cd34fc992b",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-C2E35253BDC9CDE4-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-C2E35253BDC9CDE4.json",
+      "fixture_sha256": "45a1ac5c038cd80da841fff0094c153f65b758cf8394520f90d4e616d4d29c59",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-83B0831E1769F5EE-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-83B0831E1769F5EE.json",
+      "fixture_sha256": "da7a4def9a4010bf6b23d597f2dbb6af051ba7c6ace2d495198c28e487bc3401",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-A2C8DAC10FD94053-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-A2C8DAC10FD94053.json",
+      "fixture_sha256": "ce0ea96de30475c64553c5d0bcbdf6bb75053565e457dbaa9c4b42461084f1b5",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-6B777952DA05AA91-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-6B777952DA05AA91.json",
+      "fixture_sha256": "0334ea27662435e0328e34d249b9e3da96cdc70573a5fb5f1e4218848f247819",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-0096DB843C35491D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-0096DB843C35491D.json",
+      "fixture_sha256": "82f4e9c6441ea9b651bbdfe5029894e48a63a6c6ada6c691094dbcf855ab9329",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-ED7C914324084E28-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-ED7C914324084E28.json",
+      "fixture_sha256": "02ff9e36f9be7005da3439a84e2b7520779e9fee43640570856641f06067016e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-C4717E34966C78C6-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-C4717E34966C78C6.json",
+      "fixture_sha256": "03487e13579b47378da865385b8fce771e5e604ef2f0eee3c49d8cd1e30db1f4",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-AC157610678935DF-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-AC157610678935DF.json",
+      "fixture_sha256": "5b514016d7a134a058e69e6d1f436e2e25f42e557d0c128940abe1e2b0ae019d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-52F597735B3A86CF-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-52F597735B3A86CF.json",
+      "fixture_sha256": "db9ac4c29b3558fff279bfa33bd520b15dfa05b9836da4fc10f9963990b7c87e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-D23EA94EA67558DD-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-D23EA94EA67558DD.json",
+      "fixture_sha256": "edfe40111514f2d92b76fa8bc49cf83eb9197d042ee8f56f0e0e82f32512f272",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-52428A429FFC7994-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-52428A429FFC7994.json",
+      "fixture_sha256": "7eef37987bfb32f1bce3cd24769a73944473ea458306b6bca0f6b59f5e63f16d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-87787CF06245A052-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-87787CF06245A052.json",
+      "fixture_sha256": "031a6d7dba4ca761ffca38dbc0637c6f64ee32e6378c4dc4257bfaaab1152dff",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-DF6B51A81D628B33-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-DF6B51A81D628B33.json",
+      "fixture_sha256": "c18e10ace4f29b0a908f11ee50a560faf4df91246c7b72fad1dfbde69845685c",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-0C75258BA4D83329-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-0C75258BA4D83329.json",
+      "fixture_sha256": "749166ca0f6e5ec691d1337c2c913a14480f2a640681fd9981666a818621203b",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-99BF9A3CE82E2EB7-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-99BF9A3CE82E2EB7.json",
+      "fixture_sha256": "6ba9cd7daf399debec5d8600c9199ce985aee37aad71b3b7146804bc596bb88a",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-83EB1ED0D0EF7A29-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-83EB1ED0D0EF7A29.json",
+      "fixture_sha256": "643083f59c95f46ca4ce468283da20019ab4286957f272f8a8f044dd48271712",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-A3F34080382D791F-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-A3F34080382D791F.json",
+      "fixture_sha256": "ae70508bfca6a3a6c7496da54449d3b104c4b644613e727487f1c911b27b2c84",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-271C11703DB7A3E8-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-271C11703DB7A3E8.json",
+      "fixture_sha256": "98c4b30ebc2e1fc5aeb0dcd083f91c2532ca48498183e449c6458f96d0591be8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-25C8B63FDF14C45D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-25C8B63FDF14C45D.json",
+      "fixture_sha256": "8275be48bb8da1f08e32ad98fdeeba05d30d20b1361364665fcf56957acdb8d7",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-13EA1317B2FD9A7F-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-13EA1317B2FD9A7F.json",
+      "fixture_sha256": "fcbe0ea5a66ee1d91deee17e76c095ceb5a31a13aae2f0b8ed1b00e39553d2f0",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-EAC5B2E4548E7D84-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-EAC5B2E4548E7D84.json",
+      "fixture_sha256": "9ca1cb92d22d9658172fe875b2668df84e0dd06e591a06c649a20e6a2add58c8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-C09B5EE0DFD8F831-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-C09B5EE0DFD8F831.json",
+      "fixture_sha256": "fa2c7cc310953e0fe09236e0ed36e64e812263f1ca3d294364407727a6e5fb8b",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-4C023817E6D73060-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-4C023817E6D73060.json",
+      "fixture_sha256": "e1d3a5292de8e9f455dce7646a219b8762de4ec35078f15fe498ebc05489e698",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-0C8938A1274E843D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-0C8938A1274E843D.json",
+      "fixture_sha256": "bd85b18c5689d4f6304a401120800ee79669c5621935d0c397b1cff011316304",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B82957EE181EE98D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B82957EE181EE98D.json",
+      "fixture_sha256": "654bb9993f91d24f43e1f52be221b628263d496071bbc8ccc457c24d84d06b6d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-60A753B6C24AD967-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-60A753B6C24AD967.json",
+      "fixture_sha256": "1f84c239b653ec2c3445357950c4e7d711a9f406f99aad20f2a852badb6dcff9",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-EE41B09729DF8964-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-EE41B09729DF8964.json",
+      "fixture_sha256": "8f6723f1267876a523c7a9108b0adea7be2475dd5b90046888ad3fe1bd3d1929",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-705859C4EEE60979-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-705859C4EEE60979.json",
+      "fixture_sha256": "fd69430740a3c91633408a01a63b51d0ca0005ed33f9af410a6bf8b5804511da",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-11D4A2BDB651DE15-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-11D4A2BDB651DE15.json",
+      "fixture_sha256": "a384130ff2f05c6281d37e1af306e3e4e12aacc5800a5ebf3487f49f103f4640",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-2CE925FBAEAEE22D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-2CE925FBAEAEE22D.json",
+      "fixture_sha256": "217ffda0be1ef9cedf7eccdfee948ba3cfa485cce44e8b5a20efc6afeb7d6e1b",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-A5203CAFB2CF6311-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-A5203CAFB2CF6311.json",
+      "fixture_sha256": "058b6c74b7e7b1c8d0d6e1d596456636bb00363922a54d876b11034df3238861",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-42F85F3AFA9075E6-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-42F85F3AFA9075E6.json",
+      "fixture_sha256": "4d10ccda51e6a13ec4638c9aa7b2a8a5a6cc6040142d9a683a0e6641b5ca77aa",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-2A4074AD220BC3A0-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-2A4074AD220BC3A0.json",
+      "fixture_sha256": "944d137ec7be96235dfe59c556e43e6f0d0bdb01a906d7fdcd77758cc766ae1e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-C4BBF157AA34C1A6-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-C4BBF157AA34C1A6.json",
+      "fixture_sha256": "5f3f83dc9923dee12f24113c212d508f0d8a94ad1d6f6063c3738a564d884c3a",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B19F399B9B84BC31-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B19F399B9B84BC31.json",
+      "fixture_sha256": "150f41635c0398abd30ef326911011b6c33a56d19f659855f15f10b369f21558",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-FFFC3A5B50FF45CA-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-FFFC3A5B50FF45CA.json",
+      "fixture_sha256": "bb7afbbb5e314b5bda00fa55317b83a65ee956f394e3c0f11603f174692fe0ed",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B175246319F940A0-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B175246319F940A0.json",
+      "fixture_sha256": "c5ffd4363848929c926433288adb1988b0d64892ae2df9e4fa6302affa469b5f",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-08B8D488A083EB93-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-08B8D488A083EB93.json",
+      "fixture_sha256": "ebd005e70e3d9be77924c23ec1ed0e83a170652a5e6e68dded45d167a63bd073",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-1F2A0FE376A1C002-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-1F2A0FE376A1C002.json",
+      "fixture_sha256": "b69171f524f7ac631822afd77e7bd96e18213b3b234e3007fc7ad9177664cb95",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-176BA0264ABD6733-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-176BA0264ABD6733.json",
+      "fixture_sha256": "d08e68f2b22dc5ec3374f8d68e3bce661291a8ea08e3dc00a43643fa3e5e1121",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-26495EACA4FBE89C-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-26495EACA4FBE89C.json",
+      "fixture_sha256": "f1c79b573d73a741901b9be3aad95143defe487729b86059ada7ac88b0523438",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-0187AC1C20744979-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-0187AC1C20744979.json",
+      "fixture_sha256": "b13dc5e9ceb1b6751403d0e2e3f594fd87f79df1e9ddde48f34f662d701927e8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-A2E65913534A3A14-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-A2E65913534A3A14.json",
+      "fixture_sha256": "64584fb2bef9c909d2b56889433e1535ccd4333a6d61282e830b70e69572ad69",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-00665F983B6FC737-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-00665F983B6FC737.json",
+      "fixture_sha256": "5050499085d6db07a38a041f7f9ec2d0d84a2b4f980397c05f113f0f287826a8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-CA6C5B478FAF3599-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-CA6C5B478FAF3599.json",
+      "fixture_sha256": "00aaf4880a4ab3a9e5925ff96dfda871c69bd0132d0856a3c86713df2907b7bf",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-133FC79607E6C957-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-133FC79607E6C957.json",
+      "fixture_sha256": "6febd53c74a049aa45bcd391822960094e9b5d7ec6c3e6ec1dd8d08172e545d8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-09C5C0EFE5481264-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-09C5C0EFE5481264.json",
+      "fixture_sha256": "f3c3f883a0cfd23500e8f9f9124c9bd5f659ff84761f7aeef4f52876bec6f158",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B8062CA51A6C65BE-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B8062CA51A6C65BE.json",
+      "fixture_sha256": "9d9574eb06297f5cb99163b506abf328eeda70840c0a02674803e0be69bf591c",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-7E66962B7373F490-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-7E66962B7373F490.json",
+      "fixture_sha256": "73434fca249c454e11b865668715ef5648d2f9e72336e7da3e3d5b6ff01b2ce1",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-25C49697EA26FE8B-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-25C49697EA26FE8B.json",
+      "fixture_sha256": "6b340969365d120314ee9985b12bb7243fc8d12bda23bf42f623be3ea4e57602",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-A7D6F4B116C2C3C9-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-A7D6F4B116C2C3C9.json",
+      "fixture_sha256": "935238986f434b8d106b904f00abf2c4b7f1afe21ede2b289cb6ae4d05697099",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-1539B070F7F2492C-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-1539B070F7F2492C.json",
+      "fixture_sha256": "413be4e39ffd242bf4baa5af2016af35917932aaf4f372925ed5bf341f253f4b",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-408D087BDE74BFD6-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-408D087BDE74BFD6.json",
+      "fixture_sha256": "de450bc8be8306fad2436a728c78dab672fbfe67249d6ccf7283f18dbaf74f7b",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-83DA4382AECC182A-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-83DA4382AECC182A.json",
+      "fixture_sha256": "22efa9f138d07ea1ebc48ff9065ce5c025b1035b7f11cee4b0e92fa82c43ef41",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-E060CC00DF20B11A-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-E060CC00DF20B11A.json",
+      "fixture_sha256": "757e8aa797621d0f9181865becc1dce8ac74b64981950db34da7da3d35387b06",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-5CB4C2D1EF8068B3-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-5CB4C2D1EF8068B3.json",
+      "fixture_sha256": "6fdac2bcd03729ff901f5d3910ec964656a7441b270600588e5b0a36d6ad3729",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-9A4D69CF0318EC7E-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-9A4D69CF0318EC7E.json",
+      "fixture_sha256": "5862b38806a22ecd70baec78f034561507fa027e48596083ec52ad9a6f560167",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-3B4323C39D97DB31-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-3B4323C39D97DB31.json",
+      "fixture_sha256": "77502d952838bb712319afaee76ad47699591977105b1b3819edb4e12077e74f",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-1D8064D2B404E2DE-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-1D8064D2B404E2DE.json",
+      "fixture_sha256": "debe6b54050ef193779e7e183e578f146a58b310491e0b089d18959f79e1a8f9",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-D4DED972831B4A5D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-D4DED972831B4A5D.json",
+      "fixture_sha256": "06ef13c359892f4cade052eed70b2c5be18704bfad391ed235234f8f284b7721",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-85E379FBD43855B8-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-85E379FBD43855B8.json",
+      "fixture_sha256": "740acdf6176c7a8e31c0348c11b0c2b074d29b4e839f67d532d181ad220bd61d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-1377D1E954BBEBD3-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-1377D1E954BBEBD3.json",
+      "fixture_sha256": "4f2e0b4e30a061e1cb54959b1238657980669bf0a8bcb66ee6c2079ab67ad0c1",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-DF1C26C35F1941C5-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-DF1C26C35F1941C5.json",
+      "fixture_sha256": "e41e13a50af4c097c7d2fa48b0e264fcda17ecb628c536bdc534282fc19f139a",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-F68959D8D8354E9D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-F68959D8D8354E9D.json",
+      "fixture_sha256": "82c15baef7d8227a12a5c48443d7c8f2e9fa6679922ef19c035098015b6b34e8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-D56DD990D4F94688-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-D56DD990D4F94688.json",
+      "fixture_sha256": "8056bf0ce65260a34c9f629c456c72759cc2cdacdd8b4f65ef9f1e1a96a91b3c",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-A1D62DF171557C32-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-A1D62DF171557C32.json",
+      "fixture_sha256": "774bf2aa0261bf01a54fd08a0b84206576922e39011b1b963f18197f71a14d91",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B4D47B5D68E514E1-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B4D47B5D68E514E1.json",
+      "fixture_sha256": "3c66b664b58f57b8d36b64c641101e58506d52063a374a31bab49ae553133842",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-235747B3CE61FD93-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-235747B3CE61FD93.json",
+      "fixture_sha256": "40b72a2044c5fdc392899ef2754331eca6dcb18751f70c2e814f29449309191d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-AFFC9303A62F043D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-AFFC9303A62F043D.json",
+      "fixture_sha256": "835c81d4a8dac33f1f2ea8ffcdc9fa3046d95fcb66afd530a5c3b8dd4a807af0",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-0980E2F405588B7F-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-0980E2F405588B7F.json",
+      "fixture_sha256": "33d1e2008a5e0364fd67656aa1aa82d99c7ab5d466902e72b78c71082a7cc9d8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-15FE48DAAB71E9BA-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-15FE48DAAB71E9BA.json",
+      "fixture_sha256": "c171802084ac344cc1648dfa03915c00662b45777a30dddb4aa60bd61c10f12c",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-1F9603FAF9968F10-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-1F9603FAF9968F10.json",
+      "fixture_sha256": "3e2e4929e269baa46f720b4e746c2911c9b7b8d8463281e7445038ac40d18891",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-5B29A268ACE3D8B2-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-5B29A268ACE3D8B2.json",
+      "fixture_sha256": "2ad8eb642e5fd84a0a85d2046d94f5531cee8c12752bb914a14a5e3915a03f26",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-BCC19F0CCCC61847-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-BCC19F0CCCC61847.json",
+      "fixture_sha256": "1f776a797bd49bd5d9e74df0f823ca6e67ede4af1084fac1fd71b62b278f2bd3",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-80BF681547648548-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-80BF681547648548.json",
+      "fixture_sha256": "3304ffe6da9276d0c487a23a58f85301ab4d89e0b654898c1e881e05368c7a2f",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-4721F3B6A7A05678-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-4721F3B6A7A05678.json",
+      "fixture_sha256": "ae3580e6f8d0383ff026c19abb571586d92885af0badd9d3c2e945740e13d65e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-5806317F8930CBBF-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-5806317F8930CBBF.json",
+      "fixture_sha256": "0480df47ca5e75e43822adb28598e79c81e68e25d8c94349927d32623d021e60",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-54A32A0D99A87C26-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-54A32A0D99A87C26.json",
+      "fixture_sha256": "2b7abd9dc4ebeb280afe8438c60a2ff1911459af716a820f186ecb744c1ff5eb",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-17FC157870CFCC52-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-17FC157870CFCC52.json",
+      "fixture_sha256": "9b667a035f0b884d8e083c991b462a95f44c7de30f93090fdbb69001bf35697d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-29BE7FB6FAF5C72B-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-29BE7FB6FAF5C72B.json",
+      "fixture_sha256": "625a25f2d85c81815ef0421feb7ca006f945f74dab9ae5948f299512e18b6f25",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-9A2514917B8C57CB-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-9A2514917B8C57CB.json",
+      "fixture_sha256": "1fe80c93d986b86727d607f4ad33da831426d86b841ef46271d21110b179c848",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-785922580F81DB7B-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-785922580F81DB7B.json",
+      "fixture_sha256": "c27520056cdf8d519df9c28a511a4381b4dd93c174466bad99ae602f8120d11a",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-758951D8475CB850-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-758951D8475CB850.json",
+      "fixture_sha256": "88a2fc2651ea780cc0455eb1788bf25cdc74e3eb6f840a93d29103b48b2e8f86",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-7F5806AD330A5BB5-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-7F5806AD330A5BB5.json",
+      "fixture_sha256": "3b0c1d77a5023d593c8afa8921844c8c543d6d59116c0669e1e4dd69f82e1be5",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-1E43AE6118241E94-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-1E43AE6118241E94.json",
+      "fixture_sha256": "072a6018d5e7a779640ff6dfbe5fc7963926d6a0550470da7ec57ad9bf518ad8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-EE883EA747236A39-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-EE883EA747236A39.json",
+      "fixture_sha256": "8a370afe4ad95a92509fa9ddbfbde88408dc6bbcf5b705d251ad1c031b19149c",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-12472B9992E862AE-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-12472B9992E862AE.json",
+      "fixture_sha256": "561128e833227c9ee001057a9d8a741d825e1c13e1404f1f02fc5682d58219ee",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-67ABF5BA73DA314A-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-67ABF5BA73DA314A.json",
+      "fixture_sha256": "ccfbe89e05b06043fea68aefea9de94cb4cb11f0df497858272fb4714781a910",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-36A6FE4D0FBE5184-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-36A6FE4D0FBE5184.json",
+      "fixture_sha256": "bce5072dc99eb796197a9842b506eb0d27630984128702368304f32ce396c985",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-F07D0EB4AB7B7566-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-F07D0EB4AB7B7566.json",
+      "fixture_sha256": "9a5b33095f4741e2caddcec7bbfabc97b4a1c6866c5f7c566d3ad26f64fdd176",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-0CCDEA96037C663C-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-0CCDEA96037C663C.json",
+      "fixture_sha256": "872ccdbe29f78d2ce5b5c7fb929f6617dc450a8753eb86fd1622c8762f30ad80",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-E57B4BEE7A9BCA6D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-E57B4BEE7A9BCA6D.json",
+      "fixture_sha256": "dc3bc5114752d2b6df5aa2fb667b7736b3caa893e89e5683463e288c712b6d64",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-8CA3E8EE253553E6-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-8CA3E8EE253553E6.json",
+      "fixture_sha256": "f38d6a839263fd9d3184c0a24b808cc3e18b699b8891cf355e682c9da8a3f768",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-90243A4B14B77597-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-90243A4B14B77597.json",
+      "fixture_sha256": "fb59b9921d3b23ed8ad326bbb8115741a513eb6d8d2cfda0bd4285c5c2ac5d33",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-0FA25C509D0822B7-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-0FA25C509D0822B7.json",
+      "fixture_sha256": "e271d577f8bbdf370b8dfa39f247d20025239ddaeb417a865729db5fdea2e25e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-34D65B1BA8116353-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-34D65B1BA8116353.json",
+      "fixture_sha256": "84dfc3374be7e8787a25e02796c80e876e1806f4871e95379d55e3e47a27a1a4",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-70F4CBD436578E05-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-70F4CBD436578E05.json",
+      "fixture_sha256": "8d20455c2470dca2d73515e54f31761750fd6614e98fef21b0cc4fbae96e6dde",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-3E35AAF200D4F1B8-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-3E35AAF200D4F1B8.json",
+      "fixture_sha256": "e2640ac0367694427a9f56762270ad16e1ddf33f768c9c48b39465b3d393e3b5",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-E35B63F22796DFCB-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-E35B63F22796DFCB.json",
+      "fixture_sha256": "e7ad84dab05276f9a1001173639ae7cdbf106e6c1a74e79eb540b6f3f60ecf3e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B1C1A94D2E2DAB45-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B1C1A94D2E2DAB45.json",
+      "fixture_sha256": "8d775082deee0f54c5a23b380ae8cc62f9f491b13b96be4854c0d417d69e31b8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-5ABB4E4C5F36EAC5-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-5ABB4E4C5F36EAC5.json",
+      "fixture_sha256": "ed37ea214112fe9f3e78e5045dc233d868890de771d5a403800610b9fe5e3fac",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-5CE8C3740F88D112-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-5CE8C3740F88D112.json",
+      "fixture_sha256": "cb93fc91ece26ea74edd2d80eb3bb286165aaab6f2a329a7c80915c013446c38",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-59F4CCF2C791BD5A-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-59F4CCF2C791BD5A.json",
+      "fixture_sha256": "c6ca75955dbf6aea8f4c81a24fb76a95af07ce5fe462d5335492b60970d6338b",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-852062F3ACC010E8-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-852062F3ACC010E8.json",
+      "fixture_sha256": "fc3b961e31d37f93e26819ef3ca27edb72454b10f4863855158a207f157dc388",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-8F4E4B916165F52A-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-8F4E4B916165F52A.json",
+      "fixture_sha256": "234d7f7d9ab05514689d73c405d72bdebe539856a6c45dbe1d0f7175f2792c03",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-C6D949048BADE152-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-C6D949048BADE152.json",
+      "fixture_sha256": "39f01c62a3bfd500c4d83bff1e06d7c1c52a486fa416c29e2f8e2a2f094aedd2",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-6388AEC37A76E8A5-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-6388AEC37A76E8A5.json",
+      "fixture_sha256": "b09aacf592cb52a33b670769f7b1b78f52e722f247f50b1b0ace67387a491ba6",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-AD466944CD5DED9D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-AD466944CD5DED9D.json",
+      "fixture_sha256": "8d5d4f9ff12380d64601e3360f49177746bbe8f3bfcdb0d6d4429bcd4df54b39",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-3B9785C10C9D0F28-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-3B9785C10C9D0F28.json",
+      "fixture_sha256": "08aec53db10536a9bba3d44e21d1c83f867d65a0d770b0dc36530688a69593bf",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-6A6DF0F6FE2E197B-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-6A6DF0F6FE2E197B.json",
+      "fixture_sha256": "319bfdbe656b20928b57d894d91c47c0510988650bb5ea418196ae36a407c99c",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-ED7F89C98352BCB8-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-ED7F89C98352BCB8.json",
+      "fixture_sha256": "5277f7d725662bf3608bd81510641dbc17652a9e074f8850473c35ab9d262835",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-250A1D22EB85DC00-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-250A1D22EB85DC00.json",
+      "fixture_sha256": "462658cfec0f2afc46e4804acc34ba72087315db3477393121ff210871b15abb",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-0B0DDA347EE70115-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-0B0DDA347EE70115.json",
+      "fixture_sha256": "b6e79a4ea2e5a40a8fcb04163f3f01a534551d62d372aa7d77c3d37ddd4aa431",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-1AC18A83666B08CA-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-1AC18A83666B08CA.json",
+      "fixture_sha256": "efd4b5066ddf621093b479b8ad5137c4cfff7ce2d96418e19e124fb2d074abce",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-57A2CD2AD4EFD4FE-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-57A2CD2AD4EFD4FE.json",
+      "fixture_sha256": "77d08054fa82c5ea55fefaa79ffc65120246253600d66ec37404453c39905bc2",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-4099D34FF47F390C-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-4099D34FF47F390C.json",
+      "fixture_sha256": "4c65db4d025bf81572095586f5d3db9fb2f4aeea6bc8ad39e10cf4de199ad67a",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-E406910F3D7D0C90-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-E406910F3D7D0C90.json",
+      "fixture_sha256": "9c913ad0897920ddcf7ee66ab171c18272cab349ee0de77a74a590cf1d5c0d69",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-D06C7E59414CE22A-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-D06C7E59414CE22A.json",
+      "fixture_sha256": "a019dc390c1caf9a60f6132e8c2f597b1e1371d5d82c9d8936c5523b9a456a4f",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-45B6FDCC63EE27C1-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-45B6FDCC63EE27C1.json",
+      "fixture_sha256": "b201152e81edfd8d9b1a14d85aaffcab22725d3b60f236da3d422b253f553826",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-EFD915C93AF6DF30-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-EFD915C93AF6DF30.json",
+      "fixture_sha256": "32857797f616107a8d3ed66c39b1a5389643e4a6201f0f1e96917372fd8951f8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-81E35EE47AE13B52-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-81E35EE47AE13B52.json",
+      "fixture_sha256": "222c44f51ca45f60d5006c77200d8eb6f52fcaf3957712ac67592055bfe56531",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-43A286B600E12443-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-43A286B600E12443.json",
+      "fixture_sha256": "b6541df808b553dcd4316d6a5615c2e6a5f95ae26f7b000c9c019f52cbfb1aaf",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-EC23A6818CA197EC-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-EC23A6818CA197EC.json",
+      "fixture_sha256": "e490aa53026328847b720b403fd4d3282ff4b2f1dfea95213f17f40d1b72580d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-6A2D58C662F0AD22-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-6A2D58C662F0AD22.json",
+      "fixture_sha256": "1eb54c7127ff2c7d568e9561b21698b064017d483deab69a946d93357381103f",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-1DC0E9357681E462-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-1DC0E9357681E462.json",
+      "fixture_sha256": "c12b7e6bac857d48c5b80a81ea79fdb8b132f5b6d3e6510d886c528d1ca34aec",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-FB92968B1A07B4A4-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-FB92968B1A07B4A4.json",
+      "fixture_sha256": "1c11282c555e44eb3da9970931a932bb4242f0a5cec22032ee72fa533f74560e",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-F307DCD8C3F490D4-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-F307DCD8C3F490D4.json",
+      "fixture_sha256": "7fe5d056b1e1456857acfdd7ebb87df3308a875ea6c11edb038eab3b3a5332b2",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-5444DBDD84C26277-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-5444DBDD84C26277.json",
+      "fixture_sha256": "0b721dc78d3ac214aab2d7cd862431dd8852abf311ca9670bc2844ceb3455c3b",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-EF7361DF515AFD32-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-EF7361DF515AFD32.json",
+      "fixture_sha256": "c9805a776033e3f364274867227aef6b49eb6c51f78b6ca1cb05dd422ce91b5d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-977757E1503EAABA-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-977757E1503EAABA.json",
+      "fixture_sha256": "836bcf7d406d88e0c024e7e1c6a301f0b0ca76a2ad28663d5449eb28c74ebe9d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-AA4218D755BE76B0-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-AA4218D755BE76B0.json",
+      "fixture_sha256": "37388a0d392763f2a0ead775cbac958a4628c511d59e338432c359283421a149",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-D88E17699C69AEA7-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-D88E17699C69AEA7.json",
+      "fixture_sha256": "9ce05439815afa78a2c34091873b81cebbb3df509ffdc54ae286c3ef60115ba7",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-EFF2974E6B5B5715-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-EFF2974E6B5B5715.json",
+      "fixture_sha256": "c73c6799828277d0d251c2fd4ece619556232b844355715784d1ccd6673ffce4",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-E0C534CB8747699E-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-E0C534CB8747699E.json",
+      "fixture_sha256": "a78757f41619b8447d93f5a715b4a21b450cb80b0bd6344ece24bc9ab4c61275",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-09331D9FAE7F52AF-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-09331D9FAE7F52AF.json",
+      "fixture_sha256": "85372a16562814451f70c3441f09f562bf7f00da80394965af0ad089c18cb3a9",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-5D09C09478FCA6C3-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-5D09C09478FCA6C3.json",
+      "fixture_sha256": "1405da11208c1954e1ca16858c0d337d7ea13b16dddffcbf31790885736068af",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B2197BD20AC6C990-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B2197BD20AC6C990.json",
+      "fixture_sha256": "219cb2f58e2827aba67cb4733bebc0cad8e6e4a6c9c5829b69a15726b727b70d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B9355DBFE4C77F79-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B9355DBFE4C77F79.json",
+      "fixture_sha256": "fca8d0e6a7b043671195b45b61926fbb01331779f5c07386fc77cac38dc51a37",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B603B75EBCAE1C6D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B603B75EBCAE1C6D.json",
+      "fixture_sha256": "6cedceadd6d522847de9b3752d6190fd1fc74d429adcf97191787bceec41c795",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-7E74C67CD6B5715F-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-7E74C67CD6B5715F.json",
+      "fixture_sha256": "c1451ca2a567c07288fa4a5dfd4507262412cce39ae34b21c0250b89286f2a41",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-C1715756A13F2D51-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-C1715756A13F2D51.json",
+      "fixture_sha256": "04c3087030d748cb097002a342d30e4abf5c59f72c4702671d5e361b27dc9ba4",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-52FC0E1AB5B92518-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-52FC0E1AB5B92518.json",
+      "fixture_sha256": "55fdac19a509349e114754c2336b25502d37077e0f9b3dd6c5bd055b11468d99",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-2B691A0AF7CB764F-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-2B691A0AF7CB764F.json",
+      "fixture_sha256": "5c63c395547fa9217eabac0808fed83571e21dd693203bbc6bee09ec8c90aff0",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-2B81C37A584D3226-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-2B81C37A584D3226.json",
+      "fixture_sha256": "6dd5ba85d966ac8059c19dfbf60ab73daf0940bd49387f8e390d9e06639e436f",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-557C85CBE8532306-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-557C85CBE8532306.json",
+      "fixture_sha256": "eb312d4e4b6ec0a35ccfaf1d7f1bc96685eca27be7a70add5f55bd0999e609cd",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B1DF95E68852BE76-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B1DF95E68852BE76.json",
+      "fixture_sha256": "25f959e77bee73b9cebebf1157dbc6764c3ffe2159dcdd349e71d785613316d4",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-D1B4698AC5248FD9-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-D1B4698AC5248FD9.json",
+      "fixture_sha256": "99a54ea5ed97eceeb4042f1da0fa29ec38319082ad2a032e3c5a68b9053306c5",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-FC4BA8CB1B357026-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-FC4BA8CB1B357026.json",
+      "fixture_sha256": "5ad55ee3c43c2e06dfa8e34ed1e31cc3ec76047ee181058c59a9bc94f2f55842",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-9DBFFBBBB5DF7202-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-9DBFFBBBB5DF7202.json",
+      "fixture_sha256": "80b32f2c54829874e706e05b97088ca50c925a2e755f4d18a287a4ca1cdc22b4",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-5DEF265C47FF50BD-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-5DEF265C47FF50BD.json",
+      "fixture_sha256": "e321c4168af1cad05cd230d87d821e43a24a0020570da3c83ca31c64b15aea51",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-1329770C83B6CF4E-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-1329770C83B6CF4E.json",
+      "fixture_sha256": "115e3addd8a6773a3680af1d9c2994037ab88e985eba751fe2869da800b17b7d",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-F013D0E164C60A04-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-F013D0E164C60A04.json",
+      "fixture_sha256": "71c624bf2b391a545702c3552c4fb4edf7e75f2172e5a5573e1fad8e5352e831",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-28D5EFD046440C1F-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-28D5EFD046440C1F.json",
+      "fixture_sha256": "49c5a36a8e9d68b171105dc0edbc0626d14b5bf2d4d149f53c5b5840e4dd14ce",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-ED1631DEEC31FF2D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-ED1631DEEC31FF2D.json",
+      "fixture_sha256": "325d494cfebe926f089ed8effd45f2e266b9f282c5d874c970c8b2fe0ea14643",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-098AA9AA0CE7088A-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-098AA9AA0CE7088A.json",
+      "fixture_sha256": "d7c4b7c5ce996c782e96595e1fefcb7524b815356315eefc3067bd5f192a652c",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-FDF081BE6EDB0254-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-FDF081BE6EDB0254.json",
+      "fixture_sha256": "6d53ee792972358778077c359d97515b5c84e22c6f6fe37e89c16ed5a2c5a196",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-B5255877383A4952-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-B5255877383A4952.json",
+      "fixture_sha256": "24453a85c47f81ede6c030f5002ccb58623947c0d6990b78010310370d80e0e6",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-8881E77B8362E10D-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-8881E77B8362E10D.json",
+      "fixture_sha256": "edbd3a6d7e541a481b8e4d1f7f1611b4330856d375ba4ec75c7fce07bdb02d6b",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-271A5378AA092536-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-271A5378AA092536.json",
+      "fixture_sha256": "4caad10bfed9a8079d417a9fc9fd9cb401dc8cee0c63014f3506a3ece5a36e12",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    },
+    {
+      "case_id": "STRENGTHEN-8E394A2437E4AE12-FIXTURE",
+      "clause_id": "ORCL-003-03-STRENGTHENING",
+      "fixture_path": "fixtures/java-tests/strengthening/STRENGTHEN-8E394A2437E4AE12.json",
+      "fixture_sha256": "bf12a079982511d46c31fe44ca1977e6cc5b98348633798bef085614bf89add8",
+      "item_id": "ORCL-003",
+      "kind": "strengthening"
+    }
+  ],
+  "catalog_digest": "c18e0c33010d289557fa153dfb7146284d067310e3ff8ca000f80ffbf1608afd",
+  "java_commit": "72e31d9156408ed452a82ce602d816b8df6afc60",
+  "schema": "oracle-case-catalog/v1"
+}

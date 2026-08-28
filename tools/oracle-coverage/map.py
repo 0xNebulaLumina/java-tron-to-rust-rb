@@ -319,7 +319,7 @@ def quality_audit(test_entries):
     return method_count, findings, method_digests
 
 
-def validate_fixture(finding, requirement, case, entry_by_path, method_digests):
+def validate_fixture(finding, requirement, case, entry_by_path, method_digests=None):
     fixture_path = requirement.get("fixture_path")
     if case.get("fixture_path") != fixture_path or case.get("fixture_sha256") != requirement.get("fixture_sha256"):
         raise ValueError(f"{finding['requirement_id']}: catalog fixture binding mismatch")
@@ -331,9 +331,12 @@ def validate_fixture(finding, requirement, case, entry_by_path, method_digests):
     fixture = json.loads(raw, object_pairs_hook=unique)
     verify_digest(fixture, "fixture_digest")
     entry = entry_by_path[finding["path"]]
+    source = fixture.get("source")
+    if not isinstance(source, dict) or not isinstance(source.get("method_digest"), str) or not re.fullmatch(r"[0-9a-f]{64}", source["method_digest"]):
+        raise ValueError(f"{finding['requirement_id']}: invalid fixture method digest")
     expected_source = {
         "git_blob": entry["git_blob"], "git_mode": entry["git_mode"],
-        "method_digest": method_digests[(finding["path"], finding["test"])],
+        "method_digest": source["method_digest"] if method_digests is None else method_digests[(finding["path"], finding["test"])],
         "path": finding["path"], "size": entry["size"], "test_method": finding["test"],
     }
     expected_identity = {
@@ -363,6 +366,9 @@ def validate_fixture(finding, requirement, case, entry_by_path, method_digests):
 
 
 def main():
+    isolated_replay = sys.argv[1:] == ["--isolated-replay"]
+    if sys.argv[1:] and not isolated_replay:
+        raise ValueError("usage: map.py [--isolated-replay]")
     surface = load("fixtures/java-tests/pinned-java-surface-v1.json")
     audit = load("fixtures/java-tests/weak-test-audit-v1.json")
     catalog = load("fixtures/java-tests/oracle-case-catalog-v1.json")
@@ -376,9 +382,11 @@ def main():
         if obj.get("schema") != schema or obj.get("java_commit") != PIN:
             raise ValueError(f"{schema}: identity mismatch")
         verify_digest(obj, field)
-    gitlink()
+    if not isolated_replay:
+        gitlink()
     entries = surface.get("entries")
-    if entries != pinned_entries() or len(entries) != 1385:
+    if (not isinstance(entries, list) or len(entries) != 1385
+            or (not isolated_replay and entries != pinned_entries())):
         raise ValueError("pinned Java path/blob/mode/size surface is incomplete or differs from Git tree")
     entry_by_path = {entry["path"]: entry for entry in entries}
     if len(entry_by_path) != len(entries):
@@ -437,8 +445,14 @@ def main():
         and case_id not in referenced_non_strengthening)
     if orphaned_non_strengthening:
         raise ValueError(f"ORCL-003: unreferenced non-strengthening catalog cases: {orphaned_non_strengthening}")
-    observed_count, observed_findings, method_digests = quality_audit(
-        [entry for entry in entries if entry["kind"] == "test"])
+    if isolated_replay:
+        observed_count = audit.get("method_count")
+        observed_findings = [(finding.get("path"), finding.get("test"), finding.get("kind"))
+                             for finding in audit.get("findings") or []]
+        method_digests = None
+    else:
+        observed_count, observed_findings, method_digests = quality_audit(
+            [entry for entry in entries if entry["kind"] == "test"])
     declared_findings = audit.get("findings")
     requirements = audit.get("requirements")
     declared_tuples = [(finding.get("path"), finding.get("test"), finding.get("kind"))

@@ -1,0 +1,1890 @@
+{
+  "acceptance_mapping": [
+    {
+      "case_ids": [
+        "ORCL-003-COVERAGE"
+      ],
+      "clause_id": "ORCL-003-01-COVERAGE"
+    },
+    {
+      "case_ids": [
+        "ORCL-003-QUALITY"
+      ],
+      "clause_id": "ORCL-003-02-QUALITY"
+    },
+    {
+      "case_ids": [
+        "ORCL-003-STRENGTHENING"
+      ],
+      "clause_id": "ORCL-003-03-STRENGTHENING"
+    },
+    {
+      "case_ids": [
+        "ORCL-003-GROWTH-GATE"
+      ],
+      "clause_id": "ORCL-003-04-GROWTH-GATE"
+    }
+  ],
+  "bindings": [
+    {
+      "git_blob": "8090ff1eaa711e816a946bdccbcc598d05bd9699",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/oracle-case-catalog-v1.json",
+      "role": "input",
+      "sha256": "77353d705a808ef2045f314d29f7f26c2d489fad0f22b0422da7f78c69635906"
+    },
+    {
+      "git_blob": "c2992116c81e89a9d808a0e91d8165064c264d45",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/pinned-java-surface-v1.json",
+      "role": "input",
+      "sha256": "3ff4fabf60d776cd4c3bea0beb321a68c1acecc82dd02841c432ed0eb71c14d7"
+    },
+    {
+      "git_blob": "efe69c656177a929db94e3bbb56973725d3db3ea",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-00665F983B6FC737.json",
+      "role": "input",
+      "sha256": "5050499085d6db07a38a041f7f9ec2d0d84a2b4f980397c05f113f0f287826a8"
+    },
+    {
+      "git_blob": "5459e93511a01a332fdaede20bd59b1712e8a4a5",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-0096DB843C35491D.json",
+      "role": "input",
+      "sha256": "82f4e9c6441ea9b651bbdfe5029894e48a63a6c6ada6c691094dbcf855ab9329"
+    },
+    {
+      "git_blob": "19f5682f6cb498a957accae328ef3ed570ee9477",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-0187AC1C20744979.json",
+      "role": "input",
+      "sha256": "b13dc5e9ceb1b6751403d0e2e3f594fd87f79df1e9ddde48f34f662d701927e8"
+    },
+    {
+      "git_blob": "c7c1399e4c3d22740ff8cda73ad24f0a36c42d22",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-08B8D488A083EB93.json",
+      "role": "input",
+      "sha256": "ebd005e70e3d9be77924c23ec1ed0e83a170652a5e6e68dded45d167a63bd073"
+    },
+    {
+      "git_blob": "0989e9d336a168287954ed0e57353b3ce58e7ab4",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-092FBF467C0AADC7.json",
+      "role": "input",
+      "sha256": "107ff72c7d4e0016e53770969df9b83f790674ad45cd291906514e51b72e618a"
+    },
+    {
+      "git_blob": "378d8bfc7215b6f989dd46679268b254ea4f9d01",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-09331D9FAE7F52AF.json",
+      "role": "input",
+      "sha256": "85372a16562814451f70c3441f09f562bf7f00da80394965af0ad089c18cb3a9"
+    },
+    {
+      "git_blob": "39ee8a6cb3ae14973bf1e57c7eb0ce17a66d4780",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-09459293C88C7C21.json",
+      "role": "input",
+      "sha256": "dfb2abeca28da5f43837a56e7704a0b8f5c5273ee3cf301b53cdd2f20b58b323"
+    },
+    {
+      "git_blob": "f7f212c88a414f7efd1305f81235f4417f9bdd46",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-0980E2F405588B7F.json",
+      "role": "input",
+      "sha256": "33d1e2008a5e0364fd67656aa1aa82d99c7ab5d466902e72b78c71082a7cc9d8"
+    },
+    {
+      "git_blob": "dd698b59792df18b7fec6424f4d2e463cf412482",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-098AA9AA0CE7088A.json",
+      "role": "input",
+      "sha256": "d7c4b7c5ce996c782e96595e1fefcb7524b815356315eefc3067bd5f192a652c"
+    },
+    {
+      "git_blob": "c5f4d876d1e05cbf5309747dc85520fe72926f5b",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-09C5C0EFE5481264.json",
+      "role": "input",
+      "sha256": "f3c3f883a0cfd23500e8f9f9124c9bd5f659ff84761f7aeef4f52876bec6f158"
+    },
+    {
+      "git_blob": "01188013a54fdea2dc907d8c30b4257415a427b1",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-0B0DDA347EE70115.json",
+      "role": "input",
+      "sha256": "b6e79a4ea2e5a40a8fcb04163f3f01a534551d62d372aa7d77c3d37ddd4aa431"
+    },
+    {
+      "git_blob": "a3204e2305061937c2ba2fd939530367b5bb0461",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-0C75258BA4D83329.json",
+      "role": "input",
+      "sha256": "749166ca0f6e5ec691d1337c2c913a14480f2a640681fd9981666a818621203b"
+    },
+    {
+      "git_blob": "fea32f25d63d8a94e53f01f6d1b40587b75120a1",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-0C8938A1274E843D.json",
+      "role": "input",
+      "sha256": "bd85b18c5689d4f6304a401120800ee79669c5621935d0c397b1cff011316304"
+    },
+    {
+      "git_blob": "5965c6db041dcdff054bf43e7dc8002fe20167b9",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-0CCDEA96037C663C.json",
+      "role": "input",
+      "sha256": "872ccdbe29f78d2ce5b5c7fb929f6617dc450a8753eb86fd1622c8762f30ad80"
+    },
+    {
+      "git_blob": "860008a1e9cb26f8d32c3a8670a54d10313e6706",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-0FA25C509D0822B7.json",
+      "role": "input",
+      "sha256": "e271d577f8bbdf370b8dfa39f247d20025239ddaeb417a865729db5fdea2e25e"
+    },
+    {
+      "git_blob": "88e15df1a60761aa13e91be878e0e3f778f1fb43",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-11D4A2BDB651DE15.json",
+      "role": "input",
+      "sha256": "a384130ff2f05c6281d37e1af306e3e4e12aacc5800a5ebf3487f49f103f4640"
+    },
+    {
+      "git_blob": "3a22e4c946a62b4716ed3204a13a43f8df5de1d0",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-12472B9992E862AE.json",
+      "role": "input",
+      "sha256": "561128e833227c9ee001057a9d8a741d825e1c13e1404f1f02fc5682d58219ee"
+    },
+    {
+      "git_blob": "07cecfdbe4ade32c048995e9e1d21cdf5b69bac2",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-12D63F59B49010EE.json",
+      "role": "input",
+      "sha256": "eb46b909831ce0de3b695d9ec877b9ab7bbd99d3e4b0b7900b9736508db532a3"
+    },
+    {
+      "git_blob": "e6a8f91c309945a8404e99e1d3b1e3ba988248a9",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-1329770C83B6CF4E.json",
+      "role": "input",
+      "sha256": "115e3addd8a6773a3680af1d9c2994037ab88e985eba751fe2869da800b17b7d"
+    },
+    {
+      "git_blob": "2cec5b969713f38d2a93cca43acc52bcf3c45115",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-133FC79607E6C957.json",
+      "role": "input",
+      "sha256": "6febd53c74a049aa45bcd391822960094e9b5d7ec6c3e6ec1dd8d08172e545d8"
+    },
+    {
+      "git_blob": "e00a129ac3b36edf4850ec91611e99394864ebae",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-1377D1E954BBEBD3.json",
+      "role": "input",
+      "sha256": "4f2e0b4e30a061e1cb54959b1238657980669bf0a8bcb66ee6c2079ab67ad0c1"
+    },
+    {
+      "git_blob": "13f547797f57e64a3dcee83532562ac10a851e62",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-13CD0D41049DBA04.json",
+      "role": "input",
+      "sha256": "2067a80e3b56ed3c7f8ebf33606ea68557e497ea4e194bb0703ffa840c91e893"
+    },
+    {
+      "git_blob": "b1b724064681e562fc3a3bef7dc7f626e1371944",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-13EA1317B2FD9A7F.json",
+      "role": "input",
+      "sha256": "fcbe0ea5a66ee1d91deee17e76c095ceb5a31a13aae2f0b8ed1b00e39553d2f0"
+    },
+    {
+      "git_blob": "175870d1aa4a6c7c4793b07d1ef29b5abe781a39",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-1539B070F7F2492C.json",
+      "role": "input",
+      "sha256": "413be4e39ffd242bf4baa5af2016af35917932aaf4f372925ed5bf341f253f4b"
+    },
+    {
+      "git_blob": "5a662d9a1a990b38c4a8222e11b15965bb3642eb",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-15F2C9EFE47F0B61.json",
+      "role": "input",
+      "sha256": "c5ad5cf56b3456ff73da125541fb41925a544da1cead2fbb8a9b4e63f712953d"
+    },
+    {
+      "git_blob": "a00f3f49e2ebe155785d034d3f2ba386e82a0324",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-15FE48DAAB71E9BA.json",
+      "role": "input",
+      "sha256": "c171802084ac344cc1648dfa03915c00662b45777a30dddb4aa60bd61c10f12c"
+    },
+    {
+      "git_blob": "c9f8b92e47a0406ae06a55b1a2027c0cb62d5a26",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-176BA0264ABD6733.json",
+      "role": "input",
+      "sha256": "d08e68f2b22dc5ec3374f8d68e3bce661291a8ea08e3dc00a43643fa3e5e1121"
+    },
+    {
+      "git_blob": "41ea696fc157926d9fc9e5a4fe96bb646e04fd9f",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-17FC157870CFCC52.json",
+      "role": "input",
+      "sha256": "9b667a035f0b884d8e083c991b462a95f44c7de30f93090fdbb69001bf35697d"
+    },
+    {
+      "git_blob": "afa38793584b21188a8eb24c9b76fbc19a1c316c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-18212509200108F7.json",
+      "role": "input",
+      "sha256": "2fb5c5c07c26b54057c7a9eef4fa50e60335d43974e8e922ba5c299bc325cc17"
+    },
+    {
+      "git_blob": "19b46c9776751a15642c70d605177cc253cdd57a",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-1A39CB73FDEB9D62.json",
+      "role": "input",
+      "sha256": "325d7c2b8030d21b0ccc7d1fb93d98d5deadda1ffd28a4b6f16cc963bf28d2aa"
+    },
+    {
+      "git_blob": "9238dbd83cddde6772116e0f26b341e2d6e2d920",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-1AC18A83666B08CA.json",
+      "role": "input",
+      "sha256": "efd4b5066ddf621093b479b8ad5137c4cfff7ce2d96418e19e124fb2d074abce"
+    },
+    {
+      "git_blob": "147ee954e4efed2ced271d99d956b47977b56ab9",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-1B0EBEF485289093.json",
+      "role": "input",
+      "sha256": "25bc28f68f91c61a9cf89fd16a730cfbc30ae90f5d34be8a635a8a84778de871"
+    },
+    {
+      "git_blob": "1e59ec26bc5d693cab621b330ba17732957b0d1d",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-1D8064D2B404E2DE.json",
+      "role": "input",
+      "sha256": "debe6b54050ef193779e7e183e578f146a58b310491e0b089d18959f79e1a8f9"
+    },
+    {
+      "git_blob": "0026e87337458725a35393cd58d6cdc110c11777",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-1DC0E9357681E462.json",
+      "role": "input",
+      "sha256": "c12b7e6bac857d48c5b80a81ea79fdb8b132f5b6d3e6510d886c528d1ca34aec"
+    },
+    {
+      "git_blob": "951e9ea7482131d8e066d9265b7d3f814ed6451c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-1E33E98BBAEAF5ED.json",
+      "role": "input",
+      "sha256": "c97db917dd8b771a9b4e5282e8ca66dfef8cdbd7ec2aea306f45ad81a4c7b477"
+    },
+    {
+      "git_blob": "f5f51336d8c3d928b26c334bb6045584c2e96788",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-1E43AE6118241E94.json",
+      "role": "input",
+      "sha256": "072a6018d5e7a779640ff6dfbe5fc7963926d6a0550470da7ec57ad9bf518ad8"
+    },
+    {
+      "git_blob": "0a739d6e43ecf971ddb63fc5a9193b66c71f4db7",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-1F2A0FE376A1C002.json",
+      "role": "input",
+      "sha256": "b69171f524f7ac631822afd77e7bd96e18213b3b234e3007fc7ad9177664cb95"
+    },
+    {
+      "git_blob": "ff1f6ad04e0595f0b9190f93178c4f444cc4cc1e",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-1F9603FAF9968F10.json",
+      "role": "input",
+      "sha256": "3e2e4929e269baa46f720b4e746c2911c9b7b8d8463281e7445038ac40d18891"
+    },
+    {
+      "git_blob": "c4840e3ac92f38ab992d6d92dd25de5c4e17bebb",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-2210E94D18F88F3F.json",
+      "role": "input",
+      "sha256": "5f3239d608b057d4cfad6d7494a321e0d2ebb3a39d8e166a5435d55f3e9aec0c"
+    },
+    {
+      "git_blob": "75dcd9edc6db5beb0ba2f98e2d0a234da9449a8a",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-221E53E842F2FA0A.json",
+      "role": "input",
+      "sha256": "223c31c2ff84cb5368ec36fafbb36b34744fc10b91bd1f6a421deacccd32657e"
+    },
+    {
+      "git_blob": "9e1631a18ef8420e763aa9bedc2e7fe81c895232",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-22C4F423BA3460F2.json",
+      "role": "input",
+      "sha256": "8d0f6abfbb3f7e5e08a851555ed2bf4d265d30e5ae0776fe34691e947aa22d20"
+    },
+    {
+      "git_blob": "f1c9f02c3aaffed3512a3299a55bd4890779a4c5",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-235747B3CE61FD93.json",
+      "role": "input",
+      "sha256": "40b72a2044c5fdc392899ef2754331eca6dcb18751f70c2e814f29449309191d"
+    },
+    {
+      "git_blob": "6bf3e28c6b2edc81bf23ef50005f63cb1427f136",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-250A1D22EB85DC00.json",
+      "role": "input",
+      "sha256": "462658cfec0f2afc46e4804acc34ba72087315db3477393121ff210871b15abb"
+    },
+    {
+      "git_blob": "9968f86c8a07b10499d2e61f7bf472f410b3095e",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-25C49697EA26FE8B.json",
+      "role": "input",
+      "sha256": "6b340969365d120314ee9985b12bb7243fc8d12bda23bf42f623be3ea4e57602"
+    },
+    {
+      "git_blob": "3ac5bf6d374dd93ed1309f05446bdee1072cacb3",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-25C8B63FDF14C45D.json",
+      "role": "input",
+      "sha256": "8275be48bb8da1f08e32ad98fdeeba05d30d20b1361364665fcf56957acdb8d7"
+    },
+    {
+      "git_blob": "222dfdca0183df2f07ad378cf5621ce26136af69",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-26495EACA4FBE89C.json",
+      "role": "input",
+      "sha256": "f1c79b573d73a741901b9be3aad95143defe487729b86059ada7ac88b0523438"
+    },
+    {
+      "git_blob": "1486980b76007209eddc0a599cdc2cf495fb8be4",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-270BE515C0F42DA4.json",
+      "role": "input",
+      "sha256": "dec9f63d5d7338dcecbfe46d8469172df953e1da4567fd1d6bc9e680f3696bfe"
+    },
+    {
+      "git_blob": "32aad53725066d01cf8a8a8e55869c8667b10797",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-271A5378AA092536.json",
+      "role": "input",
+      "sha256": "4caad10bfed9a8079d417a9fc9fd9cb401dc8cee0c63014f3506a3ece5a36e12"
+    },
+    {
+      "git_blob": "3cb4b2a4a56cfbd08d46762a5bd065aa39035998",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-271C11703DB7A3E8.json",
+      "role": "input",
+      "sha256": "98c4b30ebc2e1fc5aeb0dcd083f91c2532ca48498183e449c6458f96d0591be8"
+    },
+    {
+      "git_blob": "e46c5969ef1e92d835c69ef14fc80bc7ffd17706",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-27421B077900EF0C.json",
+      "role": "input",
+      "sha256": "7c7b74a7c119e1d22cc09929910f92acab190c9550fe4c73bd7a40069e9af099"
+    },
+    {
+      "git_blob": "2a0e67fd034fe29dad948fdfd366a99205e630f4",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-27AE626F9A7B1A0F.json",
+      "role": "input",
+      "sha256": "56f37b98d6b77fc91f8ce83653292bc83cd7feca499e7a18bb859408b57faf3f"
+    },
+    {
+      "git_blob": "472d5158d184480ee510b474ff5a5a86d909c5bc",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-28D5EFD046440C1F.json",
+      "role": "input",
+      "sha256": "49c5a36a8e9d68b171105dc0edbc0626d14b5bf2d4d149f53c5b5840e4dd14ce"
+    },
+    {
+      "git_blob": "a40902bdac6b7c5714d1e84aa497f2240f7a5110",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-29BE7FB6FAF5C72B.json",
+      "role": "input",
+      "sha256": "625a25f2d85c81815ef0421feb7ca006f945f74dab9ae5948f299512e18b6f25"
+    },
+    {
+      "git_blob": "501141484aca5e6e7eeed1b2c5440f891581ad5c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-2A4074AD220BC3A0.json",
+      "role": "input",
+      "sha256": "944d137ec7be96235dfe59c556e43e6f0d0bdb01a906d7fdcd77758cc766ae1e"
+    },
+    {
+      "git_blob": "864f48b27e411fd04e1de5d9da0a886cac719331",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-2B691A0AF7CB764F.json",
+      "role": "input",
+      "sha256": "5c63c395547fa9217eabac0808fed83571e21dd693203bbc6bee09ec8c90aff0"
+    },
+    {
+      "git_blob": "8326168fb387cd3252ea0808160be8a9d52e5d95",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-2B81C37A584D3226.json",
+      "role": "input",
+      "sha256": "6dd5ba85d966ac8059c19dfbf60ab73daf0940bd49387f8e390d9e06639e436f"
+    },
+    {
+      "git_blob": "92a570082a2c08ba19d92d4611c8b516e8e27812",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-2C008F9CBA2703E7.json",
+      "role": "input",
+      "sha256": "84276fa9e3f2d132badf2fd3775d4db54b9c50583df03247f032a1ce6add7d8e"
+    },
+    {
+      "git_blob": "ec901226f2d19e7d7752418feaf889eb878ba5fc",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-2C72142CF68268DD.json",
+      "role": "input",
+      "sha256": "f2469642cded920231b1b64272ae16cb41dc270eafbd1032ed02dc51237b45a0"
+    },
+    {
+      "git_blob": "21af4c8b14f12a29270031c95e16a3ea93e30e2e",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-2CE925FBAEAEE22D.json",
+      "role": "input",
+      "sha256": "217ffda0be1ef9cedf7eccdfee948ba3cfa485cce44e8b5a20efc6afeb7d6e1b"
+    },
+    {
+      "git_blob": "92712c870c5a4a8b22ada590fbed7c46c1a83d20",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-2D72F907A0405F48.json",
+      "role": "input",
+      "sha256": "4b76df58bf93a8c1a42453804285979d13115734d6dfe04133cf3f9c924319de"
+    },
+    {
+      "git_blob": "b6733eb7fc15e6eee41a7810c4928ee39e5c34e7",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-34D65B1BA8116353.json",
+      "role": "input",
+      "sha256": "84dfc3374be7e8787a25e02796c80e876e1806f4871e95379d55e3e47a27a1a4"
+    },
+    {
+      "git_blob": "70e0645f2eeaa21f17183897bae900d7da63a4e5",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-36A6FE4D0FBE5184.json",
+      "role": "input",
+      "sha256": "bce5072dc99eb796197a9842b506eb0d27630984128702368304f32ce396c985"
+    },
+    {
+      "git_blob": "9d441b0fb0c5e9af877fadd28741df0dee438158",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-36D1DDB7CD7204A3.json",
+      "role": "input",
+      "sha256": "605599878463741ce0b941b770fe3801eccd52cf53c08a4b1d48112399b65270"
+    },
+    {
+      "git_blob": "39705bfc8aaeeb85f07b4224148e8f73eab3c899",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-3A93E2FCA8EEC363.json",
+      "role": "input",
+      "sha256": "bae3bc34b2959dea6aa1cec949869e83a9dff6bd13371c4bcf848a638a38ad86"
+    },
+    {
+      "git_blob": "6954902f66e19bce661ecd5260cdcec91b350e6b",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-3B4323C39D97DB31.json",
+      "role": "input",
+      "sha256": "77502d952838bb712319afaee76ad47699591977105b1b3819edb4e12077e74f"
+    },
+    {
+      "git_blob": "02080e9a5017b5b7af1e2664b89ac5714cdc1cf9",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-3B9785C10C9D0F28.json",
+      "role": "input",
+      "sha256": "08aec53db10536a9bba3d44e21d1c83f867d65a0d770b0dc36530688a69593bf"
+    },
+    {
+      "git_blob": "c68213bb8917f17d451f9c23f553307d2f019dbf",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-3BA29E98C8EF4CD5.json",
+      "role": "input",
+      "sha256": "dd83904aaf12b7455d720227d86bad5a712d291ed0cdb297b9e07ca87dd9186f"
+    },
+    {
+      "git_blob": "77c3468a42a40a0cfdd8cb65f3ba002d6e1f26eb",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-3C02B94D2D5C2713.json",
+      "role": "input",
+      "sha256": "e3f0a6d5a2e039a27e353fc2a8e32e0430ff3bdd3c7249623e31afb258f3ca9a"
+    },
+    {
+      "git_blob": "79b72866079a2233345a0f2d746ed401fce1e857",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-3C06063059CBF4E6.json",
+      "role": "input",
+      "sha256": "44d3d49358a7f207d468d1c799592ec12a44a5ebfa7276e7fb45e19d4ff1ab1b"
+    },
+    {
+      "git_blob": "f2e163bce18d88a9208e8be4ecddb7406fbbf20d",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-3D43A52D6007570C.json",
+      "role": "input",
+      "sha256": "efe4025a583bc2051a7d0eff584322ca3b11121b7e13183455d6cf009981dfb4"
+    },
+    {
+      "git_blob": "887c0877d7e14c201795abd75847d028af931173",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-3E35AAF200D4F1B8.json",
+      "role": "input",
+      "sha256": "e2640ac0367694427a9f56762270ad16e1ddf33f768c9c48b39465b3d393e3b5"
+    },
+    {
+      "git_blob": "a71655e4cf3ca55ce0a3d176de38815291633620",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-408D087BDE74BFD6.json",
+      "role": "input",
+      "sha256": "de450bc8be8306fad2436a728c78dab672fbfe67249d6ccf7283f18dbaf74f7b"
+    },
+    {
+      "git_blob": "9c3212820e7e7b4bdb36daee94ad563d5b4f4be6",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-4099D34FF47F390C.json",
+      "role": "input",
+      "sha256": "4c65db4d025bf81572095586f5d3db9fb2f4aeea6bc8ad39e10cf4de199ad67a"
+    },
+    {
+      "git_blob": "b899caa022f2b328ad00ce6e55db2b5c7220704b",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-42F85F3AFA9075E6.json",
+      "role": "input",
+      "sha256": "4d10ccda51e6a13ec4638c9aa7b2a8a5a6cc6040142d9a683a0e6641b5ca77aa"
+    },
+    {
+      "git_blob": "2b24663ea1dff60815730c89edc0117bb6d37a26",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-43A286B600E12443.json",
+      "role": "input",
+      "sha256": "b6541df808b553dcd4316d6a5615c2e6a5f95ae26f7b000c9c019f52cbfb1aaf"
+    },
+    {
+      "git_blob": "1439e0bae5c0c54f04608892be36dafe3ee6d1b3",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-447423BC5CDE58D9.json",
+      "role": "input",
+      "sha256": "d597eaeea678726aff34c8ac14cf3c5f8da66a66888e158622ea9b2101e31f3e"
+    },
+    {
+      "git_blob": "51e96085d06cf4ecc38baf82d8fd1299f6438ee5",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-45AD0B1AFD7AABDD.json",
+      "role": "input",
+      "sha256": "c3f5fca479209dc961fa255b477e28c463e3fc7069920d5cba57f371b8a15410"
+    },
+    {
+      "git_blob": "208eed36a0336471d8802b30c59296c618b1df1f",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-45B6FDCC63EE27C1.json",
+      "role": "input",
+      "sha256": "b201152e81edfd8d9b1a14d85aaffcab22725d3b60f236da3d422b253f553826"
+    },
+    {
+      "git_blob": "930925dcc85b0d944a71becc26ef25d531725915",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-46BB66E9080A4867.json",
+      "role": "input",
+      "sha256": "3db3331094b8f2c1e868bf4ecc2d9a72634518ded763e3d7f024fb1139d0a7db"
+    },
+    {
+      "git_blob": "74e3c16da84cc5096fea3012d01f8fae4c965c18",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-4721F3B6A7A05678.json",
+      "role": "input",
+      "sha256": "ae3580e6f8d0383ff026c19abb571586d92885af0badd9d3c2e945740e13d65e"
+    },
+    {
+      "git_blob": "81f2a43ada8bd6b24d4af8de24a62663ea61818c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-47B5D5D377E25E73.json",
+      "role": "input",
+      "sha256": "aee1675dd77dd1028f9b9176d88f20f93982f93fdc327abab91455a365c41d74"
+    },
+    {
+      "git_blob": "4419513e2ab56193933985a4f882168f5b1f0830",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-4974103F85A9FFAF.json",
+      "role": "input",
+      "sha256": "0c9c01ac97e04f7052d8ade8669e9dd3d9bb3f77899f9b3d20478b8f9c695f85"
+    },
+    {
+      "git_blob": "7439de5c9e716b34a71aa64df80779773335e91e",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-4A215255610FC33A.json",
+      "role": "input",
+      "sha256": "028ccc6b3e76005e44ab7dee8c2eac2409776e53c2e1ae00aab96e2de67b1201"
+    },
+    {
+      "git_blob": "8a21ef0b3795c7cb2139200aac41b5760640d6f3",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-4C023817E6D73060.json",
+      "role": "input",
+      "sha256": "e1d3a5292de8e9f455dce7646a219b8762de4ec35078f15fe498ebc05489e698"
+    },
+    {
+      "git_blob": "b61703747a50d6470d023cb4641f80a63fb32f62",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-52428A429FFC7994.json",
+      "role": "input",
+      "sha256": "7eef37987bfb32f1bce3cd24769a73944473ea458306b6bca0f6b59f5e63f16d"
+    },
+    {
+      "git_blob": "dc85948c9ffe4d37c8063c1b87d92e351c4126c9",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-52F597735B3A86CF.json",
+      "role": "input",
+      "sha256": "db9ac4c29b3558fff279bfa33bd520b15dfa05b9836da4fc10f9963990b7c87e"
+    },
+    {
+      "git_blob": "615b4f68e32bbdb30c18725cd52cef1181c1acda",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-52FC0E1AB5B92518.json",
+      "role": "input",
+      "sha256": "55fdac19a509349e114754c2336b25502d37077e0f9b3dd6c5bd055b11468d99"
+    },
+    {
+      "git_blob": "0d9cac919e59b1adea7b7e1726a305f7a049e7a3",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-5444DBDD84C26277.json",
+      "role": "input",
+      "sha256": "0b721dc78d3ac214aab2d7cd862431dd8852abf311ca9670bc2844ceb3455c3b"
+    },
+    {
+      "git_blob": "298331c2259d90f302169d000f4ce5dbd19c4e0a",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-54A32A0D99A87C26.json",
+      "role": "input",
+      "sha256": "2b7abd9dc4ebeb280afe8438c60a2ff1911459af716a820f186ecb744c1ff5eb"
+    },
+    {
+      "git_blob": "fdd537986031b5e7414623db144cee8597f23454",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-557C85CBE8532306.json",
+      "role": "input",
+      "sha256": "eb312d4e4b6ec0a35ccfaf1d7f1bc96685eca27be7a70add5f55bd0999e609cd"
+    },
+    {
+      "git_blob": "ebf8320ca16edcd88ead9fb74e45a88fcbe5dc33",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-57A2CD2AD4EFD4FE.json",
+      "role": "input",
+      "sha256": "77d08054fa82c5ea55fefaa79ffc65120246253600d66ec37404453c39905bc2"
+    },
+    {
+      "git_blob": "97e46ad9186aa05fac1dde73fdd78e79b4a67b33",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-5806317F8930CBBF.json",
+      "role": "input",
+      "sha256": "0480df47ca5e75e43822adb28598e79c81e68e25d8c94349927d32623d021e60"
+    },
+    {
+      "git_blob": "2512bb48e4a58d7fc5459f6dd34ce87d9f65617d",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-59F4CCF2C791BD5A.json",
+      "role": "input",
+      "sha256": "c6ca75955dbf6aea8f4c81a24fb76a95af07ce5fe462d5335492b60970d6338b"
+    },
+    {
+      "git_blob": "de4f41cc2164c561cfc6319505d4184196497d5a",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-5ABB4E4C5F36EAC5.json",
+      "role": "input",
+      "sha256": "ed37ea214112fe9f3e78e5045dc233d868890de771d5a403800610b9fe5e3fac"
+    },
+    {
+      "git_blob": "566093a57070253d87e4376cdb3eb024f9b93e46",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-5AFBBEB16FB3B55D.json",
+      "role": "input",
+      "sha256": "1f281e8bd43d4f2518aa03af22504c90d4370c73fcccd5f1e9ef13725e0a0e2f"
+    },
+    {
+      "git_blob": "77f837b62432dbda5bb66fd54afd81db8269639c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-5B29A268ACE3D8B2.json",
+      "role": "input",
+      "sha256": "2ad8eb642e5fd84a0a85d2046d94f5531cee8c12752bb914a14a5e3915a03f26"
+    },
+    {
+      "git_blob": "cc7afc55a9178c37e7503e86c3ff943b06d4cefd",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-5CB4C2D1EF8068B3.json",
+      "role": "input",
+      "sha256": "6fdac2bcd03729ff901f5d3910ec964656a7441b270600588e5b0a36d6ad3729"
+    },
+    {
+      "git_blob": "fb5a05005037edda93c902fea076e40268718032",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-5CE8C3740F88D112.json",
+      "role": "input",
+      "sha256": "cb93fc91ece26ea74edd2d80eb3bb286165aaab6f2a329a7c80915c013446c38"
+    },
+    {
+      "git_blob": "22cb2583d86002e2221b0e3b2e1f2d60bd863fa1",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-5D09C09478FCA6C3.json",
+      "role": "input",
+      "sha256": "1405da11208c1954e1ca16858c0d337d7ea13b16dddffcbf31790885736068af"
+    },
+    {
+      "git_blob": "5cf08a58b615a75d7ec0147066cbf832b768a6f0",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-5DEF265C47FF50BD.json",
+      "role": "input",
+      "sha256": "e321c4168af1cad05cd230d87d821e43a24a0020570da3c83ca31c64b15aea51"
+    },
+    {
+      "git_blob": "ab3492d701e1de03143d8f5a8412da62b3dbc9f5",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-5F74F50A4D1CFFB9.json",
+      "role": "input",
+      "sha256": "d019b9242d5b5f3b7c5996daa1cd70cb4e8ad048d3ad60ce4b8a081d560477af"
+    },
+    {
+      "git_blob": "97fab387dd25d94919e6ebaa1c637bddafe65d0c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-60A753B6C24AD967.json",
+      "role": "input",
+      "sha256": "1f84c239b653ec2c3445357950c4e7d711a9f406f99aad20f2a852badb6dcff9"
+    },
+    {
+      "git_blob": "7aa03d74b9deb6b3fa48e393f6020d708f0708c9",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-627977E3B36BB1D1.json",
+      "role": "input",
+      "sha256": "349cd4b5b7d84a13c78a22d312613ee19ffd6b7fa38cda02c68522a505afe678"
+    },
+    {
+      "git_blob": "833481e372fdd7acc6cc3bc1979dd407e6c37ec2",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-6388AEC37A76E8A5.json",
+      "role": "input",
+      "sha256": "b09aacf592cb52a33b670769f7b1b78f52e722f247f50b1b0ace67387a491ba6"
+    },
+    {
+      "git_blob": "08b8311d6b4f73db80bda3e6e2bc5978c3ccfc92",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-67ABF5BA73DA314A.json",
+      "role": "input",
+      "sha256": "ccfbe89e05b06043fea68aefea9de94cb4cb11f0df497858272fb4714781a910"
+    },
+    {
+      "git_blob": "b8383fc237b38e61ada3129b9b99755ec4ce90d5",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-6A2D58C662F0AD22.json",
+      "role": "input",
+      "sha256": "1eb54c7127ff2c7d568e9561b21698b064017d483deab69a946d93357381103f"
+    },
+    {
+      "git_blob": "643a826a1a4ef6e4fce35e451af6c5d2863b2b67",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-6A6DF0F6FE2E197B.json",
+      "role": "input",
+      "sha256": "319bfdbe656b20928b57d894d91c47c0510988650bb5ea418196ae36a407c99c"
+    },
+    {
+      "git_blob": "a3c2f77d45b220995daa2faff468c650e898e9b1",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-6B777952DA05AA91.json",
+      "role": "input",
+      "sha256": "0334ea27662435e0328e34d249b9e3da96cdc70573a5fb5f1e4218848f247819"
+    },
+    {
+      "git_blob": "e98b283275f215fc563c7f76d0b16c3f089d4132",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-6D4E72D5F44BD3B5.json",
+      "role": "input",
+      "sha256": "8820799a5fa90350433c9437e9547d0e8d8d2aaea017b5feb0c0fd0a8d44ba06"
+    },
+    {
+      "git_blob": "92353e1d0f96cb4666b2458e6f8ade580433d2b1",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-6EE8AE8D62EBEE84.json",
+      "role": "input",
+      "sha256": "d968e1b92856ba2670bbae97f8796cf34c1bece95d4b77e8e55872416c976888"
+    },
+    {
+      "git_blob": "a6b2cf363c30cd211db2918d23073ef1db8c2203",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-6FCEADE5E03529B9.json",
+      "role": "input",
+      "sha256": "dbdd318c9f0ebfadb83944a154765d921ed49b1cf7ae8f724e088d7af691b0f9"
+    },
+    {
+      "git_blob": "763d61b2557d67d938098c39ffb129477b18d67a",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-705859C4EEE60979.json",
+      "role": "input",
+      "sha256": "fd69430740a3c91633408a01a63b51d0ca0005ed33f9af410a6bf8b5804511da"
+    },
+    {
+      "git_blob": "3d3c84bb2e48510a84e8c94c160e37b6a979a870",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-70F4CBD436578E05.json",
+      "role": "input",
+      "sha256": "8d20455c2470dca2d73515e54f31761750fd6614e98fef21b0cc4fbae96e6dde"
+    },
+    {
+      "git_blob": "097506935275406b42d7899a167dae3708d5517f",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-72D912FDC3E4BD89.json",
+      "role": "input",
+      "sha256": "1421889812fb8394d6ec6103d885c4a4ee6309b73e3a57e987225bdf6fe6023a"
+    },
+    {
+      "git_blob": "236497fb6c7b103c7986229114eed2fb8d178c69",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-72FD411A1EDA5975.json",
+      "role": "input",
+      "sha256": "7551e48eb1bce1816373cc0cdc90e92462bf11241b7c9b8237a42051933b4f7c"
+    },
+    {
+      "git_blob": "c3f71965c3f76cf4cd01112c5611451f21fece01",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-752400FFCA417C05.json",
+      "role": "input",
+      "sha256": "13c3b403a7e148613905566f430fd02901fd437008cb7a634ab6ea1f28e07f23"
+    },
+    {
+      "git_blob": "9a022c9cc146306956bbe0a205417d7a7db6dd1f",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-75872963506479D3.json",
+      "role": "input",
+      "sha256": "2c7a11a053130f0265ac07aeb3270fce20c4439b30f2fa0caf2d1311c05a7f97"
+    },
+    {
+      "git_blob": "951d2f090d25d55a28d709f6a150fffbb247c774",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-758951D8475CB850.json",
+      "role": "input",
+      "sha256": "88a2fc2651ea780cc0455eb1788bf25cdc74e3eb6f840a93d29103b48b2e8f86"
+    },
+    {
+      "git_blob": "b319f74f2e934850dff05553bb3af26f41d6da7b",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-760FBE9B00BCB295.json",
+      "role": "input",
+      "sha256": "432ccd681cf334dc3ed6c6b87355b65a57212c7fc258e710c6b57265a66e66d0"
+    },
+    {
+      "git_blob": "4cc2917e27dbc1ad921ee8e109c0d34f95d5e79e",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-7690E49A646E53D7.json",
+      "role": "input",
+      "sha256": "108946fc935544b3235a449b4d9a9cf3b56db318c68125735e0a7e3b931048ad"
+    },
+    {
+      "git_blob": "83ef359b3fb67a459914f8b0dec4153ce0b1ff72",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-785922580F81DB7B.json",
+      "role": "input",
+      "sha256": "c27520056cdf8d519df9c28a511a4381b4dd93c174466bad99ae602f8120d11a"
+    },
+    {
+      "git_blob": "53181ed5102ebfdb43bbe13dc35f1e53f9db00cb",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-79AF4BB7673E9324.json",
+      "role": "input",
+      "sha256": "b8367340ffdcc2f14d270fb9c560aa174413aa2a0d63547d95d07d8970c3e877"
+    },
+    {
+      "git_blob": "93bc574d14307e2143d86efcc96a5167eb5715fb",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-7A2FF2251C1604F7.json",
+      "role": "input",
+      "sha256": "a85f1e30022dd8229159af2b99b90f5a2cde25bf2caa66ab34e7f80c2e4120cb"
+    },
+    {
+      "git_blob": "1715f4816d5231e3f1aa8d0fd77f5d1e362571f4",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-7C37293DD5A33613.json",
+      "role": "input",
+      "sha256": "e6e95cfbff0f7242c4d56a7136f489b2b95c600f37f0639c9dc32e8969b06f23"
+    },
+    {
+      "git_blob": "e26dcb2e379c42416184484cc4c9b9210446c726",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-7E66962B7373F490.json",
+      "role": "input",
+      "sha256": "73434fca249c454e11b865668715ef5648d2f9e72336e7da3e3d5b6ff01b2ce1"
+    },
+    {
+      "git_blob": "e7acc5e5850827dcc6189095b158e57cf1dc049a",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-7E74C67CD6B5715F.json",
+      "role": "input",
+      "sha256": "c1451ca2a567c07288fa4a5dfd4507262412cce39ae34b21c0250b89286f2a41"
+    },
+    {
+      "git_blob": "06c231ee29f4dd549edcdefa91ef7c376702f145",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-7F5806AD330A5BB5.json",
+      "role": "input",
+      "sha256": "3b0c1d77a5023d593c8afa8921844c8c543d6d59116c0669e1e4dd69f82e1be5"
+    },
+    {
+      "git_blob": "931729ddb5888b35479f1ce0def3c4c6116c7ea1",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-80BF681547648548.json",
+      "role": "input",
+      "sha256": "3304ffe6da9276d0c487a23a58f85301ab4d89e0b654898c1e881e05368c7a2f"
+    },
+    {
+      "git_blob": "4013fa3113053f9507a6b9353e0256be59915846",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-8189127C05BAD1F3.json",
+      "role": "input",
+      "sha256": "90ebbf21822a675e1ff516fda5f2d155d5eab1ec9a2d9476531425bfe829b08b"
+    },
+    {
+      "git_blob": "5ef1cc5b71f7c4c9ae7b0c2cc6cc2cc040231a38",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-81E35EE47AE13B52.json",
+      "role": "input",
+      "sha256": "222c44f51ca45f60d5006c77200d8eb6f52fcaf3957712ac67592055bfe56531"
+    },
+    {
+      "git_blob": "1ae5fbf4750b610cadd643417944b1422aff8778",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-83B0831E1769F5EE.json",
+      "role": "input",
+      "sha256": "da7a4def9a4010bf6b23d597f2dbb6af051ba7c6ace2d495198c28e487bc3401"
+    },
+    {
+      "git_blob": "02b67a42f28d41537ab94d630a8216fd7a647477",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-83DA4382AECC182A.json",
+      "role": "input",
+      "sha256": "22efa9f138d07ea1ebc48ff9065ce5c025b1035b7f11cee4b0e92fa82c43ef41"
+    },
+    {
+      "git_blob": "a6c2eddb95ed7c61956c51f56cf634058e12153f",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-83EB1ED0D0EF7A29.json",
+      "role": "input",
+      "sha256": "643083f59c95f46ca4ce468283da20019ab4286957f272f8a8f044dd48271712"
+    },
+    {
+      "git_blob": "7e6daaa2698da22ab8b7702fd312fe6cc5e285f5",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-846A3802A78B6EDB.json",
+      "role": "input",
+      "sha256": "2d35549ff52d89a1816ba2239a71c250e68e73cd200b197a12f6f3c60272f3d4"
+    },
+    {
+      "git_blob": "637129b4b12d67a55d245b033ab9e468e295ebf5",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-852062F3ACC010E8.json",
+      "role": "input",
+      "sha256": "fc3b961e31d37f93e26819ef3ca27edb72454b10f4863855158a207f157dc388"
+    },
+    {
+      "git_blob": "2249e62cc2b132a6974a69e9899999019a84e37c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-85429D9A5A76BC51.json",
+      "role": "input",
+      "sha256": "98130dcd857a6b88b8f79416c28ab07190c29227072709ebd31a4ed8bb087be4"
+    },
+    {
+      "git_blob": "cc9b68eac977978603b12c8b2b84985e67f629fa",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-85E379FBD43855B8.json",
+      "role": "input",
+      "sha256": "740acdf6176c7a8e31c0348c11b0c2b074d29b4e839f67d532d181ad220bd61d"
+    },
+    {
+      "git_blob": "5963a2ae207898a6c15507cdea7ef5b11f7c0a7a",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-86119FAFB3BAB5CF.json",
+      "role": "input",
+      "sha256": "d0c60ffae52ab5e06a5066b0e5f3291f6ac498c8950220607644d04125c9c5ab"
+    },
+    {
+      "git_blob": "d2cf7d949b2b7a9b8c0bbb470ee6b2db0ef69d2f",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-87749CBD34F40051.json",
+      "role": "input",
+      "sha256": "e5a1a96be427f1cb19d2b9f723ae537730dc9c64b82a70c04564db5a4ca02601"
+    },
+    {
+      "git_blob": "4a3ad769c2cec6134c50bf3608cba4d208eb9592",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-87787CF06245A052.json",
+      "role": "input",
+      "sha256": "031a6d7dba4ca761ffca38dbc0637c6f64ee32e6378c4dc4257bfaaab1152dff"
+    },
+    {
+      "git_blob": "8b3667ee8a0c43e3a70090cf36fc65c0e006c94c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-8881E77B8362E10D.json",
+      "role": "input",
+      "sha256": "edbd3a6d7e541a481b8e4d1f7f1611b4330856d375ba4ec75c7fce07bdb02d6b"
+    },
+    {
+      "git_blob": "25082fa55c3df5ac7a32454d737395aff6882afa",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-8AB4FC41002009C4.json",
+      "role": "input",
+      "sha256": "52f345cc162d0a352efde17006ba1d995a02d0dbf8c27bc931d2739d1cbbd530"
+    },
+    {
+      "git_blob": "28f52d71db0fbd0a06a120a3729ab5be37f57cdf",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-8CA3E8EE253553E6.json",
+      "role": "input",
+      "sha256": "f38d6a839263fd9d3184c0a24b808cc3e18b699b8891cf355e682c9da8a3f768"
+    },
+    {
+      "git_blob": "40fdc0003a63297b468532f19ee9408af8339605",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-8D751D042FDFF849.json",
+      "role": "input",
+      "sha256": "12c2d92985a63959f7d3eb9d5b8ad97a0ce6bf9a985d69536617b77ee83f1dc0"
+    },
+    {
+      "git_blob": "f8da99489117115d852f21d2ba01c0e778b8f129",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-8E394A2437E4AE12.json",
+      "role": "input",
+      "sha256": "bf12a079982511d46c31fe44ca1977e6cc5b98348633798bef085614bf89add8"
+    },
+    {
+      "git_blob": "a3c58bd9bf463e4ee50a6bb55fb3338616038fee",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-8EAFF12FB9CAEEC4.json",
+      "role": "input",
+      "sha256": "0f61d379520523342134bbe366c19c57c2d718108ecc311027ec9acaa8acf897"
+    },
+    {
+      "git_blob": "c1a459e3a1247623a8fe95404b0b5bfe510ea598",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-8F1C2321726BBACD.json",
+      "role": "input",
+      "sha256": "af47ca949b08e13975ee38d2f78d319a37f165f86adea9f9d2e2e4c3c3ef8786"
+    },
+    {
+      "git_blob": "1e6acb3e8009da9e6b41bdba19080a662876e4c7",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-8F4E4B916165F52A.json",
+      "role": "input",
+      "sha256": "234d7f7d9ab05514689d73c405d72bdebe539856a6c45dbe1d0f7175f2792c03"
+    },
+    {
+      "git_blob": "73832bfa5becef5e79bec45bae05b043783e4703",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-8FD77D9BA8DE5ABD.json",
+      "role": "input",
+      "sha256": "f87b27474abd9319e990b483eb581c25b98bd39ca991c7500ab85c2bf9e6bc3e"
+    },
+    {
+      "git_blob": "3b98a053a58e30f75f8b3dcf83a99d589fb6f702",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-90243A4B14B77597.json",
+      "role": "input",
+      "sha256": "fb59b9921d3b23ed8ad326bbb8115741a513eb6d8d2cfda0bd4285c5c2ac5d33"
+    },
+    {
+      "git_blob": "4358b870cf9edaf72967dbc4f5d3b025eac02a2d",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-947EDEBFE7641614.json",
+      "role": "input",
+      "sha256": "9cfa3af23ae1bf9c0824ca9aac7a96962a61e4a91ef8c4ac67ed6d49986c1693"
+    },
+    {
+      "git_blob": "57e07f283ed2cb18319934f8892b9a8a8aefc62c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-94DFD75F529FC4E1.json",
+      "role": "input",
+      "sha256": "dd9015e577dfdfa812c195a9ae811fcd2bff16d4eeffc4ea89d5d77c83c738bd"
+    },
+    {
+      "git_blob": "a9aa5a133f79ffe0fa454a5543f33917167cb3c4",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-977757E1503EAABA.json",
+      "role": "input",
+      "sha256": "836bcf7d406d88e0c024e7e1c6a301f0b0ca76a2ad28663d5449eb28c74ebe9d"
+    },
+    {
+      "git_blob": "b197ef878cd4cb7396172cee1da0da8c1f5aee5c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-99BF9A3CE82E2EB7.json",
+      "role": "input",
+      "sha256": "6ba9cd7daf399debec5d8600c9199ce985aee37aad71b3b7146804bc596bb88a"
+    },
+    {
+      "git_blob": "bd47cbe98efba65037bd1ee619a35f00b3528edb",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-9A2514917B8C57CB.json",
+      "role": "input",
+      "sha256": "1fe80c93d986b86727d607f4ad33da831426d86b841ef46271d21110b179c848"
+    },
+    {
+      "git_blob": "e30317ac91eabb99a49185568fed122eebbfdc5c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-9A4D69CF0318EC7E.json",
+      "role": "input",
+      "sha256": "5862b38806a22ecd70baec78f034561507fa027e48596083ec52ad9a6f560167"
+    },
+    {
+      "git_blob": "66fb520f008f6df1bbdf95bd7dda0f33b52c9812",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-9DBFFBBBB5DF7202.json",
+      "role": "input",
+      "sha256": "80b32f2c54829874e706e05b97088ca50c925a2e755f4d18a287a4ca1cdc22b4"
+    },
+    {
+      "git_blob": "58bc780ea75c2e5043d6ee4083d4cb07de24b3cc",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-9DFBD75D89960156.json",
+      "role": "input",
+      "sha256": "7f9db420474a5266daf52521381b48d58fab4259b3b5b4483570a2ebb2fc5ff3"
+    },
+    {
+      "git_blob": "3ad70c7e755b45c28382e57f9c3029b3048c2a61",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-9EFF45EE38F6BF82.json",
+      "role": "input",
+      "sha256": "038db6319bbbb15f220e822df77b2cc7ecf2b4d4f4894dc5b8aee8a390f7ae20"
+    },
+    {
+      "git_blob": "0799951b242c4e607c660c2aa8474a2bf20fd491",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-A0A6D3B0F05409CB.json",
+      "role": "input",
+      "sha256": "048cccf60de52bef8a61c64c2def4cad5318d21d0c3d9b55a377765a15d86680"
+    },
+    {
+      "git_blob": "899dd48da339d0c6978e5dcb085845d7d9d203a6",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-A1D62DF171557C32.json",
+      "role": "input",
+      "sha256": "774bf2aa0261bf01a54fd08a0b84206576922e39011b1b963f18197f71a14d91"
+    },
+    {
+      "git_blob": "b93a9b97d3bc3102d303c93f13983914da6e69ba",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-A2C8DAC10FD94053.json",
+      "role": "input",
+      "sha256": "ce0ea96de30475c64553c5d0bcbdf6bb75053565e457dbaa9c4b42461084f1b5"
+    },
+    {
+      "git_blob": "22abc1e462d644c17fda0b0c97b6f1e3252ae1ea",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-A2E65913534A3A14.json",
+      "role": "input",
+      "sha256": "64584fb2bef9c909d2b56889433e1535ccd4333a6d61282e830b70e69572ad69"
+    },
+    {
+      "git_blob": "91faee3c85f5e6737f6ead47ba2c4a0f8f4abd9b",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-A3F34080382D791F.json",
+      "role": "input",
+      "sha256": "ae70508bfca6a3a6c7496da54449d3b104c4b644613e727487f1c911b27b2c84"
+    },
+    {
+      "git_blob": "3e7c11d7189c0b878f5683a259561c6cbbfebe30",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-A5203CAFB2CF6311.json",
+      "role": "input",
+      "sha256": "058b6c74b7e7b1c8d0d6e1d596456636bb00363922a54d876b11034df3238861"
+    },
+    {
+      "git_blob": "68d43d65323c4de675a8e993b9426acde771c1cd",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-A72AF343B4197D50.json",
+      "role": "input",
+      "sha256": "b48f271063312cbb90cf9cfd8350c0278d9fadf8ca12a139152186dfa7e9e2de"
+    },
+    {
+      "git_blob": "d38f8c16cc3fa574a30999b917323e4ca8c32872",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-A7D6F4B116C2C3C9.json",
+      "role": "input",
+      "sha256": "935238986f434b8d106b904f00abf2c4b7f1afe21ede2b289cb6ae4d05697099"
+    },
+    {
+      "git_blob": "2499df4e8b992f5a2c053116d4f9d19aba9756b4",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-AA4218D755BE76B0.json",
+      "role": "input",
+      "sha256": "37388a0d392763f2a0ead775cbac958a4628c511d59e338432c359283421a149"
+    },
+    {
+      "git_blob": "a30922000fac89be773d315bfdebcabd486f4d52",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-AC157610678935DF.json",
+      "role": "input",
+      "sha256": "5b514016d7a134a058e69e6d1f436e2e25f42e557d0c128940abe1e2b0ae019d"
+    },
+    {
+      "git_blob": "416dd5e23182a5f361684329250f78c2faffaec3",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-AD466944CD5DED9D.json",
+      "role": "input",
+      "sha256": "8d5d4f9ff12380d64601e3360f49177746bbe8f3bfcdb0d6d4429bcd4df54b39"
+    },
+    {
+      "git_blob": "16b4750347d55cb84fe0cae08868cd4d36105241",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-AE67F47C16A36385.json",
+      "role": "input",
+      "sha256": "f9fc649e5b16b2e4af992d7665d0ae4632d2fef7001d58f99f8fd4518b5b3a6c"
+    },
+    {
+      "git_blob": "40fc89abc84b4cc2001646df1ec92f8240012695",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-AE88FA9F6EBB591C.json",
+      "role": "input",
+      "sha256": "24197ec2b3d7d35f508927e9b4dd290c8538a4282c4479c7f5a10369cca235f6"
+    },
+    {
+      "git_blob": "f95886af591a14913a4d807635d7824e3e76c130",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-AFFC9303A62F043D.json",
+      "role": "input",
+      "sha256": "835c81d4a8dac33f1f2ea8ffcdc9fa3046d95fcb66afd530a5c3b8dd4a807af0"
+    },
+    {
+      "git_blob": "39c49c36fecd7c6e5df36162462ce1c8a36ef47c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B175246319F940A0.json",
+      "role": "input",
+      "sha256": "c5ffd4363848929c926433288adb1988b0d64892ae2df9e4fa6302affa469b5f"
+    },
+    {
+      "git_blob": "fef25254b8d0818b22b739347ad02bc16a89739f",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B19F399B9B84BC31.json",
+      "role": "input",
+      "sha256": "150f41635c0398abd30ef326911011b6c33a56d19f659855f15f10b369f21558"
+    },
+    {
+      "git_blob": "5096243a223751be9c73771a6d6884c5a27d5c2c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B1C1A94D2E2DAB45.json",
+      "role": "input",
+      "sha256": "8d775082deee0f54c5a23b380ae8cc62f9f491b13b96be4854c0d417d69e31b8"
+    },
+    {
+      "git_blob": "dff920f005c43fabccedbcfcc64fa9434a52dffc",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B1DF95E68852BE76.json",
+      "role": "input",
+      "sha256": "25f959e77bee73b9cebebf1157dbc6764c3ffe2159dcdd349e71d785613316d4"
+    },
+    {
+      "git_blob": "0c38617b4d4c7ba6a503ee8de5e6cf57ee4dee90",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B2197BD20AC6C990.json",
+      "role": "input",
+      "sha256": "219cb2f58e2827aba67cb4733bebc0cad8e6e4a6c9c5829b69a15726b727b70d"
+    },
+    {
+      "git_blob": "88bcc5bc018ee1beec6f8d219dede3634408fb6f",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B4A89EBC4B7C06B4.json",
+      "role": "input",
+      "sha256": "d810d1402ca8647a40b050026a8af2536e515fd66e7a812225bee31726ced6ed"
+    },
+    {
+      "git_blob": "b3ac58285e417ade92675d101770ac04f544c779",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B4D47B5D68E514E1.json",
+      "role": "input",
+      "sha256": "3c66b664b58f57b8d36b64c641101e58506d52063a374a31bab49ae553133842"
+    },
+    {
+      "git_blob": "11b4f2533dbb6adade02c66ad1ef7f8153a28bab",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B5255877383A4952.json",
+      "role": "input",
+      "sha256": "24453a85c47f81ede6c030f5002ccb58623947c0d6990b78010310370d80e0e6"
+    },
+    {
+      "git_blob": "4b32dccfe0c96dfe6f890e6a877666131a6e2b8e",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B603B75EBCAE1C6D.json",
+      "role": "input",
+      "sha256": "6cedceadd6d522847de9b3752d6190fd1fc74d429adcf97191787bceec41c795"
+    },
+    {
+      "git_blob": "52d04def8ff5cefcf05f81d6fbd94261febcd58c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B7F126F5A66862D9.json",
+      "role": "input",
+      "sha256": "6cd19e32012b19f7f57d43fa81820e0e361b9f17fe6c95a708a0e01d1396fa3a"
+    },
+    {
+      "git_blob": "8903b4bb804ece323fe83f6acd4d06cee65bb6a6",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B8062CA51A6C65BE.json",
+      "role": "input",
+      "sha256": "9d9574eb06297f5cb99163b506abf328eeda70840c0a02674803e0be69bf591c"
+    },
+    {
+      "git_blob": "547b07a8b5d265b61d20a2f75c8e77c8708f78b1",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B82957EE181EE98D.json",
+      "role": "input",
+      "sha256": "654bb9993f91d24f43e1f52be221b628263d496071bbc8ccc457c24d84d06b6d"
+    },
+    {
+      "git_blob": "e183d2b81de9bd16ca319dc1a1b4f1ac0cce2965",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-B9355DBFE4C77F79.json",
+      "role": "input",
+      "sha256": "fca8d0e6a7b043671195b45b61926fbb01331779f5c07386fc77cac38dc51a37"
+    },
+    {
+      "git_blob": "7e18575718797683eedf29b6d713578003f1b0e2",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-BB11109ED8A53E1C.json",
+      "role": "input",
+      "sha256": "d25db95c16c44eebee6a1e796f3a43ae12699fa5016146f4815a6330ad73b81f"
+    },
+    {
+      "git_blob": "6cd9aa2587c7e8b1531f8ac0a216f7267e381ca7",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-BCC19F0CCCC61847.json",
+      "role": "input",
+      "sha256": "1f776a797bd49bd5d9e74df0f823ca6e67ede4af1084fac1fd71b62b278f2bd3"
+    },
+    {
+      "git_blob": "4dc3d7e215db27bde6dee3f03b657661fb78dd43",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-BFFEDC486DE05B2E.json",
+      "role": "input",
+      "sha256": "702708b3db48151691bfb476678f439da3d216444a0c002614bee6d1a9dfaefd"
+    },
+    {
+      "git_blob": "195e1a17ecab72fa19c094b95eacdf039e9a0157",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-C01820ECFF010AA0.json",
+      "role": "input",
+      "sha256": "1fb1deaa05fca7f4b7a959aff49a6fb2e1c313529263cc9510329df44af243fc"
+    },
+    {
+      "git_blob": "eae279c774ed5b36bd87478d5705d76cb108de3a",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-C09B5EE0DFD8F831.json",
+      "role": "input",
+      "sha256": "fa2c7cc310953e0fe09236e0ed36e64e812263f1ca3d294364407727a6e5fb8b"
+    },
+    {
+      "git_blob": "60393d9b9b77bde32c159821adac8d235e424325",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-C1715756A13F2D51.json",
+      "role": "input",
+      "sha256": "04c3087030d748cb097002a342d30e4abf5c59f72c4702671d5e361b27dc9ba4"
+    },
+    {
+      "git_blob": "13d2f81f85b1f5fdaa34530421e4d01a2f0beae1",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-C2E35253BDC9CDE4.json",
+      "role": "input",
+      "sha256": "45a1ac5c038cd80da841fff0094c153f65b758cf8394520f90d4e616d4d29c59"
+    },
+    {
+      "git_blob": "c01aa914db9ae2edd4d27777ad5466323e641e3f",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-C35B363AD977AC4C.json",
+      "role": "input",
+      "sha256": "da80d42dbbd9f42a4e6084f5342999afc335deeb93acad74ad5f09b3c915da99"
+    },
+    {
+      "git_blob": "d8a228371bec1bd0546a157eb6f29947db624ca8",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-C3E955144CC49D57.json",
+      "role": "input",
+      "sha256": "3fb70bc27cf4382b893aaf9936f844bad21479cbc3abf297056c1aa38313373d"
+    },
+    {
+      "git_blob": "01c3baf2d0eee0844ea852accdd30ba3ee8a71ba",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-C4717E34966C78C6.json",
+      "role": "input",
+      "sha256": "03487e13579b47378da865385b8fce771e5e604ef2f0eee3c49d8cd1e30db1f4"
+    },
+    {
+      "git_blob": "af19b186ac70fe5074e8a8d112c61cb2ae865b97",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-C4BBF157AA34C1A6.json",
+      "role": "input",
+      "sha256": "5f3f83dc9923dee12f24113c212d508f0d8a94ad1d6f6063c3738a564d884c3a"
+    },
+    {
+      "git_blob": "9b568b321c41bcea2d6fbbaab419138e84b3f14b",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-C62FC1BA751C40C2.json",
+      "role": "input",
+      "sha256": "79a727d19248be820472637d477f593330b05176e899ffb56a769e8d06110d1a"
+    },
+    {
+      "git_blob": "f3831d48e8ee4a0ea5726746ffcdd96b08bbd237",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-C6D949048BADE152.json",
+      "role": "input",
+      "sha256": "39f01c62a3bfd500c4d83bff1e06d7c1c52a486fa416c29e2f8e2a2f094aedd2"
+    },
+    {
+      "git_blob": "43752434e2d05b622bd503aa16e74846aa2c7777",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-C9F5C5279C273FF4.json",
+      "role": "input",
+      "sha256": "187706ca8ca2eca5da864ecadab3dd455a95477e4160b5b26fab2fd99b705db4"
+    },
+    {
+      "git_blob": "00ab7ad209dbb762a5490107dcc6c2f510759b8e",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-CA6C5B478FAF3599.json",
+      "role": "input",
+      "sha256": "00aaf4880a4ab3a9e5925ff96dfda871c69bd0132d0856a3c86713df2907b7bf"
+    },
+    {
+      "git_blob": "a56e932cf0f7a1360365475544ff1b93de97c1ec",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-CFA342BCD77818C8.json",
+      "role": "input",
+      "sha256": "257f88e4416cc7426321b7be9e3a5e8a6e71b73c98d8532dff160e89602d34dd"
+    },
+    {
+      "git_blob": "3a1a902e457d9588321bd47ab343717c60a18f69",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-D0531A1A1C23B788.json",
+      "role": "input",
+      "sha256": "d995093c95aacba98d7d3dc8a7fc0679a59cc754ca0df11d28ba8afa38ec8984"
+    },
+    {
+      "git_blob": "57392da907c59782490e2f451c0cb6a09a9672d8",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-D06C7E59414CE22A.json",
+      "role": "input",
+      "sha256": "a019dc390c1caf9a60f6132e8c2f597b1e1371d5d82c9d8936c5523b9a456a4f"
+    },
+    {
+      "git_blob": "449317e51266a21fefc0174f06fe376e082bd364",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-D1B4698AC5248FD9.json",
+      "role": "input",
+      "sha256": "99a54ea5ed97eceeb4042f1da0fa29ec38319082ad2a032e3c5a68b9053306c5"
+    },
+    {
+      "git_blob": "25d9936826d2fa23a43637d944b04c30bada99e6",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-D1B74EAE95ECF76C.json",
+      "role": "input",
+      "sha256": "6c7aef3ad535cf016128156335b5d185deb52e373adbabff51f4dbd72c0aec79"
+    },
+    {
+      "git_blob": "e27362e3e2adb1f477d45cd15020241f25068ad9",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-D23EA94EA67558DD.json",
+      "role": "input",
+      "sha256": "edfe40111514f2d92b76fa8bc49cf83eb9197d042ee8f56f0e0e82f32512f272"
+    },
+    {
+      "git_blob": "93c69da7161dd99ca767bd7dc09c2fcf0db60d83",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-D3256C0E6CDF2523.json",
+      "role": "input",
+      "sha256": "9cd5509c7e46416bfe0d04d215c28bd931b5a1b2e42667c1f536de9420629ab8"
+    },
+    {
+      "git_blob": "3428e6bb31a28eac77b554e1fd07e2d678049387",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-D47078FEB6D721C8.json",
+      "role": "input",
+      "sha256": "05490c17f6c998a1147c1c9dba1ee69d68cfe4266d495ee8c568dc4509af05aa"
+    },
+    {
+      "git_blob": "91cf344df23f5bf53c76480e1527b81e8c09c1a7",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-D4DED972831B4A5D.json",
+      "role": "input",
+      "sha256": "06ef13c359892f4cade052eed70b2c5be18704bfad391ed235234f8f284b7721"
+    },
+    {
+      "git_blob": "bf650a1eb6d3343dff32b3e1354d6bc71e02fa59",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-D56DD990D4F94688.json",
+      "role": "input",
+      "sha256": "8056bf0ce65260a34c9f629c456c72759cc2cdacdd8b4f65ef9f1e1a96a91b3c"
+    },
+    {
+      "git_blob": "dcbe5023a32cd16e20b203ecc02e98edd528b9dd",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-D7130211DBC99741.json",
+      "role": "input",
+      "sha256": "086a62644d06b39b82429247108e9862888764403ff08592c5c57b176611293e"
+    },
+    {
+      "git_blob": "8405ebb512711a40d77e64af458c46601d2e29cb",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-D88E17699C69AEA7.json",
+      "role": "input",
+      "sha256": "9ce05439815afa78a2c34091873b81cebbb3df509ffdc54ae286c3ef60115ba7"
+    },
+    {
+      "git_blob": "02ed73d9a4bf7bd73d18f07eb893e4abf3ad95fe",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-DA53E257C5D2FBB1.json",
+      "role": "input",
+      "sha256": "109efb95c24862fb89e54fc46bfd57a641319d37d4695121ef2c3f80621e2ec9"
+    },
+    {
+      "git_blob": "f8fe5d1b03ded619609b4d1ca28c1e0548b49593",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-DBA415076C6086A9.json",
+      "role": "input",
+      "sha256": "1b5eb18b96bba6b7745b43962b72376e4e5d8ddebc0a0e93227ec9cd34fc992b"
+    },
+    {
+      "git_blob": "5a44cc3da43464c8b5e302cfc2376157399675d5",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-DC43FDAE9D62BDD9.json",
+      "role": "input",
+      "sha256": "c1a5198a98dab2152fc46b5acc7fcffe88d014ddf3b8044093b9277d80eabed7"
+    },
+    {
+      "git_blob": "a95d2013dc21dcc81b574ff78d86f3caec53719d",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-DF1C26C35F1941C5.json",
+      "role": "input",
+      "sha256": "e41e13a50af4c097c7d2fa48b0e264fcda17ecb628c536bdc534282fc19f139a"
+    },
+    {
+      "git_blob": "b795b73b05bc819a13f40c154864be1f6dd2931c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-DF6B51A81D628B33.json",
+      "role": "input",
+      "sha256": "c18e10ace4f29b0a908f11ee50a560faf4df91246c7b72fad1dfbde69845685c"
+    },
+    {
+      "git_blob": "4d317b3564a76daae4e6163678515721719b9c9f",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-DFC445B6C705C7F9.json",
+      "role": "input",
+      "sha256": "4c962bce10727443b6c2494ac076b4b3868db9e0aff17d5152bf1fca1cb61cf8"
+    },
+    {
+      "git_blob": "c7c0ce13940dfdf50fdef898923865a2f06415de",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-E060CC00DF20B11A.json",
+      "role": "input",
+      "sha256": "757e8aa797621d0f9181865becc1dce8ac74b64981950db34da7da3d35387b06"
+    },
+    {
+      "git_blob": "edd9262f574ecbe00bf0cf7c580d3a8c06aebebe",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-E0C534CB8747699E.json",
+      "role": "input",
+      "sha256": "a78757f41619b8447d93f5a715b4a21b450cb80b0bd6344ece24bc9ab4c61275"
+    },
+    {
+      "git_blob": "c31268131d7f51c2866cabcff3cee5d26525d9c4",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-E35B63F22796DFCB.json",
+      "role": "input",
+      "sha256": "e7ad84dab05276f9a1001173639ae7cdbf106e6c1a74e79eb540b6f3f60ecf3e"
+    },
+    {
+      "git_blob": "96b0ba0bf7f6b9706475a25c76217082446d713c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-E403D14C1F3BAEC7.json",
+      "role": "input",
+      "sha256": "2825f33772027be8f984f87b68aab7c56b8a3f29d5e276f9636227c2960e8381"
+    },
+    {
+      "git_blob": "90991b94f1bb3ed1b7c98b5d21b4506d5c1a816d",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-E406910F3D7D0C90.json",
+      "role": "input",
+      "sha256": "9c913ad0897920ddcf7ee66ab171c18272cab349ee0de77a74a590cf1d5c0d69"
+    },
+    {
+      "git_blob": "4b61acb1dee252e935c8f3d6bbe004a0b152460d",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-E57B4BEE7A9BCA6D.json",
+      "role": "input",
+      "sha256": "dc3bc5114752d2b6df5aa2fb667b7736b3caa893e89e5683463e288c712b6d64"
+    },
+    {
+      "git_blob": "ceb9250625fa7a1b61b31d15273b04f1efa5de95",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-E8ED51C4BC3170D8.json",
+      "role": "input",
+      "sha256": "9f4860e367564f6965b79eb5d32dfe1969878f547d9576a45016f0ff1fb5f348"
+    },
+    {
+      "git_blob": "21cebababd3177ed4993f731c19cd2291e0ba7ae",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-EAC5B2E4548E7D84.json",
+      "role": "input",
+      "sha256": "9ca1cb92d22d9658172fe875b2668df84e0dd06e591a06c649a20e6a2add58c8"
+    },
+    {
+      "git_blob": "733ddbdf9969462bd9e88e6dea18be4afb4decc3",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-EC23A6818CA197EC.json",
+      "role": "input",
+      "sha256": "e490aa53026328847b720b403fd4d3282ff4b2f1dfea95213f17f40d1b72580d"
+    },
+    {
+      "git_blob": "285a0b6dc432b12b82b2b3de1ccfc09ac8ec09bb",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-EC8139AD19B3CFD5.json",
+      "role": "input",
+      "sha256": "f93b37a82584e1b76cb708ea0b8b1c1a116dfc2547c80a64ef224d6381e4d71f"
+    },
+    {
+      "git_blob": "200afce41e722992bcfcbd646a63cd9da92b4a39",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-ED1631DEEC31FF2D.json",
+      "role": "input",
+      "sha256": "325d494cfebe926f089ed8effd45f2e266b9f282c5d874c970c8b2fe0ea14643"
+    },
+    {
+      "git_blob": "53b67b36d65d32a8453009bde7237a13482bc79a",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-ED7C914324084E28.json",
+      "role": "input",
+      "sha256": "02ff9e36f9be7005da3439a84e2b7520779e9fee43640570856641f06067016e"
+    },
+    {
+      "git_blob": "effdc0a9c5a1d3a28b9c1b8382787e16213fbe91",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-ED7F89C98352BCB8.json",
+      "role": "input",
+      "sha256": "5277f7d725662bf3608bd81510641dbc17652a9e074f8850473c35ab9d262835"
+    },
+    {
+      "git_blob": "115ef61c55419106b0fc4b2f1186dbe58e3242d5",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-EDB6F44BB6A343DA.json",
+      "role": "input",
+      "sha256": "7b73f141bbbb12f2ac53900a3dbdb97456669c8cb12717d45c29b029b9ad0a77"
+    },
+    {
+      "git_blob": "0370af1242bf76238517b88b91f015519312ebd0",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-EE41B09729DF8964.json",
+      "role": "input",
+      "sha256": "8f6723f1267876a523c7a9108b0adea7be2475dd5b90046888ad3fe1bd3d1929"
+    },
+    {
+      "git_blob": "a8f03b1798895e7fc0ea98ec7938a2230cf134c3",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-EE883EA747236A39.json",
+      "role": "input",
+      "sha256": "8a370afe4ad95a92509fa9ddbfbde88408dc6bbcf5b705d251ad1c031b19149c"
+    },
+    {
+      "git_blob": "ff6ca9259f919ad1bcf43c386f1f81152d5c4469",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-EF7361DF515AFD32.json",
+      "role": "input",
+      "sha256": "c9805a776033e3f364274867227aef6b49eb6c51f78b6ca1cb05dd422ce91b5d"
+    },
+    {
+      "git_blob": "ad17b8e02a6aeded92072c5be37fef9d01d1ef3f",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-EFD915C93AF6DF30.json",
+      "role": "input",
+      "sha256": "32857797f616107a8d3ed66c39b1a5389643e4a6201f0f1e96917372fd8951f8"
+    },
+    {
+      "git_blob": "877b6749f03678a3b45e025c2dd356111eae61a5",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-EFF2974E6B5B5715.json",
+      "role": "input",
+      "sha256": "c73c6799828277d0d251c2fd4ece619556232b844355715784d1ccd6673ffce4"
+    },
+    {
+      "git_blob": "6fe1d544db59666d02b8e9ecab14eaeaac7d50c2",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-F013D0E164C60A04.json",
+      "role": "input",
+      "sha256": "71c624bf2b391a545702c3552c4fb4edf7e75f2172e5a5573e1fad8e5352e831"
+    },
+    {
+      "git_blob": "108cf4083824c9d4f9dac9dd700e677e53d212fa",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-F07D0EB4AB7B7566.json",
+      "role": "input",
+      "sha256": "9a5b33095f4741e2caddcec7bbfabc97b4a1c6866c5f7c566d3ad26f64fdd176"
+    },
+    {
+      "git_blob": "25cce4a98d3be07bc1139f07dc3f2deaaff836fd",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-F099D8D9E69252D7.json",
+      "role": "input",
+      "sha256": "bad43b979803ed3d3f67d324c221ceaa2f965191b9914bd81fff44befa6b4a2e"
+    },
+    {
+      "git_blob": "09d0aaabc45cb31683042a52db9d4c1414c7893c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-F1E444F7C931725A.json",
+      "role": "input",
+      "sha256": "d4f591640c2b8e0851ae617f5971f38fe6ae13ff89113d442f0d8b0bb2fd1456"
+    },
+    {
+      "git_blob": "b9f7a48815d080e847ff7ed36570067de98e9438",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-F307DCD8C3F490D4.json",
+      "role": "input",
+      "sha256": "7fe5d056b1e1456857acfdd7ebb87df3308a875ea6c11edb038eab3b3a5332b2"
+    },
+    {
+      "git_blob": "b2159f29bd2357da5d229c1719ea5045479c1c5c",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-F609935A01F3DBFB.json",
+      "role": "input",
+      "sha256": "b35cf1a8e7403b27b93bde9afb6da83913eba53cfc946154c6ec5933eda67225"
+    },
+    {
+      "git_blob": "32311508a0aa0181a8b3746159b595094fc11720",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-F68959D8D8354E9D.json",
+      "role": "input",
+      "sha256": "82c15baef7d8227a12a5c48443d7c8f2e9fa6679922ef19c035098015b6b34e8"
+    },
+    {
+      "git_blob": "3ff5b2bcd764861eb1e7a36c574903d45b8194db",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-F8AFFCBC45F8F4D1.json",
+      "role": "input",
+      "sha256": "0a7802810e65244fc2b9f04d3a7f8a408e91a9d4c86ea58178fc8d2db09bcfc4"
+    },
+    {
+      "git_blob": "110886fed818244f963846d16b6a290f94cb2e1d",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-FB92968B1A07B4A4.json",
+      "role": "input",
+      "sha256": "1c11282c555e44eb3da9970931a932bb4242f0a5cec22032ee72fa533f74560e"
+    },
+    {
+      "git_blob": "f85a41b60c4da36a578204624ca40e0aca2c2162",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-FC2597224ADE0214.json",
+      "role": "input",
+      "sha256": "b062524f26d96de8df0a021c182fd59004a8d68a34b44a408f2bae5e5c492c95"
+    },
+    {
+      "git_blob": "e350def2249eb01cd01e1aef398e7067919b4b33",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-FC4BA8CB1B357026.json",
+      "role": "input",
+      "sha256": "5ad55ee3c43c2e06dfa8e34ed1e31cc3ec76047ee181058c59a9bc94f2f55842"
+    },
+    {
+      "git_blob": "36f213288b824ccadc9149e58179a522212d9e48",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-FD24C4C70560002B.json",
+      "role": "input",
+      "sha256": "20f6909621c3a1d9d19ed5a60b776e6e5cb84985601977d380817b0ed57a6f49"
+    },
+    {
+      "git_blob": "25f524aad111574833aef031df37bf494bce9ce3",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-FDF081BE6EDB0254.json",
+      "role": "input",
+      "sha256": "6d53ee792972358778077c359d97515b5c84e22c6f6fe37e89c16ed5a2c5a196"
+    },
+    {
+      "git_blob": "155bcabe5a5c0d70937d5a5e3f4ece8aab0e7a6e",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-FE322D5E4695E11F.json",
+      "role": "input",
+      "sha256": "3ea722e5bdf84c7582705c879c4493e7c4d21ed196d89f7b9a07cf180a77faf9"
+    },
+    {
+      "git_blob": "d4ddd930617faad596bfaa603b32fc8486bced91",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/strengthening/STRENGTHEN-FFFC3A5B50FF45CA.json",
+      "role": "input",
+      "sha256": "bb7afbbb5e314b5bda00fa55317b83a65ee956f394e3c0f11603f174692fe0ed"
+    },
+    {
+      "git_blob": "5f056d1d8fce70dab345676eeaeabade5c74f1cf",
+      "git_mode": "100644",
+      "path": "fixtures/java-tests/weak-test-audit-v1.json",
+      "role": "input",
+      "sha256": "d2ed172b5322c6f9c4f948ebb0122523537a2dc57e09beab9441a538da2be5e3"
+    },
+    {
+      "git_blob": "e540c52cef04aefddfe6e440e4de8a8b2af9701c",
+      "git_mode": "100644",
+      "path": "planning/evidence/ORCL-003/review-disposition.json",
+      "role": "input",
+      "sha256": "d174cfcccade30b47344849a3ec836c4b16d6554740ce209419abc5c971a0447"
+    },
+    {
+      "git_blob": "ef5353c048ab1e8e1da8a15d7911e98f2b1f9b08",
+      "git_mode": "100644",
+      "path": "planning/evidence/oracle-coverage/coverage-map-v1.json",
+      "role": "input",
+      "sha256": "7f9cf27838ba21bea29bdbdcefb1d4f6d557690b5b0d2c8b118b3bcae6b72442"
+    },
+    {
+      "git_blob": "248727506a7a95cd2ed81c1949beac1ec884c179",
+      "git_mode": "100755",
+      "path": "tools/oracle-coverage/check",
+      "role": "implementation",
+      "sha256": "e4aa21120ab357ba73b72572d2827ee48e3bd371a69c69b2541757f0bb1b87dc"
+    },
+    {
+      "git_blob": "b57a201c395dbe63c7f84a1e101039da127a3f68",
+      "git_mode": "100755",
+      "path": "tools/oracle-coverage/map.py",
+      "role": "input",
+      "sha256": "87aeb9b779a56f47a49ccb9d6f0da15b2d3917a1674c33dc7454044aebc03f3a"
+    }
+  ],
+  "cardinality": {
+    "acceptance_clauses": 4,
+    "executed": 4,
+    "expected": 4,
+    "failed": 0,
+    "oracle_cases": 4,
+    "passed": 4,
+    "skipped": 0
+  },
+  "command": {
+    "argv": [
+      "./tools/oracle-coverage/check",
+      "--isolated-replay"
+    ],
+    "environment": {
+      "HOME": ".migration-home",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": ".migration-tmp"
+    },
+    "exit_status": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0b54550f6471eac0c1b98749d8dd153c00879e82452184b3a03e2729df9b836d"
+  },
+  "decisions": [],
+  "item_id": "ORCL-003",
+  "manifest_digest": {
+    "algorithm": "sha256",
+    "canonicalization": "UTF-8 JSON, sorted keys, separators comma/colon, manifest_digest omitted",
+    "value": "a6ec629f45921432c17431daca3da2406861f62f0f01faebf192024a8597b107"
+  },
+  "package": {
+    "ambient_dependencies": [],
+    "classification": "non-packaged",
+    "inventory_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result": "passed",
+  "schema": "migration-evidence/v1"
+}
