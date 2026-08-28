@@ -1,0 +1,65 @@
+{
+  "acceptance_mapping": [
+    {
+      "case_ids": [
+        "BASE-003-CASE-01"
+      ],
+      "clause_id": "BASE-003-01"
+    }
+  ],
+  "bindings": [
+    {
+      "git_blob": "f06f0aac8a0e73497d903fb0cb1ff22cf1e03a2d",
+      "git_mode": "100644",
+      "path": "planning/evidence/BASE-003/archive-refs.json",
+      "role": "output",
+      "sha256": "a74d7f2611132ac7ae508fd57b108cccd7f775ad0f796e3df2f5f7899cedd665"
+    },
+    {
+      "git_blob": "6fa370bbf17c123c74395b788a10a8a7e065ab2c",
+      "git_mode": "100755",
+      "path": "tools/migration/archive-refs/verify-base-003",
+      "role": "implementation",
+      "sha256": "44c46034a0bda9f85925ece2909c52226e4032dd80ed07b6a11129623f4a70a2"
+    }
+  ],
+  "cardinality": {
+    "acceptance_clauses": 1,
+    "executed": 1,
+    "expected": 1,
+    "failed": 0,
+    "oracle_cases": 1,
+    "passed": 1,
+    "skipped": 0
+  },
+  "command": {
+    "argv": [
+      "./tools/migration/archive-refs/verify-base-003"
+    ],
+    "environment": {
+      "HOME": ".migration-home",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": ".migration-tmp"
+    },
+    "exit_status": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "762fe2790da0348fc2a65d742a73f37a55354f86b300611a9315049178aa8415"
+  },
+  "decisions": [],
+  "item_id": "BASE-003",
+  "manifest_digest": {
+    "algorithm": "sha256",
+    "canonicalization": "UTF-8 JSON, sorted keys, separators comma/colon, manifest_digest omitted",
+    "value": "7920567582a0be9fa12cf9345d4d9b8e501173619c40684975e98d7bf7e102a5"
+  },
+  "package": {
+    "ambient_dependencies": [],
+    "classification": "non-packaged",
+    "inventory_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result": "passed",
+  "schema": "migration-evidence/v1"
+}

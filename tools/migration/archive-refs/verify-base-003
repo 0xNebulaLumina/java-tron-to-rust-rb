@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Verify and record the deterministic BASE-003 recovery and archive refs."""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPORT_PATH = Path("planning/evidence/BASE-003/archive-refs.json")
+RECOVERY_REF = (
+    "refs/heads/recovery/rust-tron-abb8e7",
+    "abb8e7fb63bf4cea6f6690451b04963acfdbbe3b",
+)
+ARCHIVE_REFS = (
+    ("refs/heads/archive/rust-bc69ec4", "bc69ec4d8af22c3a338bfd12349f3bb1a24fe5fd"),
+    ("refs/heads/archive/rust-5449ef2", "5449ef28a7aa94fb13dfe9346fa3925ee2905055"),
+    ("refs/heads/archive/rust-bb4429e", "bb4429e8291aeeb827acfcce43ffe0db858f1af2"),
+    ("refs/heads/archive/plan-4f1e3d0", "4f1e3d0170f9f97b0c2234f50c123774b2809be9"),
+    ("refs/heads/archive/plan-c33f161", "c33f161911798d711881e48cda72c2f22d39dc2b"),
+    ("refs/heads/archive/plan-8123cbf", "8123cbfe89b5ba80f20981e68f9bed21cf9949a5"),
+    ("refs/heads/archive/plan-1532987", "153298792f6a60d2cd39d110dff61618026fea4e"),
+)
+SHA1_RE = re.compile(r"[0-9a-f]{40}\Z")
+
+
+def git(*args: str) -> str:
+    environment = os.environ.copy()
+    environment.update({"LANG": "C", "LC_ALL": "C"})
+    result = subprocess.run(
+        ["git", *args],
+        env=environment,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if result.returncode:
+        detail = result.stderr.decode("utf-8", "replace").strip()
+        raise ValueError(f"git {' '.join(args)} failed ({result.returncode}): {detail}")
+    try:
+        return result.stdout.decode("ascii").strip()
+    except UnicodeDecodeError as error:
+        raise ValueError(f"git {' '.join(args)} emitted non-ASCII output") from error
+
+
+def exact_id(value: str, label: str) -> str:
+    if SHA1_RE.fullmatch(value) is None:
+        raise ValueError(f"{label} is not exactly 40 lowercase hexadecimal characters: {value}")
+    return value
+
+
+def absolute_git_path(*args: str) -> Path:
+    return Path(git("rev-parse", "--path-format=absolute", *args))
+
+
+def metadata_git_dir() -> Path:
+    common_git_dir = absolute_git_path("--git-common-dir").resolve()
+    object_dir = absolute_git_path("--git-path", "objects").resolve()
+    alternates = absolute_git_path("--git-path", "objects/info/alternates")
+    if not alternates.exists():
+        return common_git_dir
+    entries = [line for line in alternates.read_text(encoding="utf-8").splitlines() if line]
+    if len(entries) != 1:
+        raise ValueError("repository must have exactly one alternate object store")
+    alternate = Path(entries[0])
+    if not alternate.is_absolute():
+        alternate = object_dir / alternate
+    alternate = alternate.resolve()
+    if alternate.name != "objects" or not alternate.is_dir():
+        raise ValueError("alternate object store does not identify repository metadata")
+    return alternate.parent
+
+
+def object_type(git_dir: Path | None, object_id: str) -> str:
+    prefix = (f"--git-dir={git_dir}",) if git_dir is not None else ()
+    return git(*prefix, "cat-file", "-t", object_id)
+
+
+def resolve_ref(git_dir: Path, ref: str, expected_object: str) -> dict[str, object]:
+    recorded_tip = exact_id(expected_object, f"{ref} recorded tip")
+    expected = exact_id(expected_object, f"{ref} expected object")
+    resolved_object = exact_id(
+        git(f"--git-dir={git_dir}", "rev-parse", "--verify", ref),
+        f"{ref} resolved object",
+    )
+    resolved_commit = exact_id(
+        git(f"--git-dir={git_dir}", "rev-parse", "--verify", f"{ref}^{{commit}}"),
+        f"{ref} resolved commit",
+    )
+    if not recorded_tip == expected == resolved_object == resolved_commit:
+        raise ValueError(
+            f"{ref} identity mismatch: recorded={recorded_tip}, expected={expected}, "
+            f"resolved-object={resolved_object}, resolved-commit={resolved_commit}"
+        )
+    metadata_type = object_type(git_dir, expected)
+    repository_type = object_type(None, expected)
+    if metadata_type != "commit" or repository_type != "commit":
+        raise ValueError(
+            f"{ref} object {expected} is unavailable or noncommit: "
+            f"metadata={metadata_type}, repository={repository_type}"
+        )
+    return {
+        "ref": ref,
+        "recorded_tip": recorded_tip,
+        "expected_object": expected,
+        "resolved_object": resolved_object,
+        "resolved_commit": resolved_commit,
+        "object_type": "commit",
+        "available_in_metadata_object_store": True,
+        "available_in_repository_object_store": True,
+        "identity_preserved": True,
+    }
+
+
+def main() -> int:
+    root = Path(git("rev-parse", "--show-toplevel")).resolve()
+    if root != Path.cwd().resolve():
+        raise ValueError("command must run from the repository root")
+    if git("rev-parse", "--show-object-format") != "sha1":
+        raise ValueError("repository object format is not sha1")
+
+    git_dir = metadata_git_dir()
+    recovery = resolve_ref(git_dir, *RECOVERY_REF)
+    archives = [resolve_ref(git_dir, *entry) for entry in ARCHIVE_REFS]
+    report = {
+        "schema": "base-003-archive-refs/v1",
+        "item_id": "BASE-003",
+        "object_format": "sha1",
+        "recovery_ref": recovery,
+        "archive_refs": archives,
+        "archive_ref_count": len(archives),
+        "all_ids_exact_40_lowercase_hex": True,
+        "all_objects_are_commits": True,
+        "all_refs_preserve_identity": True,
+        "all_objects_available_in_metadata_and_repository_stores": True,
+    }
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    REPORT_PATH.write_bytes(
+        json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False).encode("utf-8") + b"\n"
+    )
+
+    cardinality = {
+        "expected": 1,
+        "executed": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "acceptance_clauses": 1,
+        "oracle_cases": 1,
+    }
+    result = {"cardinality": cardinality, "result": "passed"}
+    sys.stdout.write(json.dumps(result, sort_keys=True, separators=(",", ":")) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, UnicodeError, ValueError) as error:
+        print(f"verify-base-003: error: {error}", file=sys.stderr)
+        raise SystemExit(1)
